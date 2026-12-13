@@ -1,0 +1,47 @@
+<div #statsSection id="stats-section" class="max-w-7xl mx-auto px-4 py-12">
+  <div class="relative mb-8">
+    <div class="bg-blue-800 text-white inline-block px-6 py-2 font-semibold relative z-10 
+                after:content-[''] after:absolute after:right-[-20px] after:top-0 after:border-t-[40px] after:border-t-blue-800 after:border-r-[20px] after:border-r-transparent">
+      A.K. School and College in Numbers
+    </div>
+    <div class="w-full h-[2px] bg-green-600 absolute bottom-0 left-0"></div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="bg-white p-8 border border-gray-200 rounded-lg shadow-sm flex items-center justify-center space-x-6">
+      <div class="text-blue-900 text-4xl">🏛️</div>
+      <div class="text-center">
+        <div class="text-2xl font-bold text-blue-900 leading-none">{{ counters.founded | number }}</div>
+        <div class="text-gray-600 font-medium">Founded</div>
+      </div>
+    </div>
+
+    <div class="bg-white p-8 border border-gray-200 rounded-lg shadow-sm flex items-center justify-center space-x-6">
+      <div class="text-blue-900 text-4xl">🏢</div>
+      <div class="text-center">
+        <div class="text-2xl font-bold text-blue-900 leading-none">{{ counters.campus }}</div>
+        <div class="text-gray-600 font-medium">Campus</div>
+      </div>
+    </div>
+
+    <div class="bg-white p-8 border border-gray-200 rounded-lg shadow-sm flex items-center justify-center space-x-6">
+      <div class="text-blue-900 text-4xl">👥</div>
+      <div class="text-center flex flex-col items-center">
+        <div class="flex items-baseline text-2xl font-bold text-blue-900 leading-none">
+          {{ counters.staff }}+
+        </div>
+        <div class="text-gray-600 font-medium whitespace-nowrap">Teacher & Staff</div>
+      </div>
+    </div>
+
+    <div class="bg-white p-8 border border-gray-200 rounded-lg shadow-sm flex items-center justify-center space-x-6">
+      <div class="text-blue-900 text-4xl">👨‍👩‍👧‍👦</div>
+      <div class="text-center flex flex-col items-center">
+        <div class="flex items-baseline text-2xl font-bold text-blue-900 leading-none">
+          ~{{ counters.students }}
+        </div>
+        <div class="text-gray-600 font-medium">Students</div>
+      </div>
+    </div>
+  </div>
+</div>

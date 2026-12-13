@@ -1,0 +1,28 @@
+<div
+  class="bg-[#1a1389] flex items-center justify-center p-6"
+>
+  <div class="w-full max-w-6xl text-center">
+    <h2 class="text-white text-2xl mb-12 font-medium">
+      Class wise Students
+    </h2>
+
+    <div class="flex flex-wrap justify-center gap-6 md:gap-10">
+      <div
+        *ngFor="let item of classData"
+        class="flex flex-col items-center"
+      >
+        <div
+          class="w-32 h-32 rounded-full bg-[#e30613] border-2 border-white/20
+                 flex flex-col items-center justify-center shadow-2xl text-white"
+        >
+          <span class="text-4xl font-bold">
+            {{ item.current }}
+          </span>
+          <span class="text-sm font-light mt-1">
+            {{ item.label }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

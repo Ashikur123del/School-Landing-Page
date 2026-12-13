@@ -1,0 +1,9 @@
+.slanted-label {
+            clip-path: polygon(0 0, 90% 0, 100% 100%, 0% 100%);
+        }
+        /* Custom brush stroke effect */
+        .brush-accent {
+            filter: blur(10px);
+            opacity: 0.6;
+            transform: rotate(-15deg);
+        }

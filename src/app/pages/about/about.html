@@ -1,0 +1,296 @@
+<section class="min-h-screen bg-slate-50 text-slate-800">
+
+  <!-- Hero Banner -->
+  <section class="relative overflow-hidden bg-blue-950 text-white">
+
+    <img [src]="bannerImage" alt="এ. কে. স্কুল এন্ড কলেজ ক্যাম্পাস" fetchpriority="high"
+      class="absolute inset-0 h-full w-full object-cover opacity-50" />
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 py-10 md:py-32 text-center">
+
+      <h1 class="text-2xl md:text-5xl font-extrabold tracking-tight mb-2 mb-md-4 drop-shadow-lg">
+        এ. কে. স্কুল এন্ড কলেজ
+      </h1>
+
+      <div class="mx-auto mb-6 h-1 w-20 rounded-full bg-gradient-to-r from-amber-300 to-amber-500"></div>
+
+      <p class="max-w-3xl mx-auto text-sm md:text-lg leading-8 text-blue-50 drop-shadow">
+        মানসম্মত শিক্ষা, নৈতিক মূল্যবোধ ও আধুনিক শিক্ষাব্যবস্থার
+        সমন্বয়ে শিক্ষার্থীদের সুনাগরিক হিসেবে গড়ে তুলতে আমরা অঙ্গীকারবদ্ধ।
+      </p>
+
+    </div>
+
+    <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-50/10 to-transparent"></div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="relative z-10 max-w-6xl mx-auto px-4 -mt-10">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+
+      @for (stat of stats; track stat.label) {
+      <div
+        class="group bg-white rounded-2xl border border-slate-200 border-t-4 p-5 md:p-6 text-center shadow-lg shadow-blue-900/5 hover:-translate-y-1 hover:shadow-xl transition duration-300"
+        [ngClass]="stat.border">
+
+        <div class="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl text-xl" [ngClass]="stat.color">
+          @switch (stat.type) {
+          @case ('students') { <svg lucideUsers [size]="24"></svg> }
+          @case ('teachers') { <svg lucidePresentation [size]="24"></svg> }
+          @case ('eiin') { <svg lucideBadgeCheck [size]="24"></svg> }
+          @case ('smart') { <svg lucideLaptop [size]="24"></svg> }
+          }
+        </div>
+
+        <h3 class="text-2xl md:text-3xl font-extrabold text-blue-950">
+          {{ stat.value }}
+        </h3>
+
+        <p class="text-xs md:text-sm text-slate-500 mt-2">
+          {{ stat.label }}
+        </p>
+
+      </div>
+      }
+
+    </div>
+  </section>
+
+  <!-- About Institution -->
+  <section class="max-w-6xl mx-auto px-4 py-5 py-md-20">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+
+      <div>
+        <span
+          class="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-4 py-1.5 text-sm font-semibold text-blue-700">
+          <span class="h-2 w-2 rounded-full bg-amber-400"></span>
+          About Our Institution
+        </span>
+
+        <h2 class="text-2xl md:text-4xl font-extrabold text-blue-950 mt-4 mb-6 leading-snug">
+          শৃঙ্খলা, জ্ঞান ও অগ্রগতির এক নির্ভরযোগ্য ঠিকানা
+        </h2>
+
+        <p class="text-slate-600 leading-8 mb-4">
+          এ. কে. স্কুল এন্ড কলেজ শুরু থেকেই পাঠদানের মানোন্নয়ন,
+          নিয়মিত মূল্যায়ন এবং সহশিক্ষা কার্যক্রমের মাধ্যমে
+          শিক্ষার্থীদের মেধা বিকাশে কাজ করে যাচ্ছে।
+        </p>
+
+        <p class="text-slate-600 leading-8 mb-7">
+          স্কুল ও কলেজ উভয় পর্যায়ে সুশৃঙ্খল একাডেমিক পরিবেশ,
+          শিক্ষকদের আন্তরিক সহযোগিতা এবং শিক্ষার্থীবান্ধব
+          শিক্ষা ব্যবস্থা নিশ্চিত করাই আমাদের প্রধান লক্ষ্য।
+        </p>
+
+        <a routerLink="/contact"
+          class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-700 to-blue-800 px-6 py-3 font-semibold text-white shadow-md shadow-blue-700/30 hover:from-blue-800 hover:to-blue-900 hover:shadow-lg focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-300 transition">
+          Contact Us
+          <svg lucideArrowRight [size]="18"></svg>
+        </a>
+      </div>
+
+      <div class="relative">
+        <div class="absolute -right-3 -top-3 h-full w-full rounded-3xl bg-gradient-to-br from-amber-300 to-amber-500">
+        </div>
+
+        <img src="/assets/about.jpeg" alt="প্রতিষ্ঠানের ক্যাম্পাস" loading="lazy"
+          class="relative h-72 md:h-96 w-full object-cover rounded-3xl shadow-xl ring-4 ring-white" />
+
+        <div
+          class="absolute -bottom-5 -left-3 md:-left-5 rounded-2xl bg-blue-900 p-5 shadow-lg border-l-4 border-amber-400">
+          <h3 class="text-2xl font-extrabold text-white">AKSC</h3>
+          <p class="text-xs text-blue-100">
+            Knowledge • Discipline • Success
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Principal's Message -->
+  <section class="bg-gradient-to-b from-white to-blue-50/60 border-y border-blue-100 py-10 py-md-20 px-4">
+    <div class="max-w-6xl mx-auto">
+
+      <div class="text-center mb-6 mb-md-12">
+        <span
+          class="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-4 py-1.5 text-sm font-semibold text-amber-700">
+          <svg lucideMessageSquareQuote [size]="16"></svg>
+          Principal's Message
+        </span>
+
+        <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950 mt-4">
+          অধ্যক্ষের বাণী
+        </h2>
+      </div>
+
+      <div
+        class="grid md:grid-cols-12 gap-8 items-center bg-white rounded-3xl border border-blue-100 border-l-8 border-l-blue-700 p-6 md:p-10 shadow-xl shadow-blue-900/5">
+
+        <div class="md:col-span-4">
+          <div class="relative max-w-sm mx-auto">
+            <div class="absolute -bottom-3 -right-3 h-full w-full rounded-2xl bg-blue-100"></div>
+            <img [src]="principal.image" [alt]="principal.name" loading="lazy"
+              class="relative w-full h-72 md:h-80 object-cover object-top rounded-2xl shadow-lg ring-4 ring-white" />
+          </div>
+        </div>
+
+        <div class="md:col-span-8">
+          <svg lucideQuote [size]="44" class="mb-3 block text-amber-400"></svg>
+
+          <p class="text-slate-600 leading-8 text-base md:text-lg mb-7">
+            {{ principal.message }}
+          </p>
+
+          <div class="border-t border-slate-200 pt-5">
+            <h3 class="text-xl font-bold text-blue-950">
+              {{ principal.name }}
+            </h3>
+
+            <p class="text-sm text-blue-700 font-semibold mt-1">
+              {{ principal.designation }}
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="bg-blue-950 py-8 py-md-20 px-4 relative overflow-hidden">
+    <div class="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl"></div>
+    <div class="absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl"></div>
+
+    <div class="relative max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span
+          class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-sm font-semibold text-amber-300">
+          <svg lucideFlag [size]="16"></svg>
+          Our Purpose
+        </span>
+
+        <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-4">
+          আমাদের লক্ষ্য ও রূপকল্প
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-7">
+
+        <!-- Mission -->
+        <div
+          class="rounded-3xl bg-white p-8 md:p-10 border-t-8 border-blue-500 shadow-xl hover:-translate-y-1 hover:shadow-2xl transition duration-300">
+          <div
+            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-white text-2xl mb-6 shadow-md shadow-blue-600/30">
+            <svg lucideTarget [size]="28"></svg>
+          </div>
+
+          <h3 class="text-2xl font-bold text-blue-950 mb-4">
+            {{ mission.title }}
+          </h3>
+
+          <p class="text-slate-600 leading-8">
+            {{ mission.description }}
+          </p>
+        </div>
+
+        <!-- Vision -->
+        <div
+          class="rounded-3xl bg-white p-8 md:p-10 border-t-8 border-emerald-500 shadow-xl hover:-translate-y-1 hover:shadow-2xl transition duration-300">
+          <div
+            class="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white text-2xl mb-6 shadow-md shadow-emerald-600/30">
+            <svg lucideEye [size]="28"></svg>
+          </div>
+
+          <h3 class="text-2xl font-bold text-blue-950 mb-4">
+            {{ vision.title }}
+          </h3>
+
+          <p class="text-slate-600 leading-8">
+            {{ vision.description }}
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="max-w-6xl mx-auto px-4 py-10 py-md-20">
+    <div class="text-center mb-12">
+      <span
+        class="inline-flex items-center gap-2 rounded-full bg-emerald-50 border border-emerald-200 px-4 py-1.5 text-sm font-semibold text-emerald-700">
+        <svg lucideSparkles [size]="16"></svg>
+        Why Choose Us
+      </span>
+
+      <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950 mt-4">
+        কেন আমাদের প্রতিষ্ঠান বেছে নেবেন?
+      </h2>
+
+      <p class="max-w-2xl mx-auto text-slate-500 mt-4 leading-7">
+        শিক্ষার মান, শৃঙ্খলা ও আধুনিক ব্যবস্থাপনার সমন্বয়ে
+        শিক্ষার্থীদের জন্য একটি সুন্দর পরিবেশ।
+      </p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      @for (item of highlights; track item; let i = $index) {
+      <div
+        class="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 hover:border-blue-300 transition duration-300">
+
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
+          [ngClass]="accents[i % accents.length]">
+          <svg lucideCheck [size]="20"></svg>
+        </span>
+
+        <p class="text-sm md:text-base leading-7 text-slate-700">
+          {{ item }}
+        </p>
+
+      </div>
+      }
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="max-w-6xl mx-auto px-4 pb-20">
+    <div
+      class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-blue-900 to-blue-950 px-7 py-12 md:px-14 md:py-14 shadow-2xl shadow-blue-900/30">
+
+      <div class="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-amber-400/20 blur-3xl"></div>
+      <div class="absolute -left-20 -bottom-24 h-72 w-72 rounded-full bg-sky-400/20 blur-3xl"></div>
+
+      <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+
+        <div class="text-center md:text-left">
+          <h2 class="text-2xl md:text-4xl font-extrabold text-white mb-4">
+            আরও তথ্য জানতে চান?
+          </h2>
+
+          <p class="max-w-xl text-sm md:text-base leading-7 text-blue-100">
+            আমাদের একাডেমিক কার্যক্রম, নোটিশ ও অন্যান্য তথ্য জানতে
+            ওয়েবসাইটের সংশ্লিষ্ট পেজগুলো ঘুরে দেখুন।
+          </p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3 shrink-0">
+          <a routerLink="/download-app"
+            class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-300 to-amber-400 px-6 py-3 font-bold text-blue-950 shadow-lg shadow-amber-400/30 hover:from-amber-200 hover:to-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-200 transition">
+            <svg lucideSmartphone [size]="18"></svg>
+            Download App
+          </a>
+
+          <a routerLink="/contact"
+            class="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-white/10 px-6 py-3 font-bold text-white hover:bg-white hover:text-blue-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50 transition">
+            <svg lucideMail [size]="18"></svg>
+            Contact Us
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</section>

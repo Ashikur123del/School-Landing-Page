@@ -1,0 +1,2 @@
+.slider-container { transition: transform 0.5s ease-in-out; }
+        .dot.active { background-color: #ef4444; width: 1.5rem; border-radius: 9999px; }

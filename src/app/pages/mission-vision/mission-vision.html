@@ -1,0 +1,250 @@
+<section class="min-h-screen bg-slate-50 text-slate-800">
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden bg-blue-950 text-white">
+
+        <img [src]="bannerImage" alt="এ. কে. স্কুল এন্ড কলেজ ক্যাম্পাস" fetchpriority="high"
+            class="absolute inset-0 h-full w-full object-cover opacity-40" />
+
+        <div class="relative z-10 max-w-6xl mx-auto px-4 py-10 md:py-28 text-center">
+
+            <span
+                class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-sm font-semibold text-amber-300 backdrop-blur-sm mb-5">
+                <svg [lucideIcon]="icons.Compass" [size]="16"></svg>
+                Mission &amp; Vision
+            </span>
+
+            <h1 class="text-3xl md:text-5xl font-extrabold tracking-tight mb-4 drop-shadow-lg">
+                আমাদের লক্ষ্য ও রূপকল্প
+            </h1>
+
+            <div class="mx-auto mb-6 h-1 w-20 rounded-full bg-gradient-to-r from-amber-300 to-amber-500"></div>
+
+            <p class="max-w-3xl mx-auto text-sm md:text-lg leading-8 text-blue-50 drop-shadow">
+                আমরা কোথায় যেতে চাই এবং কীভাবে সেখানে পৌঁছাব, এই দুই প্রশ্নের উত্তরেই
+                এ. কে. স্কুল এন্ড কলেজের প্রতিটি পদক্ষেপ পরিচালিত হয়।
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- Mission & Vision cards -->
+    <section class="relative z-10 max-w-6xl mx-auto px-4 -mt-10 pb-10 pb-md-20">
+
+        <div class="grid md:grid-cols-2 gap-7">
+
+            <!-- Mission -->
+            <div
+                class="rounded-3xl bg-white p-8 md:p-10 border border-slate-200 border-t-8 border-t-blue-600 shadow-xl shadow-blue-900/10 hover:-translate-y-1 hover:shadow-2xl transition duration-300">
+
+                <div class="flex items-center gap-4 mb-6">
+                    <div
+                        class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-500 to-blue-700 text-white shadow-md shadow-blue-600/30">
+                        <svg [lucideIcon]="icons.Target" [size]="28"></svg>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-blue-700">{{ mission.subtitle }}
+                        </p>
+                        <h2 class="text-2xl font-bold text-blue-950">{{ mission.title }}</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 leading-8 mb-6">
+                    {{ mission.description }}
+                </p>
+
+                <ul class="space-y-3">
+                    @for (point of mission.points; track point) {
+                    <li class="flex items-start gap-3 text-sm md:text-base text-slate-700 leading-7">
+                        <span
+                            class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700">
+                            <svg [lucideIcon]="icons.Check" [size]="14"></svg>
+                        </span>
+                        {{ point }}
+                    </li>
+                    }
+                </ul>
+
+            </div>
+
+            <!-- Vision -->
+            <div
+                class="rounded-3xl bg-white p-8 md:p-10 border border-slate-200 border-t-8 border-t-emerald-500 shadow-xl shadow-emerald-900/10 hover:-translate-y-1 hover:shadow-2xl transition duration-300">
+
+                <div class="flex items-center gap-4 mb-6">
+                    <div
+                        class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 text-white shadow-md shadow-emerald-600/30">
+                        <svg [lucideIcon]="icons.Eye" [size]="28"></svg>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">{{ vision.subtitle }}
+                        </p>
+                        <h2 class="text-2xl font-bold text-blue-950">{{ vision.title }}</h2>
+                    </div>
+                </div>
+
+                <p class="text-slate-600 leading-8 mb-6">
+                    {{ vision.description }}
+                </p>
+
+                <ul class="space-y-3">
+                    @for (point of vision.points; track point) {
+                    <li class="flex items-start gap-3 text-sm md:text-base text-slate-700 leading-7">
+                        <span
+                            class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
+                            <svg [lucideIcon]="icons.Check" [size]="14"></svg>
+                        </span>
+                        {{ point }}
+                    </li>
+                    }
+                </ul>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Core values -->
+    <section class="bg-gradient-to-b from-white to-blue-50/60 border-y border-blue-100 py-10 py-md-20 px-4">
+
+        <div class="max-w-6xl mx-auto">
+
+            <div class="text-center mb-6 mb-md-12">
+
+                <span
+                    class="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-4 py-1.5 text-sm font-semibold text-amber-700">
+                    <svg [lucideIcon]="icons.Sparkles" [size]="16"></svg>
+                    Core Values
+                </span>
+
+                <h2 class="text-3xl md:text-4xl font-extrabold text-blue-950 mt-4">
+                    আমাদের মূল্যবোধ
+                </h2>
+
+                <p class="max-w-2xl mx-auto text-slate-500 mt-4 leading-7">
+                    এই মূল্যবোধগুলোই আমাদের সিদ্ধান্ত, শিক্ষাদান ও প্রতিদিনের আচরণকে দিকনির্দেশনা দেয়।
+                </p>
+
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+                @for (v of values; track v.title) {
+
+                <div
+                    class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm hover:shadow-lg hover:-translate-y-0.5 hover:border-blue-300 transition duration-300">
+
+                    <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-xl" [class]="v.color">
+                        <svg [lucideIcon]="v.icon" [size]="24"></svg>
+                    </div>
+
+                    <h3 class="text-lg font-bold text-blue-950 mb-2">{{ v.title }}</h3>
+
+                    <p class="text-sm md:text-base leading-7 text-slate-600">
+                        {{ v.description }}
+                    </p>
+
+                </div>
+
+                }
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- Goals -->
+    <section class="bg-blue-950 relative overflow-hidden py-10 py-md-20 px-4">
+
+        <div class="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl"></div>
+        <div class="absolute -right-24 -bottom-24 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl"></div>
+
+        <div class="relative max-w-4xl mx-auto">
+
+            <div class="text-center mb-12">
+
+                <span
+                    class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-sm font-semibold text-amber-300">
+                    <svg [lucideIcon]="icons.Flag" [size]="16"></svg>
+                    Our Objectives
+                </span>
+
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mt-4">
+                    লক্ষ্য অর্জনের পথে আমাদের উদ্দেশ্য
+                </h2>
+
+            </div>
+
+            <div class="space-y-4">
+
+                @for (g of goals; track g.no; let i = $index) {
+
+                <div
+                    class="flex items-start gap-5 rounded-2xl bg-white/95 p-5 md:p-6 shadow-lg hover:bg-white hover:-translate-y-0.5 transition duration-300">
+
+                    <span
+                        class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-lg font-extrabold text-white"
+                        [class]="goalColors[i % goalColors.length]">
+                        {{ g.no }}
+                    </span>
+
+                    <div>
+                        <h3 class="text-lg font-bold text-blue-950 mb-1">{{ g.title }}</h3>
+                        <p class="text-sm md:text-base leading-7 text-slate-600">{{ g.description }}</p>
+                    </div>
+
+                </div>
+
+                }
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- CTA -->
+    <section class="max-w-6xl mx-auto px-2  px-md-4 py-2 py-md-20">
+
+        <div
+            class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-blue-900 to-blue-950 px-7 py-12 md:px-14 md:py-14 shadow-2xl shadow-blue-900/30">
+
+            <div class="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-amber-400/20 blur-3xl"></div>
+
+            <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+
+                <div class="text-center md:text-left">
+
+                    <h2 class="text-2xl md:text-4xl font-extrabold text-white mb-4">
+                        আমাদের সম্পর্কে আরও জানুন
+                    </h2>
+
+                    <p class="max-w-xl text-sm md:text-base leading-7 text-blue-100">
+                        প্রতিষ্ঠানের ইতিহাস, কার্যক্রম ও যোগাযোগের তথ্য জানতে নিচের বাটনগুলো ব্যবহার করুন।
+                    </p>
+
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3 shrink-0">
+
+                    <a routerLink="/about"
+                        class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-amber-300 to-amber-400 px-6 py-3 font-bold text-blue-950 shadow-lg shadow-amber-400/30 hover:from-amber-200 hover:to-amber-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-amber-200 transition">
+                        About Us
+                        <svg [lucideIcon]="icons.ArrowRight" [size]="18"></svg>
+                    </a>
+
+                    <a routerLink="/contact"
+                        class="inline-flex items-center gap-2 rounded-xl border border-white/40 bg-white/10 px-6 py-3 font-bold text-white hover:bg-white hover:text-blue-900 focus:outline-none focus-visible:ring-4 focus-visible:ring-white/50 transition">
+                        Contact Us
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</section>

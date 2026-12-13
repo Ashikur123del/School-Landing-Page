@@ -1,0 +1,11 @@
+.time-box {
+  @apply bg-blue-800 w-20 h-20 rounded-lg text-white flex flex-col items-center justify-center shadow;
+}
+
+.time-number {
+  @apply text-2xl font-bold;
+}
+
+.time-label {
+  @apply text-xs;
+}
