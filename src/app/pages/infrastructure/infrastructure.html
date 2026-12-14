@@ -1,0 +1,136 @@
+<section class="min-h-screen bg-gradient-to-b from-slate-50 via-blue-50/35 to-slate-100 text-slate-800">
+
+    <!-- Hero Banner -->
+    <div class="relative overflow-hidden bg-slate-900 text-white py-16 md:py-20 px-4">
+        <img [src]="bannerImage" alt="এ. কে. স্কুল এন্ড কলেজ অবকাঠামো ও ক্যাম্পাস"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-45" />
+
+        <div class="relative z-10 max-w-6xl mx-auto text-center">
+            <span
+                class="inline-block bg-white/10 border border-white/20 text-blue-100 text-xs md:text-sm font-medium px-4 py-1.5 rounded-full mb-4">
+                EIIN: 108451 • School Code: 1131 • College Code: 1835 • Thana: 19
+            </span>
+            <h1 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+                অবকাঠামো ও ক্যাম্পাস সুবিধা
+            </h1>
+            <p class="max-w-2xl mx-auto text-blue-100/90 text-base md:text-lg leading-relaxed">
+                এ. কে. স্কুল এন্ড কলেজের আধুনিক শ্রেণিকক্ষ, ব্যবহারিক ল্যাবরেটরি, লাইব্রেরি ও নিরাপদ ক্যাম্পাস পরিবেশ
+                সম্পর্কে বিস্তারিত জানুন।
+            </p>
+        </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="max-w-6xl mx-auto px-4 -mt-8 relative z-10">
+        <div
+            class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white/95 backdrop-blur rounded-2xl shadow-md border border-slate-200/80 p-6 text-center">
+            @for (stat of stats; track stat.label) {
+            <div [class]="'p-3 rounded-xl ' + stat.bgClass">
+                <p [class]="'text-2xl md:text-3xl font-bold ' + stat.textClass">
+                    {{ stat.value }}
+                </p>
+                <p class="text-xs md:text-sm text-slate-600 mt-1">
+                    {{ stat.label }}
+                </p>
+            </div>
+            }
+        </div>
+    </div>
+
+    <!-- Facilities Grid -->
+    <div class="max-w-6xl mx-auto px-4 py-14">
+        <div class="mb-8">
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1.5 block">
+                Campus Facilities
+            </span>
+            <h2 class="text-2xl md:text-3xl font-bold text-slate-900">
+                আমাদের মূল অবকাঠামোগত সুবিধাসমূহ
+            </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @for (item of facilities; track item.title) {
+            <article
+                class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-md transition flex flex-col">
+                <div class="h-48 w-full overflow-hidden bg-slate-100">
+                    <img [src]="item.image" [alt]="item.title"
+                        class="w-full h-full object-cover object-center hover:scale-105 transition duration-300" />
+                </div>
+
+                <div class="p-6 flex-1 flex flex-col">
+                    <div class="mb-3">
+                        <span
+                            [class]="'inline-block text-xs font-semibold px-3 py-1 rounded-full border ' + item.badgeClass">
+                            {{ item.tag }}
+                        </span>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">
+                        {{ item.title }}
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        {{ item.description }}
+                    </p>
+                </div>
+            </article>
+            }
+        </div>
+    </div>
+
+    <!-- Safety & Campus Environment -->
+    <div class="bg-white/80 border-y border-slate-200/80 py-14 px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <div class="lg:col-span-5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-2 block">
+                    Safe &amp; Disciplined Environment
+                </span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
+                    নিরাপদ ও স্বাস্থ্যসম্মত শিক্ষার পরিবেশ
+                </h2>
+                <p class="text-slate-600 leading-relaxed">
+                    শিক্ষার্থীদের পড়াশোনা ও শারীরিক-মানসিক বিকাশের জন্য একটি সুরক্ষিত, পরিচ্ছন্ন ও শৃঙ্খলাবদ্ধ পরিবেশ
+                    বজায় রাখা আমাদের অন্যতম প্রধান অগ্রাধিকার।
+                </p>
+            </div>
+
+            <div
+                class="lg:col-span-7 bg-gradient-to-br from-blue-900 to-slate-900 text-white rounded-2xl p-7 shadow-md">
+                <ul class="space-y-3 text-sm md:text-base text-blue-100">
+                    @for (point of safetyPoints; track point) {
+                    <li class="flex items-start gap-3 bg-white/5 p-3.5 rounded-xl border border-white/10">
+                        <span class="text-amber-400 font-bold">✓</span>
+                        <span>{{ point }}</span>
+                    </li>
+                    }
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bottom CTA Banner -->
+    <div class="max-w-6xl mx-auto px-4 py-14">
+        <div
+            class="bg-gradient-to-r from-blue-800 via-blue-900 to-slate-900 text-white rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+            <div>
+                <h2 class="text-2xl md:text-3xl font-bold mb-2">
+                    ক্যাম্পাস ঘুরে দেখতে বা বিস্তারিত জানতে চান?
+                </h2>
+                <p class="text-blue-100 text-sm md:text-base">
+                    আমাদের প্রতিষ্ঠান সম্পর্কে আরও জানতে About Us পেজ দেখুন অথবা সরাসরি যোগাযোগ করুন।
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+                <a routerLink="/about"
+                    class="px-5 py-2.5 bg-amber-400 text-slate-900 font-semibold rounded-lg hover:bg-amber-500 transition">
+                    About Us
+                </a>
+                <a routerLink="/contact"
+                    class="px-5 py-2.5 bg-white/15 hover:bg-white/25 text-white font-semibold rounded-lg border border-white/25 transition">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+
+</section>

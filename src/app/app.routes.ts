@@ -3,11 +3,15 @@ import { Home } from './pages/home/home';
 import { About } from './pages/about/about';
 import { Contact } from './pages/contact/contact';
 import { MissionVision } from './pages/mission-vision/mission-vision';
+import { Infrastructure } from './pages/infrastructure/infrastructure';
+import { Curriculum } from './pages/curriculum/curriculum';
 
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'about', component: About },
   { path: 'contact', component: Contact },
-  { path: 'mission-vision', component: MissionVision }
+  { path: 'mission-vision', component: MissionVision },
+  { path: 'infrastructure', component: Infrastructure },
+  { path: 'curriculum', component: Curriculum }
 ];
 

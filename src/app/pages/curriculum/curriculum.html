@@ -1,0 +1,188 @@
+<section class="min-h-screen bg-gradient-to-b from-slate-50 via-blue-50/35 to-slate-100 text-slate-800">
+
+    <!-- Hero Banner -->
+    <div class="relative overflow-hidden bg-slate-900 text-white py-16 md:py-20 px-4">
+        <img [src]="bannerImage" alt="এ. কে. স্কুল এন্ড কলেজ শিক্ষাক্রম ও পাঠ্যসূচি"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-40" />
+
+
+        <div class="relative z-10 max-w-6xl mx-auto text-center">
+            <span
+                class="inline-block bg-white/10 border border-white/20 text-blue-100 text-xs md:text-sm font-medium px-4 py-1.5 rounded-full mb-4">
+                EIIN: 108451 • School Code: 1131 • College Code: 1835 • Thana: 19
+            </span>
+            <h1 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+                শিক্ষাক্রম ও একাডেমিক কাঠামো (Curriculum)
+            </h1>
+            <p class="max-w-2xl mx-auto text-blue-100/90 text-base md:text-lg leading-relaxed">
+                এ. কে. স্কুল এন্ড কলেজের প্রাথমিক, মাধ্যমিক ও উচ্চ মাধ্যমিক স্তরের বিষয়ভিত্তিক পাঠ্যক্রম, শাখা ও
+                মূল্যায়ন পদ্ধতি সম্পর্কে জানুন।
+            </p>
+        </div>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="max-w-6xl mx-auto px-4 -mt-8 relative z-10">
+        <div
+            class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white/95 backdrop-blur rounded-2xl shadow-md border border-slate-200/80 p-6 text-center">
+            @for (stat of stats; track stat.label) {
+            <div [class]="'p-3 rounded-xl ' + stat.bgClass">
+                <p [class]="'text-2xl md:text-3xl font-bold ' + stat.textClass">
+                    {{ stat.value }}
+                </p>
+                <p class="text-xs md:text-sm text-slate-600 mt-1">
+                    {{ stat.label }}
+                </p>
+            </div>
+            }
+        </div>
+    </div>
+
+    <!-- Filter & Programs Section -->
+    <div class="max-w-6xl mx-auto px-4 py-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1.5 block">
+                    Academic Structure
+                </span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">
+                    স্তরভিত্তিক শিক্ষাক্রম
+                </h2>
+            </div>
+
+            <!-- Stage Filter Buttons -->
+            <div class="flex flex-wrap gap-2">
+                @for (tab of filterTabs; track tab.key) {
+                <button type="button" (click)="selectStage(tab.key)" [class]="
+              selectedStage() === tab.key
+                ? 'px-4 py-2 rounded-lg text-sm font-semibold bg-blue-900 text-white shadow-sm transition cursor-pointer'
+                : 'px-4 py-2 rounded-lg text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 hover:text-blue-700 transition cursor-pointer'
+            ">
+                    {{ tab.label }}
+                </button>
+                }
+            </div>
+        </div>
+
+        <!-- Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            @for (program of filteredPrograms(); track program.id) {
+            <article
+                class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200/80 hover:shadow-md transition flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span
+                            [class]="'inline-block text-xs font-semibold px-3 py-1 rounded-full border ' + program.badgeClass">
+                            {{ program.stageLabel }}
+                        </span>
+                        <span class="text-xs font-semibold text-slate-500">
+                            {{ program.classes }}
+                        </span>
+                    </div>
+
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">
+                        {{ program.title }}
+                    </h3>
+
+                    <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                        {{ program.summary }}
+                    </p>
+
+                    @if (program.streams?.length) {
+                    <div class="mb-5">
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                            একাডেমিক শাখাসমূহ
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            @for (stream of program.streams; track stream) {
+                            <span class="text-xs font-medium px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">
+                                {{ stream }}
+                            </span>
+                            }
+                        </div>
+                    </div>
+                    }
+
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">
+                            প্রধান বিষয় ও ক্ষেত্র
+                        </p>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            @for (subject of program.coreSubjects; track subject) {
+                            <li class="flex items-start gap-2">
+                                <span class="text-blue-600 font-bold mt-0.5">•</span>
+                                <span>{{ subject }}</span>
+                            </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+
+                <div
+                    class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                    <span>এ. কে. স্কুল এন্ড কলেজ</span>
+                    <span class="font-medium text-blue-700">নিয়মিত পাঠদান ও মূল্যায়ন</span>
+                </div>
+            </article>
+            }
+        </div>
+    </div>
+
+    <!-- Assessment & Evaluation -->
+    <div class="bg-white/80 border-y border-slate-200/80 py-14 px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+
+            <div class="lg:col-span-5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-2 block">
+                    Evaluation System
+                </span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900 mb-3">
+                    পাঠদানের মান ও মূল্যায়ন পদ্ধতি
+                </h2>
+                <p class="text-slate-600 leading-relaxed">
+                    শুধু পরীক্ষার ফলাফল নয়, বরং শিক্ষার্থীর নিয়মিত অনুশীলন, বোঝার দক্ষতা ও শৃঙ্খলা যাচাইয়ের মাধ্যমে
+                    ধারাবাহিক অগ্রগতি নিশ্চিত করা হয়।
+                </p>
+            </div>
+
+            <div
+                class="lg:col-span-7 bg-gradient-to-br from-blue-900 to-slate-900 text-white rounded-2xl p-7 shadow-md">
+                <ul class="space-y-3 text-sm md:text-base text-blue-100">
+                    @for (rule of assessmentGuidelines; track rule) {
+                    <li class="flex items-start gap-3 bg-white/5 p-3.5 rounded-xl border border-white/10">
+                        <span class="text-amber-400 font-bold">✓</span>
+                        <span>{{ rule }}</span>
+                    </li>
+                    }
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bottom CTA Banner -->
+    <div class="max-w-6xl mx-auto px-4 py-14">
+        <div
+            class="bg-gradient-to-r from-blue-800 via-blue-900 to-slate-900 text-white rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+            <div>
+                <h2 class="text-2xl md:text-3xl font-bold mb-2">
+                    ক্যাম্পাস সুবিধা বা যোগাযোগের তথ্য প্রয়োজন?
+                </h2>
+                <p class="text-blue-100 text-sm md:text-base">
+                    আমাদের ল্যাব ও ক্যাম্পাস সুবিধা দেখতে Infrastructure পেজ দেখুন অথবা Contact Us পেজে যোগাযোগ করুন।
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+                <a routerLink="/infrastructure"
+                    class="px-5 py-2.5 bg-amber-400 text-slate-900 font-semibold rounded-lg hover:bg-amber-500 transition">
+                    Infrastructure
+                </a>
+                <a routerLink="/contact"
+                    class="px-5 py-2.5 bg-white/15 hover:bg-white/25 text-white font-semibold rounded-lg border border-white/25 transition">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+
+</section>
