@@ -1,0 +1,272 @@
+<section class="min-h-screen bg-gradient-to-b from-slate-50 via-blue-50/35 to-slate-100 text-slate-800">
+
+    <!-- Hero Banner -->
+    <div class="relative overflow-hidden bg-slate-900 text-white py-16 md:py-20 px-4">
+        <img [src]="bannerImage" alt="এ. কে. স্কুল এন্ড কলেজ ভিডিও গ্যালারি"
+            class="absolute inset-0 w-full h-full object-cover object-center opacity-40" />
+
+        <div class="relative z-10 max-w-6xl mx-auto text-center">
+            <span
+                class="inline-block bg-white/10 border border-white/20 text-blue-100 text-xs md:text-sm font-medium px-4 py-1.5 rounded-full mb-4">
+                EIIN: 108451 • School Code: 1131 • College Code: 1835 • Thana: 19
+            </span>
+            <h1 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+                ভিডিও গ্যালারি (Video Gallery)
+            </h1>
+            <p class="max-w-2xl mx-auto text-blue-100/90 text-base md:text-lg leading-relaxed">
+                এ. কে. স্কুল এন্ড কলেজের জাতীয় দিবস, ক্রীড়া ও সাংস্কৃতিক অনুষ্ঠান, বিজ্ঞান মেলা ও সহশিক্ষা কার্যক্রমের
+                নির্বাচিত ভিডিও মুহূর্ত দেখুন।
+            </p>
+        </div>
+    </div>
+
+    <!-- Featured Video Spotlight -->
+    @if (featuredVideo(); as featured) {
+    <div class="max-w-6xl mx-auto px-4 -mt-8 relative z-10">
+        <div (click)="openFeaturedVideo()"
+            class="bg-white/95 backdrop-blur rounded-2xl shadow-md border border-slate-200/80 p-4 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center cursor-pointer group hover:shadow-lg transition">
+            <div class="lg:col-span-5 relative h-52 sm:h-60 rounded-xl overflow-hidden bg-slate-900">
+                <img [src]="featured.thumbnail" [alt]="featured.title"
+                    class="w-full h-full object-cover object-center opacity-85 group-hover:scale-105 transition duration-300" />
+                <div class="absolute inset-0 bg-slate-950/25 flex items-center justify-center">
+                    <span
+                        class="w-14 h-14 rounded-full bg-amber-400 text-slate-900 shadow-lg flex items-center justify-center group-hover:scale-110 transition">
+                        <svg class="w-6 h-6 translate-x-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <polygon points="6,4 20,12 6,20"></polygon>
+                        </svg>
+                    </span>
+                </div>
+                <span
+                    class="absolute bottom-3 right-3 bg-slate-950/85 text-white text-xs font-semibold px-2.5 py-1 rounded-md">
+                    {{ featured.duration }}
+                </span>
+            </div>
+
+            <div class="lg:col-span-7 space-y-3">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-block bg-blue-900 text-white text-xs font-semibold px-3 py-1 rounded-full">
+                        Featured Highlight
+                    </span>
+                    <span
+                        [class]="'inline-block text-xs font-semibold px-3 py-1 rounded-full border ' + featured.badgeClass">
+                        {{ featured.categoryLabel }}
+                    </span>
+                </div>
+
+                <h2 class="text-xl sm:text-2xl font-bold text-slate-900 group-hover:text-blue-700 transition">
+                    {{ featured.title }}
+                </h2>
+
+                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+                    {{ featured.description }}
+                </p>
+
+                <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+                    <span class="text-xs font-medium text-slate-500">
+                        {{ featured.eventLabel }}
+                    </span>
+                    <span
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-900 text-white text-sm font-semibold group-hover:bg-blue-800 transition">
+                        <span>এখনই দেখুন</span>
+                        <span>→</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+
+    <!-- Filter, Search & Videos Grid -->
+    <div class="max-w-6xl mx-auto px-4 py-12">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1 block">
+                    Event Highlights &amp; Reels
+                </span>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">
+                    অনুষ্ঠান ও কার্যক্রমের ভিডিও সংগ্রহ
+                </h2>
+            </div>
+
+            <!-- Search Box -->
+            <div class="relative w-full lg:w-80">
+                <input type="text" [value]="searchQuery()" (input)="onSearchInput($event)"
+                    placeholder="ভিডিও বা অনুষ্ঠান খুঁজুন..." aria-label="Search videos"
+                    class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition" />
+                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+                @if (searchQuery()) {
+                <button type="button" (click)="searchQuery.set('')" aria-label="Clear search"
+                    class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs font-bold cursor-pointer">
+                    ✕
+                </button>
+                }
+            </div>
+        </div>
+
+        <!-- Category Filter Pills + Count -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+            <div class="flex flex-wrap gap-2">
+                @for (tab of filterTabs; track tab.key) {
+                <button type="button" (click)="selectCategory(tab.key)" [class]="
+              selectedCategory() === tab.key
+                ? 'px-4 py-2 rounded-lg text-sm font-semibold bg-blue-900 text-white shadow-sm transition cursor-pointer'
+                : 'px-4 py-2 rounded-lg text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 hover:text-blue-700 transition cursor-pointer'
+            ">
+                    {{ tab.label }}
+                </button>
+                }
+            </div>
+
+            <span class="text-xs font-semibold text-slate-500">
+                মোট {{ filteredVideos().length }}টি ভিডিও পাওয়া গেছে
+            </span>
+        </div>
+
+        <!-- Videos Grid or Empty State -->
+        @if (filteredVideos().length > 0) {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @for (video of filteredVideos(); track video.id; let i = $index) {
+            <article (click)="openVideo(i)"
+                class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 hover:shadow-md hover:-translate-y-0.5 transition duration-200 flex flex-col cursor-pointer group">
+                <div class="h-52 w-full overflow-hidden bg-slate-900 relative">
+                    <img [src]="video.thumbnail" [alt]="video.title"
+                        class="w-full h-full object-cover object-center opacity-85 group-hover:scale-105 transition duration-300" />
+                    <div class="absolute inset-0 bg-slate-950/25 flex items-center justify-center">
+                        <span
+                            class="w-13 h-13 rounded-full bg-white/95 text-blue-900 shadow-lg flex items-center justify-center group-hover:scale-110 transition">
+                            <svg class="w-5 h-5 translate-x-0.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                <polygon points="6,4 20,12 6,20"></polygon>
+                            </svg>
+                        </span>
+                    </div>
+                    <span
+                        [class]="'absolute top-3 left-3 text-xs font-semibold px-2.5 py-1 rounded-full border backdrop-blur-xs ' + video.badgeClass">
+                        {{ video.categoryLabel }}
+                    </span>
+                    <span
+                        class="absolute bottom-3 right-3 bg-slate-950/85 text-white text-xs font-semibold px-2.5 py-1 rounded-md">
+                        {{ video.duration }}
+                    </span>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs font-medium text-slate-500 mb-1">
+                            {{ video.eventLabel }}
+                        </p>
+                        <h3 class="text-lg font-bold text-slate-900 mb-2 group-hover:text-blue-700 transition">
+                            {{ video.title }}
+                        </h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            {{ video.description }}
+                        </p>
+                    </div>
+
+                    <div
+                        class="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-blue-700">
+                        <span>ভিডিও প্লে করুন</span>
+                        <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                            <polygon points="6,4 20,12 6,20"></polygon>
+                        </svg>
+                    </div>
+                </div>
+            </article>
+            }
+        </div>
+        } @else {
+        <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-3 shadow-xs">
+            <p class="text-lg font-bold text-slate-800">কোনো ভিডিও পাওয়া যায়নি</p>
+            <p class="text-sm text-slate-500 max-w-md mx-auto">
+                আপনার অনুসন্ধান বা নির্বাচিত ক্যাটাগরির সাথে মিলে এমন কোনো ভিডিও নেই। ফিল্টার রিসেট করে আবার চেষ্টা
+                করুন।
+            </p>
+            <button type="button" (click)="resetFilters()"
+                class="mt-2 px-5 py-2 rounded-lg bg-blue-900 text-white text-sm font-semibold hover:bg-blue-800 transition cursor-pointer">
+                সব ফিল্টার রিসেট করুন
+            </button>
+        </div>
+        }
+    </div>
+
+    <!-- Bottom CTA Banner -->
+    <div class="max-w-6xl mx-auto px-4 pb-14">
+        <div
+            class="bg-gradient-to-r from-blue-800 via-blue-900 to-slate-900 text-white rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+            <div>
+                <h2 class="text-2xl md:text-3xl font-bold mb-2">
+                    স্থিরচিত্র বা যোগাযোগের তথ্য প্রয়োজন?
+                </h2>
+                <p class="text-blue-100 text-sm md:text-base">
+                    অনুষ্ঠানের ছবি দেখতে Photo Gallery দেখুন অথবা সরাসরি Contact Us পেজে যোগাযোগ করুন।
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+                <a routerLink="/photo-gallery"
+                    class="px-5 py-2.5 bg-amber-400 text-slate-900 font-semibold rounded-lg hover:bg-amber-500 transition">
+                    Photo Gallery
+                </a>
+                <a routerLink="/contact"
+                    class="px-5 py-2.5 bg-white/15 hover:bg-white/25 text-white font-semibold rounded-lg border border-white/25 transition">
+                    Contact Us
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Smart Video Player Modal with Prev / Next & Keyboard Support -->
+    @if (activeVideo(); as current) {
+    <div (click)="closeVideo()"
+        class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4">
+        <div (click)="$event.stopPropagation()"
+            class="bg-white rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="relative bg-slate-950 aspect-video w-full">
+                @if (safeActiveVideoUrl(); as safeUrl) {
+                <iframe [src]="safeUrl" [title]="current.title" class="w-full h-full"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen></iframe>
+                }
+                <button type="button" (click)="closeVideo()" aria-label="Close video player"
+                    class="absolute top-3 right-3 w-9 h-9 rounded-full bg-slate-950/80 text-white hover:bg-slate-900 flex items-center justify-center text-base font-bold transition cursor-pointer">
+                    ✕
+                </button>
+            </div>
+
+            <div class="p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                    <span
+                        [class]="'inline-block text-xs font-semibold px-3 py-1 rounded-full border ' + current.badgeClass">
+                        {{ current.categoryLabel }}
+                    </span>
+                    <span class="text-xs font-medium text-slate-500">
+                        {{ current.eventLabel }} • {{ current.duration }}
+                    </span>
+                </div>
+
+                <h3 class="text-xl font-bold text-slate-900 mb-2">
+                    {{ current.title }}
+                </h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                    {{ current.description }}
+                </p>
+
+                @if (filteredVideos().length > 1) {
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                    <button type="button" (click)="prevVideo()"
+                        class="px-4 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-sm font-semibold transition cursor-pointer">
+                        ← আগের ভিডিও
+                    </button>
+                    <span class="text-xs font-medium text-slate-400 hidden sm:inline">
+                        ← / → কি দিয়ে ভিডিও পরিবর্তন করুন • Esc দিয়ে বন্ধ করুন
+                    </span>
+                    <button type="button" (click)="nextVideo()"
+                        class="px-4 py-2 rounded-lg bg-blue-900 hover:bg-blue-800 text-white text-sm font-semibold transition cursor-pointer">
+                        পরের ভিডিও →
+                    </button>
+                </div>
+                }
+            </div>
+        </div>
+    </div>
+    }
+
+</section>

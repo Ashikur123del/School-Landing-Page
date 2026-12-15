@@ -5,6 +5,8 @@ import { Contact } from './pages/contact/contact';
 import { MissionVision } from './pages/mission-vision/mission-vision';
 import { Infrastructure } from './pages/infrastructure/infrastructure';
 import { Curriculum } from './pages/curriculum/curriculum';
+import { PhotoGallery } from './pages/photo-gallery/photo-gallery';
+import { VideoGallery } from './pages/video-gallery/video-gallery';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -12,6 +14,8 @@ export const routes: Routes = [
   { path: 'contact', component: Contact },
   { path: 'mission-vision', component: MissionVision },
   { path: 'infrastructure', component: Infrastructure },
-  { path: 'curriculum', component: Curriculum }
+  { path: 'curriculum', component: Curriculum },
+  { path: 'photo-gallery', component: PhotoGallery },
+  { path: 'video-gallery', component: VideoGallery }
 ];
 

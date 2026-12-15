@@ -1,4 +1,272 @@
-<h2 class="text-3xl font-bold mb-4">Contact</h2>
-<p class="text-gray-700">
-  You can contact us at contact@example.com
-</p>
+<section class="min-h-screen bg-gradient-to-b from-slate-50 via-blue-50/35 to-slate-100 text-slate-800">
+
+  <!-- Hero Banner -->
+  <div class="relative overflow-hidden bg-slate-900 text-white py-16 md:py-20 px-4">
+    <img [src]="bannerImage" alt="এ. কে. স্কুল এন্ড কলেজ যোগাযোগ"
+      class="absolute inset-0 w-full h-full object-cover object-center opacity-40" />
+    <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-blue-950/75 to-slate-950/85"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto text-center">
+      <span
+        class="inline-block bg-white/10 border border-white/20 text-blue-100 text-xs md:text-sm font-medium px-4 py-1.5 rounded-full mb-4">
+        EIIN: 108451 • School Code: 1131 • College Code: 1835 • Thana: 19
+      </span>
+      <h1 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+        যোগাযোগ করুন (Contact Us)
+      </h1>
+      <p class="max-w-2xl mx-auto text-blue-100/90 text-base md:text-lg leading-relaxed">
+        ভর্তি, একাডেমিক কার্যক্রম, সনদ বা যেকোনো দাপ্তরিক তথ্যের জন্য এ. কে. স্কুল এন্ড কলেজের সাথে সরাসরি যোগাযোগ করুন।
+      </p>
+    </div>
+  </div>
+
+  <!-- Institution Code Strip -->
+  <div class="max-w-6xl mx-auto px-4 -mt-8 relative z-10">
+    <div
+      class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white/95 backdrop-blur rounded-2xl shadow-md border border-slate-200/80 p-5 text-center">
+      @for (item of institutionCodes; track item.label) {
+      <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
+          {{ item.label }}
+        </p>
+        <p class="text-xl md:text-2xl font-bold text-blue-900 mt-1">
+          {{ item.value }}
+        </p>
+      </div>
+      }
+    </div>
+  </div>
+
+  <!-- Main Contact Grid: Info Cards + Message Form -->
+  <div class="max-w-6xl mx-auto px-4 py-12">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- Left Column: Contact Info Cards -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-0.5 block">
+              Get In Touch
+            </span>
+            <h2 class="text-2xl font-bold text-slate-900">
+              দাপ্তরিক যোগাযোগের তথ্য
+            </h2>
+          </div>
+
+          <span [class]="'text-xs font-semibold px-3 py-1 rounded-full border ' + officeStatus().badgeClass">
+            {{ officeStatus().label }}
+          </span>
+        </div>
+
+        @for (card of contactCards; track card.id) {
+        <div (click)="copyValue(card.id, card.copyableValue)" [class]="
+              card.copyableValue
+                ? 'bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:border-blue-300 hover:shadow-md transition cursor-pointer group'
+                : 'bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80'
+            ">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <h3 class="text-base font-bold text-slate-900 group-hover:text-blue-700 transition">
+              {{ card.title }}
+            </h3>
+            @if (copiedFieldId() === card.id) {
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-600 text-white">
+              Copied ✓
+            </span>
+            } @else {
+            <span [class]="'text-xs font-semibold px-2.5 py-0.5 rounded-full border ' + card.badgeClass">
+              {{ card.badgeText }}
+            </span>
+            }
+          </div>
+          <p class="text-sm font-semibold text-blue-900">
+            {{ card.primaryValue }}
+          </p>
+          <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+            {{ card.secondaryValue }}
+          </p>
+        </div>
+        }
+      </div>
+
+      <!-- Right Column: Smart Contact Form -->
+      <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+        <div class="mb-5">
+          <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1 block">
+            Send a Message
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900">
+            সরাসরি বার্তা পাঠান
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            দ্রুত পূরণ করতে নিচের যেকোনো একটি টেমপ্লেট বেছে নিতে পারেন অথবা নিজস্ব বার্তা লিখুন।
+          </p>
+        </div>
+
+        <!-- Quick Message Templates -->
+        <div class="mb-6 flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 mr-1">দ্রুত টেমপ্লেট:</span>
+          @for (tpl of quickTemplates; track tpl.label) {
+          <button type="button" (click)="applyTemplate(tpl)"
+            class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-50 text-blue-800 border border-blue-200/80 hover:bg-blue-100 transition cursor-pointer">
+            + {{ tpl.label }}
+          </button>
+          }
+        </div>
+
+        @if (submitted() && submittedSummary(); as summary) {
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-6 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="inline-block bg-emerald-700 text-white text-xs font-semibold px-3 py-1 rounded-full">
+              বার্তা গৃহীত হয়েছে
+            </span>
+            <span class="text-xs font-semibold text-emerald-800">
+              Ref: {{ summary.referenceId }}
+            </span>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900">
+            ধন্যবাদ, {{ summary.fullName }}!
+          </h3>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            আপনার <strong>{{ summary.topicLabel }}</strong> সংক্রান্ত বার্তাটি রেকর্ড করা হয়েছে। দাপ্তরিক সময়সূচি
+            অনুযায়ী প্রয়োজনীয় ব্যবস্থা নেওয়া হবে।
+          </p>
+          <button type="button" (click)="resetForm()"
+            class="px-5 py-2.5 rounded-lg bg-blue-900 text-white text-sm font-semibold hover:bg-blue-800 transition cursor-pointer">
+            নতুন বার্তা পাঠান
+          </button>
+        </div>
+        } @else {
+        <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-5" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Full Name -->
+            <div>
+              <label for="fullName" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                পূর্ণ নাম <span class="text-rose-600">*</span>
+              </label>
+              <input id="fullName" type="text" formControlName="fullName" placeholder="আপনার নাম লিখুন" [class]="
+                    f.fullName.touched && f.fullName.invalid
+                      ? 'w-full px-4 py-2.5 rounded-xl bg-rose-50/40 border border-rose-300 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/25 transition'
+                      : 'w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition'
+                  " />
+              @if (f.fullName.touched && f.fullName.invalid) {
+              <p class="text-xs text-rose-600 mt-1">
+                অনুগ্রহ করে কমপক্ষে ২ অক্ষরের পূর্ণ নাম লিখুন।
+              </p>
+              }
+            </div>
+
+            <!-- Phone -->
+            <div>
+              <label for="phone" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                মোবাইল নম্বর <span class="text-rose-600">*</span>
+              </label>
+              <input id="phone" type="tel" formControlName="phone" placeholder="01XXXXXXXXX" [class]="
+                    f.phone.touched && f.phone.invalid
+                      ? 'w-full px-4 py-2.5 rounded-xl bg-rose-50/40 border border-rose-300 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/25 transition'
+                      : 'w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition'
+                  " />
+              @if (f.phone.touched && f.phone.invalid) {
+              <p class="text-xs text-rose-600 mt-1">
+                অনুগ্রহ করে একটি সঠিক মোবাইল নম্বর লিখুন।
+              </p>
+              }
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Email -->
+            <div>
+              <label for="email" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                ইমেইল ঠিকানা (ঐচ্ছিক)
+              </label>
+              <input id="email" type="email" formControlName="email" placeholder="example@email.com" [class]="
+                    f.email.touched && f.email.invalid
+                      ? 'w-full px-4 py-2.5 rounded-xl bg-rose-50/40 border border-rose-300 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/25 transition'
+                      : 'w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition'
+                  " />
+              @if (f.email.touched && f.email.invalid) {
+              <p class="text-xs text-rose-600 mt-1">
+                অনুগ্রহ করে সঠিক ইমেইল ঠিকানা দিন।
+              </p>
+              }
+            </div>
+
+            <!-- Topic -->
+            <div>
+              <label for="topic" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                বিষয় নির্বাচন করুন <span class="text-rose-600">*</span>
+              </label>
+              <select id="topic" formControlName="topic"
+                class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition">
+                @for (t of topics; track t.value) {
+                <option [value]="t.value">{{ t.label }}</option>
+                }
+              </select>
+            </div>
+          </div>
+
+          <!-- Message -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <label for="message" class="block text-sm font-semibold text-slate-800">
+                আপনার বার্তা বা প্রশ্ন <span class="text-rose-600">*</span>
+              </label>
+              <span class="text-xs font-medium text-slate-400">
+                {{ messageLength() }}/600
+              </span>
+            </div>
+            <textarea id="message" rows="4" formControlName="message"
+              placeholder="বিস্তারিত তথ্য বা প্রশ্ন এখানে লিখুন..." [class]="
+                  f.message.touched && f.message.invalid
+                    ? 'w-full px-4 py-2.5 rounded-xl bg-rose-50/40 border border-rose-300 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-rose-500/25 transition resize-y'
+                    : 'w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition resize-y'
+                "></textarea>
+            @if (f.message.touched && f.message.invalid) {
+            <p class="text-xs text-rose-600 mt-1">
+              অনুগ্রহ করে কমপক্ষে ১০ থেকে সর্বোচ্চ ৬০০ অক্ষরের মধ্যে বার্তা লিখুন।
+            </p>
+            }
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-slate-500">
+              <span class="text-rose-600">*</span> চিহ্নিত ঘরগুলো আবশ্যক
+            </span>
+            <button type="submit"
+              class="px-6 py-2.5 rounded-xl bg-blue-900 text-white text-sm font-semibold hover:bg-blue-800 shadow-sm transition cursor-pointer">
+              বার্তা পাঠান →
+            </button>
+          </div>
+        </form>
+        }
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bottom CTA Banner -->
+  <div class="max-w-6xl mx-auto px-4 pb-14">
+    <div
+      class="bg-gradient-to-r from-blue-800 via-blue-900 to-slate-900 text-white rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold mb-2">
+          প্রতিষ্ঠান সম্পর্কে আরও জানতে চান?
+        </h2>
+        <p class="text-blue-100 text-sm md:text-base">
+          আমাদের পরিচিতি দেখতে About পেজ অথবা শিক্ষাক্রম দেখতে Curriculum পেজ ঘুরে দেখুন।
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-3 shrink-0">
+        <a routerLink="/about"
+          class="px-5 py-2.5 bg-amber-400 text-slate-900 font-semibold rounded-lg hover:bg-amber-500 transition">
+          About Us
+        </a>
+        <a routerLink="/curriculum"
+          class="px-5 py-2.5 bg-white/15 hover:bg-white/25 text-white font-semibold rounded-lg border border-white/25 transition">
+          Curriculum
+        </a>
+      </div>
+    </div>
+  </div>
+
+</section>
