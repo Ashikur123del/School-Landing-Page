@@ -17,7 +17,7 @@
                 শিক্ষার্থী তথ্য (Student Information)
             </h1>
             <p class="max-w-2xl mx-auto text-blue-100/90 text-base md:text-lg leading-relaxed">
-                এ. কে. স্কুল এন্ড কলেজের শ্রেণি, শাখা, শিফট, রোল ও শিক্ষার্থী আইডি অনুযায়ী শিক্ষার্থী তথ্য অনুসন্ধান
+                এ. কে. স্কুল এন্ড কলেজের ভার্সন, সেশন, শিফট, শ্রেণি, গ্রুপ ও শাখা অনুযায়ী শিক্ষার্থী তথ্য অনুসন্ধান
                 করুন।
             </p>
         </div>
@@ -37,7 +37,7 @@
             </div>
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">শিফট ব্যবস্থা</p>
-                <p class="text-xl md:text-2xl font-bold text-blue-900 mt-1">প্রভাত ও দিবা</p>
+                <p class="text-xl md:text-2xl font-bold text-blue-900 mt-1">Morning ও Day</p>
             </div>
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">প্রদর্শিত রেকর্ড</p>
@@ -46,72 +46,118 @@
         </div>
     </div>
 
-    <!-- Filter, Search & Student List -->
-    <div class="max-w-6xl mx-auto px-4 py-12">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-6">
-            <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1.5 block">
-                    Student Directory
-                </span>
-                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">
-                    শ্রেণি ও শাখাভিত্তিক শিক্ষার্থী তালিকা
-                </h2>
+    <!-- Filter Panel & Student Table -->
+    <div class="max-w-6xl mx-auto px-4 py-12 space-y-6">
+
+        <!-- Filter Panel -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 md:p-7">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 block">
+                        Student Search Filter
+                    </span>
+                    <h2 class="text-xl md:text-2xl font-bold text-slate-900">
+                        শিক্ষার্থী তালিকা অনুসন্ধান
+                    </h2>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button type="button" (click)="toggleRollSort()"
+                        class="px-3.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-800 transition cursor-pointer">
+                        Roll: {{ rollSort() === 'asc' ? 'Asc ↑' : 'Desc ↓' }}
+                    </button>
+
+                    @if (hasActiveFilter()) {
+                    <button type="button" (click)="clearFilters()"
+                        class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 transition cursor-pointer">
+                        রিসেট
+                    </button>
+                    }
+                </div>
             </div>
 
-            <!-- Search + Sort Controls -->
-            <div class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
-                <input type="text" [value]="searchQuery()" (input)="onSearchInput($any($event.target).value)"
-                    placeholder="নাম, রোল, শিক্ষার্থী আইডি বা অভিভাবক..."
-                    class="w-full sm:w-72 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Select Version -->
+                <select [value]="selectedVersion()" (change)="selectedVersion.set($any($event.target).value)"
+                    aria-label="Select Version"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition cursor-pointer">
+                    <option value="">Select Version</option>
+                    @for (ver of versions; track ver) {
+                    <option [value]="ver">{{ ver }}</option>
+                    }
+                </select>
 
-                <button type="button" (click)="toggleRollSort()"
-                    class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition cursor-pointer whitespace-nowrap">
-                    রোল: {{ rollSort() === 'asc' ? 'ছোট থেকে বড় ↑' : 'বড় থেকে ছোট ↓' }}
+                <!-- Select Session -->
+                <select [value]="selectedSession()" (change)="selectedSession.set($any($event.target).value)"
+                    aria-label="Select Session"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition cursor-pointer">
+                    <option value="">Select Session</option>
+                    @for (ses of sessions; track ses) {
+                    <option [value]="ses">{{ ses }}</option>
+                    }
+                </select>
+
+                <!-- Select Shift -->
+                <select [value]="selectedShift()" (change)="selectedShift.set($any($event.target).value)"
+                    aria-label="Select Shift"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition cursor-pointer">
+                    <option value="">Select Shift</option>
+                    @for (sh of shifts; track sh) {
+                    <option [value]="sh">{{ sh }}</option>
+                    }
+                </select>
+
+                <!-- Select Class -->
+                <select [value]="selectedClass()" (change)="selectedClass.set($any($event.target).value)"
+                    aria-label="Select Class"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition cursor-pointer">
+                    <option value="">Select Class</option>
+                    @for (cls of classes; track cls) {
+                    <option [value]="cls">{{ cls }}</option>
+                    }
+                </select>
+
+                <!-- Select Group -->
+                <select [value]="selectedGroup()" (change)="selectedGroup.set($any($event.target).value)"
+                    aria-label="Select Group"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition cursor-pointer">
+                    <option value="">Select Group</option>
+                    @for (grp of groups; track grp) {
+                    <option [value]="grp">{{ grp }}</option>
+                    }
+                </select>
+
+                <!-- Select Section -->
+                <select [value]="selectedSection()" (change)="selectedSection.set($any($event.target).value)"
+                    aria-label="Select Section"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition cursor-pointer">
+                    <option value="">Select Section</option>
+                    @for (sec of sections; track sec) {
+                    <option [value]="sec">{{ sec }}</option>
+                    }
+                </select>
+
+                <!-- Keyword Search -->
+                <input type="text" [value]="searchInput()" (input)="searchInput.set($any($event.target).value)"
+                    (keyup.enter)="onSearch()" placeholder="নাম, রোল বা শিক্ষার্থী আইডি..."
+                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition" />
+
+                <!-- Search Button -->
+                <button type="button" (click)="onSearch()"
+                    class="w-full py-2.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shadow-xs transition cursor-pointer">
+                    Search
                 </button>
             </div>
         </div>
 
-        <!-- Class & Shift Filter Bar -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-8">
-            <div class="flex flex-wrap gap-2">
-                @for (item of classFilters; track item.key) {
-                <button type="button" (click)="selectGroup(item.key)" [class]="
-              selectedGroup() === item.key
-                ? 'px-4 py-2 rounded-lg text-sm font-semibold bg-blue-900 text-white shadow-sm transition cursor-pointer'
-                : 'px-4 py-2 rounded-lg text-sm font-medium bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 hover:text-blue-700 transition cursor-pointer'
-            ">
-                    {{ item.label }}
-                </button>
-                }
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-                @for (sh of shiftFilters; track sh.key) {
-                <button type="button" (click)="selectShift(sh.key)" [class]="
-              selectedShift() === sh.key
-                ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition cursor-pointer'
-                : 'px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition cursor-pointer'
-            ">
-                    {{ sh.label }}
-                </button>
-                }
-
-                @if (hasActiveFilter()) {
-                <button type="button" (click)="clearFilters()"
-                    class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 transition cursor-pointer">
-                    রিসেট
-                </button>
-                }
-            </div>
-        </div>
-
+        <!-- Results Table -->
         @if (filteredStudents().length === 0) {
         <div class="bg-white rounded-2xl p-10 text-center border border-slate-200/80 shadow-xs">
             <p class="text-base font-semibold text-slate-800 mb-2">
                 কোনো শিক্ষার্থীর তথ্য পাওয়া যায়নি।
             </p>
             <p class="text-sm text-slate-500 mb-4">
-                অন্য কোনো শ্রেণি, শিফট বা সার্চ শব্দ দিয়ে চেষ্টা করুন।
+                অন্য কোনো অপশন নির্বাচন করে আবার Search করুন।
             </p>
             <button type="button" (click)="clearFilters()"
                 class="px-5 py-2 rounded-lg bg-blue-900 text-white text-sm font-semibold hover:bg-blue-800 transition cursor-pointer">
@@ -124,40 +170,34 @@
                 <table class="w-full text-left border-collapse">
                     <thead>
                         <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
-                            <th class="py-3.5 px-4 font-semibold">রোল</th>
-                            <th class="py-3.5 px-4 font-semibold">শিক্ষার্থী আইডি</th>
-                            <th class="py-3.5 px-4 font-semibold">শিক্ষার্থীর নাম</th>
-                            <th class="py-3.5 px-4 font-semibold">শ্রেণি ও শাখা</th>
-                            <th class="py-3.5 px-4 font-semibold">শিফট</th>
-                            <th class="py-3.5 px-4 font-semibold">অভিভাবক</th>
-                            <th class="py-3.5 px-4 font-semibold text-right">তথ্য</th>
+                            <th class="py-3.5 px-4 font-semibold">Roll</th>
+                            <th class="py-3.5 px-4 font-semibold">Image</th>
+                            <th class="py-3.5 px-4 font-semibold">Name</th>
+                            <th class="py-3.5 px-4 font-semibold">Session</th>
+                            <th class="py-3.5 px-4 font-semibold">Version</th>
+                            <th class="py-3.5 px-4 font-semibold">Shift</th>
+                            <th class="py-3.5 px-4 font-semibold">Section</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-200/80 text-sm">
+                    <tbody class="divide-y divide-slate-200/80 text-sm text-slate-700">
                         @for (st of filteredStudents(); track st.id) {
-                        <tr (click)="openStudentModal(st)" class="hover:bg-blue-50/60 transition cursor-pointer">
-                            <td class="py-3.5 px-4 font-bold text-blue-900 whitespace-nowrap">{{ st.roll }}</td>
-                            <td class="py-3.5 px-4 font-mono text-xs text-slate-600 whitespace-nowrap">{{ st.studentId
-                                }}</td>
-                            <td class="py-3.5 px-4 font-semibold text-slate-900 whitespace-nowrap">
+                        <tr (click)="openStudentModal(st)"
+                            class="odd:bg-slate-50/75 even:bg-white hover:bg-blue-50/60 transition cursor-pointer">
+                            <td class="py-3 px-4 font-bold text-blue-900 whitespace-nowrap">{{ st.roll }}</td>
+                            <td class="py-3 px-4 whitespace-nowrap">
+                                <img [src]="st.image" [alt]="st.name" (error)="onImageError($event)"
+                                    class="w-12 h-12 rounded-lg object-cover object-top border border-slate-200 bg-slate-100" />
+                            </td>
+                            <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">
                                 <span>{{ st.name }}</span>
-                                <span
-                                    class="ml-2 inline-block px-2 py-0.5 text-[11px] font-semibold rounded-full bg-emerald-100 text-emerald-800">
-                                    {{ st.status }}
+                                <span class="block text-xs font-normal text-slate-500">
+                                    Class: {{ st.className }} • {{ st.group }}
                                 </span>
                             </td>
-                            <td class="py-3.5 px-4 text-slate-700 whitespace-nowrap">
-                                <span>{{ st.className }}</span>
-                                <span class="block text-xs text-blue-700">{{ st.groupLabel }}</span>
-                            </td>
-                            <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">{{ st.shift }}</td>
-                            <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap">{{ st.guardianName }}</td>
-                            <td class="py-3.5 px-4 text-right whitespace-nowrap">
-                                <button type="button" (click)="openStudentModal(st); $event.stopPropagation()"
-                                    class="px-3 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-800 hover:bg-blue-100 transition cursor-pointer">
-                                    বিস্তারিত
-                                </button>
-                            </td>
+                            <td class="py-3 px-4 whitespace-nowrap">{{ st.session }}</td>
+                            <td class="py-3 px-4 whitespace-nowrap">{{ st.version }}</td>
+                            <td class="py-3 px-4 whitespace-nowrap">{{ st.shift }}</td>
+                            <td class="py-3 px-4 font-semibold text-slate-800 whitespace-nowrap">{{ st.section }}</td>
                         </tr>
                         }
                     </tbody>
@@ -165,6 +205,7 @@
             </div>
         </div>
         }
+
     </div>
 
     <!-- Student Details Modal -->
@@ -175,9 +216,13 @@
             class="bg-white rounded-2xl max-w-md w-full shadow-xl border border-slate-200 overflow-hidden">
             <div
                 class="bg-gradient-to-r from-slate-900 to-blue-900 text-white px-6 py-4 flex items-center justify-between">
-                <div>
-                    <p class="text-xs text-blue-200 font-mono">শিক্ষার্থী আইডি: {{ student.studentId }}</p>
-                    <h3 class="text-lg font-bold">{{ student.name }}</h3>
+                <div class="flex items-center gap-3">
+                    <img [src]="student.image" [alt]="student.name" (error)="onImageError($event)"
+                        class="w-12 h-12 rounded-lg object-cover object-top border border-white/25 bg-slate-800" />
+                    <div>
+                        <p class="text-xs text-blue-200 font-mono">শিক্ষার্থী আইডি: {{ student.studentId }}</p>
+                        <h3 class="text-base font-bold">{{ student.name }}</h3>
+                    </div>
                 </div>
                 <button type="button" (click)="closeStudentModal()" aria-label="Close modal"
                     class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold cursor-pointer">
@@ -185,34 +230,30 @@
                 </button>
             </div>
 
-            <div class="p-6 space-y-3 text-sm text-slate-700">
+            <div class="p-6 space-y-2.5 text-sm text-slate-700">
+                <div class="flex justify-between py-1.5 border-b border-slate-100">
+                    <span class="text-slate-500">Roll</span>
+                    <span class="font-bold text-blue-900">{{ student.roll }}</span>
+                </div>
                 <div class="flex justify-between py-1.5 border-b border-slate-100">
                     <span class="text-slate-500">শিক্ষার্থী আইডি</span>
                     <span class="font-mono text-xs font-semibold text-slate-900">{{ student.studentId }}</span>
                 </div>
                 <div class="flex justify-between py-1.5 border-b border-slate-100">
-                    <span class="text-slate-500">রোল নম্বর</span>
-                    <span class="font-bold text-blue-900">{{ student.roll }}</span>
+                    <span class="text-slate-500">Class & Group</span>
+                    <span class="font-semibold text-slate-900">{{ student.className }} ({{ student.group }})</span>
                 </div>
                 <div class="flex justify-between py-1.5 border-b border-slate-100">
-                    <span class="text-slate-500">শ্রেণি ও শাখা</span>
-                    <span class="font-semibold text-slate-900">{{ student.className }}</span>
+                    <span class="text-slate-500">Session / Version / Shift</span>
+                    <span>{{ student.session }} • {{ student.version }} • {{ student.shift }}</span>
                 </div>
                 <div class="flex justify-between py-1.5 border-b border-slate-100">
-                    <span class="text-slate-500">গ্রুপ / বিভাগ</span>
-                    <span>{{ student.groupLabel }}</span>
-                </div>
-                <div class="flex justify-between py-1.5 border-b border-slate-100">
-                    <span class="text-slate-500">শিফট</span>
-                    <span>{{ student.shift }}</span>
+                    <span class="text-slate-500">Section</span>
+                    <span class="font-semibold">{{ student.section }}</span>
                 </div>
                 <div class="flex justify-between py-1.5 border-b border-slate-100">
                     <span class="text-slate-500">অভিভাবক</span>
                     <span>{{ student.guardianName }}</span>
-                </div>
-                <div class="flex justify-between py-1.5 border-b border-slate-100">
-                    <span class="text-slate-500">যোগাযোগ</span>
-                    <span class="font-mono text-xs">{{ student.guardianPhone }}</span>
                 </div>
                 <div class="flex justify-between py-1.5">
                     <span class="text-slate-500">উপস্থিতি</span>
