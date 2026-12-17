@@ -53,13 +53,37 @@
                 class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
                 Curriculum
               </a>
-              <a routerLink="/faculty"
-                class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
-                Faculty
-              </a>
               <a routerLink="/timetable"
                 class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
                 Timetable
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Teacher, Student & Result Dropdown -->
+        <div class="relative group py-2">
+          <button type="button"
+            class="text-slate-700 group-hover:text-blue-700 group-hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer">
+            Teacher &amp; Student
+            <svg class="ml-1 w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+            </svg>
+          </button>
+          <div class="absolute left-0 top-full hidden group-hover:block pt-2 w-48 z-50">
+            <div class="bg-white shadow-lg rounded-lg border border-slate-200/80 overflow-hidden py-1">
+              <a routerLink="/teacher"
+                class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+                Teacher
+              </a>
+              <a routerLink="/student"
+                class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+                Student
+              </a>
+              <a routerLink="/result"
+                class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+                Result
               </a>
             </div>
           </div>
@@ -214,13 +238,37 @@
             class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
             Curriculum
           </a>
-          <a routerLink="/faculty" (click)="closeMobileMenu()"
-            class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
-            Faculty
-          </a>
           <a routerLink="/timetable" (click)="closeMobileMenu()"
             class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
             Timetable
+          </a>
+        </div>
+        }
+      </div>
+
+      <!-- Mobile: Teacher, Student & Result -->
+      <div>
+        <button type="button" (click)="toggleMobileDropdown('records')"
+          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          <span>Teacher &amp; Student</span>
+          <svg class="w-4 h-4 transition-transform" [class.rotate-180]="activeMobileDropdown() === 'records'"
+            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+        @if (activeMobileDropdown() === 'records') {
+        <div class="pl-6 pr-2 py-1 space-y-1 bg-slate-50/80 rounded-lg mt-1">
+          <a routerLink="/teacher" (click)="closeMobileMenu()"
+            class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
+            Teacher
+          </a>
+          <a routerLink="/student" (click)="closeMobileMenu()"
+            class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
+            Student
+          </a>
+          <a routerLink="/result" (click)="closeMobileMenu()"
+            class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
+            Result
           </a>
         </div>
         }

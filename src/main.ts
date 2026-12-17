@@ -6,7 +6,6 @@ bootstrapApplication(App, appConfig)
   .catch((err) => console.error(err));
 
 
-
 // import { bootstrapApplication } from '@angular/platform-browser';
 // import {
 //   provideHttpClient,

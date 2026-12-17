@@ -7,6 +7,9 @@ import { Infrastructure } from './pages/infrastructure/infrastructure';
 import { Curriculum } from './pages/curriculum/curriculum';
 import { PhotoGallery } from './pages/photo-gallery/photo-gallery';
 import { VideoGallery } from './pages/video-gallery/video-gallery';
+import { Teacher } from './pages/teacher/teacher';
+import { Studentinfo } from './pages/studentinfo/studentinfo';
+import { ResultInfo } from './pages/result-info/result-info';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -16,6 +19,9 @@ export const routes: Routes = [
   { path: 'infrastructure', component: Infrastructure },
   { path: 'curriculum', component: Curriculum },
   { path: 'photo-gallery', component: PhotoGallery },
-  { path: 'video-gallery', component: VideoGallery }
+  { path: 'video-gallery', component: VideoGallery },
+  { path: 'teacher', component: Teacher },
+  { path: 'student', component: Studentinfo },
+  { path: 'result', component: ResultInfo }
 ];
 

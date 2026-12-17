@@ -4,7 +4,6 @@ import { Counter } from '../../components/counter/counter';
 import { Tutorial } from '../../components/tutorial/tutorial';
 import { Speach } from '../../components/speach/speach';
 import { Corner } from '../../components/corner/corner';
-import { Teacher } from '../../components/teacher/teacher';
 import { Management } from '../../components/management/management';
 import { History } from '../../components/history/history';
 import { Statistics } from '../../components/statistics/statistics';
@@ -16,12 +15,14 @@ import { Event } from '../../components/event/event';
 import { Onlineclass } from '../../components/onlineclass/onlineclass';
 import { Fastival } from '../../components/fastival/fastival';
 import { Review } from '../../components/review/review';
+import { Ourteacher } from '../../components/ourteacher/ourteacher';
+
 
 @Component({
   selector: 'app-home',
-  standalone: true, 
+  standalone: true,
   imports: [
-    Banner, Counter, Tutorial,Speach, Corner, Teacher, Management, History, Statistics, Gallery, 
+    Banner, Counter, Tutorial, Speach, Corner, Ourteacher, Management, History, Statistics, Gallery,
     Hajira, Program, Follow, Event, Onlineclass, Fastival, Review
   ],
   templateUrl: './home.html',
