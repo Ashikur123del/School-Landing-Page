@@ -10,6 +10,9 @@ import { VideoGallery } from './pages/video-gallery/video-gallery';
 import { Teacher } from './pages/teacher/teacher';
 import { Studentinfo } from './pages/studentinfo/studentinfo';
 import { ResultInfo } from './pages/result-info/result-info';
+import { Career } from './pages/career/career';
+import { Notice } from './pages/notice/notice';
+
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -22,6 +25,8 @@ export const routes: Routes = [
   { path: 'video-gallery', component: VideoGallery },
   { path: 'teacher', component: Teacher },
   { path: 'student', component: Studentinfo },
-  { path: 'result', component: ResultInfo }
+  { path: 'result', component: ResultInfo },
+  { path: 'career', component: Career },
+  { path: 'notice', component: Notice }
 ];
 
