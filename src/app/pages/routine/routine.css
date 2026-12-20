@@ -1,0 +1,11 @@
+:host {
+  display: block;
+}
+
+@media print {
+  .fixed,
+  button,
+  a {
+    display: none !important;
+  }
+}
