@@ -1,25 +1,47 @@
-<nav class="bg-white/95 backdrop-blur-sm shadow-sm border-b border-slate-200 relative z-50">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex justify-between items-center h-16">
+@if (isScrolled()) {
+<div class="h-16" aria-hidden="true"></div>
+}
+
+<nav [class]="
+    isScrolled()
+      ? 'fixed top-0 inset-x-0 z-50 border-b border-slate-200/80 bg-gradient-to-r from-slate-950/95 via-blue-950/95 to-slate-900/95 backdrop-blur-md shadow-lg shadow-slate-950/20 text-white transition-all duration-300'
+      : 'relative z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm shadow-sm text-slate-700 transition-all duration-300'
+  ">
+  <!-- Subtle ambient glow overlay when scrolled -->
+  @if (isScrolled()) {
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(59,130,246,0.22),transparent_55%)]"
+    aria-hidden="true">
+  </div>
+  }
+
+  <div class="relative max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16 gap-3">
 
       <!-- Left: Desktop Navigation Links -->
-      <div class="hidden lg:flex items-center space-x-1 xl:space-x-2">
-        <a routerLink="/"
-          class="text-slate-700 hover:text-blue-700 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition">
+      <div class="hidden lg:flex items-center space-x-0.5 xl:space-x-1.5 min-w-0">
+        <a routerLink="/" [class]="
+            isScrolled()
+              ? 'text-slate-100 hover:text-white hover:bg-white/10 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition'
+              : 'text-slate-700 hover:text-blue-700 hover:bg-blue-50 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition'
+          ">
           Home
         </a>
 
         <!-- Institute Info Dropdown -->
         <div class="relative group py-2">
-          <button type="button"
-            class="text-slate-700 group-hover:text-blue-700 group-hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer">
+          <button type="button" [class]="
+              isScrolled()
+                ? 'text-slate-100 group-hover:text-white group-hover:bg-white/10 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer'
+                : 'text-slate-700 group-hover:text-blue-700 group-hover:bg-blue-50 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer'
+            ">
             Institute Info
             <svg class="ml-1 w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor"
               viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
             </svg>
           </button>
-          <div class="absolute left-0 top-full hidden group-hover:block pt-2 w-48 z-50">
+          <div class="absolute left-0 top-full hidden group-hover:block pt-1.5 w-48 z-50">
             <div class="bg-white shadow-lg rounded-lg border border-slate-200/80 overflow-hidden py-1">
               <a routerLink="/about"
                 class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
@@ -39,15 +61,18 @@
 
         <!-- Academic Info Dropdown -->
         <div class="relative group py-2">
-          <button type="button"
-            class="text-slate-700 group-hover:text-blue-700 group-hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer">
+          <button type="button" [class]="
+              isScrolled()
+                ? 'text-slate-100 group-hover:text-white group-hover:bg-white/10 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer'
+                : 'text-slate-700 group-hover:text-blue-700 group-hover:bg-blue-50 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer'
+            ">
             Academic Info
             <svg class="ml-1 w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor"
               viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
             </svg>
           </button>
-          <div class="absolute left-0 top-full hidden group-hover:block pt-2 w-48 z-50">
+          <div class="absolute left-0 top-full hidden group-hover:block pt-1.5 w-48 z-50">
             <div class="bg-white shadow-lg rounded-lg border border-slate-200/80 overflow-hidden py-1">
               <a routerLink="/curriculum"
                 class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
@@ -63,15 +88,18 @@
 
         <!-- Teacher, Student & Result Dropdown -->
         <div class="relative group py-2">
-          <button type="button"
-            class="text-slate-700 group-hover:text-blue-700 group-hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer">
+          <button type="button" [class]="
+              isScrolled()
+                ? 'text-slate-100 group-hover:text-white group-hover:bg-white/10 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer'
+                : 'text-slate-700 group-hover:text-blue-700 group-hover:bg-blue-50 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer'
+            ">
             Teacher &amp; Student
             <svg class="ml-1 w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor"
               viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
             </svg>
           </button>
-          <div class="absolute left-0 top-full hidden group-hover:block pt-2 w-48 z-50">
+          <div class="absolute left-0 top-full hidden group-hover:block pt-1.5 w-48 z-50">
             <div class="bg-white shadow-lg rounded-lg border border-slate-200/80 overflow-hidden py-1">
               <a routerLink="/teacher"
                 class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
@@ -91,15 +119,18 @@
 
         <!-- Gallery Dropdown -->
         <div class="relative group py-2">
-          <button type="button"
-            class="text-slate-700 group-hover:text-blue-700 group-hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer">
+          <button type="button" [class]="
+              isScrolled()
+                ? 'text-slate-100 group-hover:text-white group-hover:bg-white/10 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer'
+                : 'text-slate-700 group-hover:text-blue-700 group-hover:bg-blue-50 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer'
+            ">
             Gallery
             <svg class="ml-1 w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor"
               viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
             </svg>
           </button>
-          <div class="absolute left-0 top-full hidden group-hover:block pt-2 w-48 z-50">
+          <div class="absolute left-0 top-full hidden group-hover:block pt-1.5 w-48 z-50">
             <div class="bg-white shadow-lg rounded-lg border border-slate-200/80 overflow-hidden py-1">
               <a routerLink="/photo-gallery"
                 class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
@@ -115,15 +146,18 @@
 
         <!-- More Dropdown -->
         <div class="relative group py-2">
-          <button type="button"
-            class="text-slate-700 group-hover:text-blue-700 group-hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer">
+          <button type="button" [class]="
+              isScrolled()
+                ? 'text-slate-100 group-hover:text-white group-hover:bg-white/10 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer'
+                : 'text-slate-700 group-hover:text-blue-700 group-hover:bg-blue-50 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium flex items-center whitespace-nowrap transition cursor-pointer'
+            ">
             More
             <svg class="ml-1 w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor"
               viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
             </svg>
           </button>
-          <div class="absolute left-0 top-full hidden group-hover:block pt-2 w-48 z-50">
+          <div class="absolute left-0 top-full hidden group-hover:block pt-1.5 w-48 z-50">
             <div class="bg-white shadow-lg rounded-lg border border-slate-200/80 overflow-hidden py-1">
               <a routerLink="/notice"
                 class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
@@ -149,42 +183,108 @@
           </div>
         </div>
 
-        <a routerLink="/contact"
-          class="text-slate-700 hover:text-blue-700 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition">
+        <a routerLink="/contact" [class]="
+            isScrolled()
+              ? 'text-slate-100 hover:text-white hover:bg-white/10 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition'
+              : 'text-slate-700 hover:text-blue-700 hover:bg-blue-50 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition'
+          ">
           Contact Us
         </a>
-        <a routerLink="/career"
-          class="text-slate-700 hover:text-blue-700 hover:bg-blue-50 px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition">
+        <a routerLink="/career" [class]="
+            isScrolled()
+              ? 'text-slate-100 hover:text-white hover:bg-white/10 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition'
+              : 'text-slate-700 hover:text-blue-700 hover:bg-blue-50 px-2.5 xl:px-3 py-2 rounded-md text-sm font-medium whitespace-nowrap transition'
+          ">
           Career
         </a>
       </div>
 
-      <!-- Mobile Quick Label / Hamburger Button -->
-      <div class="flex lg:hidden items-center justify-between w-full">
-        <span class="text-sm font-semibold text-slate-700">Menu</span>
-        <button type="button" (click)="toggleMobileMenu()"
-          class="inline-flex items-center justify-center p-2 rounded-lg text-slate-700 hover:text-blue-700 hover:bg-blue-50 focus:outline-none transition"
-          aria-label="Toggle Navigation Menu">
-          @if (!mobileMenuOpen()) {
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-          </svg>
-          } @else {
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-          </svg>
-          }
-        </button>
+      <!-- Mobile & Tablet Quick Bar (< lg) -->
+      <div class="flex lg:hidden items-center justify-between w-full gap-2">
+        <span
+          [class]="isScrolled() ? 'text-sm font-semibold text-white truncate' : 'text-sm font-semibold text-slate-700 truncate'">
+          Menu
+        </span>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Mobile/Tablet Language Switcher -->
+          <div [class]="
+              isScrolled()
+                ? 'notranslate inline-flex rounded-lg border border-white/15 bg-white/10 p-0.5 text-xs font-semibold'
+                : 'notranslate inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-semibold'
+            ">
+            <button type="button" (click)="switchLang('bn')" [class]="
+                currentLang() === 'bn'
+                  ? 'cursor-pointer rounded-md bg-amber-400 px-2 sm:px-2.5 py-1 text-slate-950 transition'
+                  : isScrolled()
+                    ? 'cursor-pointer rounded-md px-2 sm:px-2.5 py-1 text-slate-200 transition hover:text-white'
+                    : 'cursor-pointer rounded-md px-2 sm:px-2.5 py-1 text-slate-700 transition hover:text-slate-900'
+              ">
+              বাংলা
+            </button>
+            <button type="button" (click)="switchLang('en')" [class]="
+                currentLang() === 'en'
+                  ? 'cursor-pointer rounded-md bg-amber-400 px-2 sm:px-2.5 py-1 text-slate-950 transition'
+                  : isScrolled()
+                    ? 'cursor-pointer rounded-md px-2 sm:px-2.5 py-1 text-slate-200 transition hover:text-white'
+                    : 'cursor-pointer rounded-md px-2 sm:px-2.5 py-1 text-slate-700 transition hover:text-slate-900'
+              ">
+              EN
+            </button>
+          </div>
+
+          <button type="button" (click)="toggleMobileMenu()" [class]="
+              isScrolled()
+                ? 'inline-flex items-center justify-center p-2 rounded-lg text-slate-100 hover:text-white hover:bg-white/10 focus:outline-none transition cursor-pointer'
+                : 'inline-flex items-center justify-center p-2 rounded-lg text-slate-700 hover:text-blue-700 hover:bg-blue-50 focus:outline-none transition cursor-pointer'
+            " aria-label="Toggle Navigation Menu" [attr.aria-expanded]="mobileMenuOpen()">
+            @if (!mobileMenuOpen()) {
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            } @else {
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+            }
+          </button>
+        </div>
       </div>
 
-      <!-- Right Action Buttons (Desktop & Tablet) -->
+      <!-- Right Action Buttons (Desktop lg+) -->
       <div class="hidden lg:flex items-center gap-2 shrink-0">
+        <!-- Desktop Language Switcher -->
+        <div [class]="
+            isScrolled()
+              ? 'notranslate inline-flex rounded-lg border border-white/15 bg-white/10 p-0.5 text-xs font-semibold'
+              : 'notranslate inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 text-xs font-semibold'
+          ">
+          <button type="button" (click)="switchLang('bn')" [class]="
+              currentLang() === 'bn'
+                ? 'cursor-pointer rounded-md bg-amber-400 px-2.5 py-1.5 text-slate-950 transition'
+                : isScrolled()
+                  ? 'cursor-pointer rounded-md px-2.5 py-1.5 text-slate-200 transition hover:text-white'
+                  : 'cursor-pointer rounded-md px-2.5 py-1.5 text-slate-700 transition hover:text-slate-900'
+            ">
+            বাংলা
+          </button>
+          <button type="button" (click)="switchLang('en')" [class]="
+              currentLang() === 'en'
+                ? 'cursor-pointer rounded-md bg-amber-400 px-2.5 py-1.5 text-slate-950 transition'
+                : isScrolled()
+                  ? 'cursor-pointer rounded-md px-2.5 py-1.5 text-slate-200 transition hover:text-white'
+                  : 'cursor-pointer rounded-md px-2.5 py-1.5 text-slate-700 transition hover:text-slate-900'
+            ">
+            English
+          </button>
+        </div>
+
         <a routerLink="/login"
-          class="px-3.5 py-2 bg-emerald-600 text-white text-sm rounded-lg hover:bg-emerald-700 font-semibold shadow-sm whitespace-nowrap transition">
+          class="px-3 py-2 bg-emerald-600 text-white text-sm rounded-lg hover:bg-emerald-500 font-semibold shadow-sm whitespace-nowrap transition">
           Login
         </a>
         <a routerLink="/download-app"
-          class="px-3.5 py-2 bg-amber-400 text-slate-900 text-sm rounded-lg hover:bg-amber-500 font-semibold shadow-sm whitespace-nowrap transition">
+          class="px-3 py-2 bg-amber-400 text-slate-950 text-sm rounded-lg hover:bg-amber-300 font-semibold shadow-sm whitespace-nowrap transition">
           Download App
         </a>
       </div>
@@ -192,20 +292,28 @@
     </div>
   </div>
 
-  <!-- Mobile Drawer / Accordion Menu -->
+  <!-- Bottom scroll progress accent line when scrolled -->
+  @if (isScrolled()) {
+  <div class="h-[2px] w-full bg-white/10" aria-hidden="true">
+    <div class="h-full bg-gradient-to-r from-amber-400 via-blue-400 to-emerald-400 transition-[width] duration-150"
+      [style.width.%]="scrollProgress()">
+    </div>
+  </div>
+  }
+
+  <!-- Mobile & Tablet Drawer / Accordion Menu -->
   @if (mobileMenuOpen()) {
-  <div class="lg:hidden bg-white border-t border-slate-200 shadow-lg">
-    <div class="max-w-7xl mx-auto px-4 py-4 space-y-1">
+  <div
+    class="lg:hidden bg-white border-t border-slate-200 shadow-lg max-h-[calc(100vh-4rem)] overflow-y-auto text-slate-700">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-1">
 
       <a routerLink="/" (click)="closeMobileMenu()"
         class="block px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
         Home
       </a>
-
-      <!-- Mobile: Institute Info -->
       <div>
         <button type="button" (click)="toggleMobileDropdown('institute')"
-          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
           <span>Institute Info</span>
           <svg class="w-4 h-4 transition-transform" [class.rotate-180]="activeMobileDropdown() === 'institute'"
             fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -213,7 +321,7 @@
           </svg>
         </button>
         @if (activeMobileDropdown() === 'institute') {
-        <div class="pl-6 pr-2 py-1 space-y-1 bg-slate-50/80 rounded-lg mt-1">
+        <div class="pl-5 pr-2 py-1 space-y-1 bg-slate-50/80 rounded-lg mt-1">
           <a routerLink="/about" (click)="closeMobileMenu()"
             class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
             About Us
@@ -233,7 +341,7 @@
       <!-- Mobile: Academic Info -->
       <div>
         <button type="button" (click)="toggleMobileDropdown('academic')"
-          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
           <span>Academic Info</span>
           <svg class="w-4 h-4 transition-transform" [class.rotate-180]="activeMobileDropdown() === 'academic'"
             fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -241,7 +349,7 @@
           </svg>
         </button>
         @if (activeMobileDropdown() === 'academic') {
-        <div class="pl-6 pr-2 py-1 space-y-1 bg-slate-50/80 rounded-lg mt-1">
+        <div class="pl-5 pr-2 py-1 space-y-1 bg-slate-50/80 rounded-lg mt-1">
           <a routerLink="/curriculum" (click)="closeMobileMenu()"
             class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
             Curriculum
@@ -257,7 +365,7 @@
       <!-- Mobile: Teacher, Student & Result -->
       <div>
         <button type="button" (click)="toggleMobileDropdown('records')"
-          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
           <span>Teacher &amp; Student</span>
           <svg class="w-4 h-4 transition-transform" [class.rotate-180]="activeMobileDropdown() === 'records'"
             fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -265,7 +373,7 @@
           </svg>
         </button>
         @if (activeMobileDropdown() === 'records') {
-        <div class="pl-6 pr-2 py-1 space-y-1 bg-slate-50/80 rounded-lg mt-1">
+        <div class="pl-5 pr-2 py-1 space-y-1 bg-slate-50/80 rounded-lg mt-1">
           <a routerLink="/teacher" (click)="closeMobileMenu()"
             class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
             Teacher
@@ -285,7 +393,7 @@
       <!-- Mobile: Gallery -->
       <div>
         <button type="button" (click)="toggleMobileDropdown('gallery')"
-          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
           <span>Gallery</span>
           <svg class="w-4 h-4 transition-transform" [class.rotate-180]="activeMobileDropdown() === 'gallery'"
             fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -293,7 +401,7 @@
           </svg>
         </button>
         @if (activeMobileDropdown() === 'gallery') {
-        <div class="pl-6 pr-2 py-1 space-y-1 bg-slate-50/80 rounded-lg mt-1">
+        <div class="pl-5 pr-2 py-1 space-y-1 bg-slate-50/80 rounded-lg mt-1">
           <a routerLink="/photo-gallery" (click)="closeMobileMenu()"
             class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
             Photo Gallery
@@ -309,7 +417,7 @@
       <!-- Mobile: More -->
       <div>
         <button type="button" (click)="toggleMobileDropdown('more')"
-          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700">
+          class="w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 cursor-pointer">
           <span>More</span>
           <svg class="w-4 h-4 transition-transform" [class.rotate-180]="activeMobileDropdown() === 'more'" fill="none"
             stroke="currentColor" viewBox="0 0 24 24">
@@ -317,7 +425,15 @@
           </svg>
         </button>
         @if (activeMobileDropdown() === 'more') {
-        <div class="pl-6 pr-2 py-1 space-y-1 bg-slate-50/80 rounded-lg mt-1">
+        <div class="pl-5 pr-2 py-1 space-y-1 bg-slate-50/80 rounded-lg mt-1">
+          <a routerLink="/notice" (click)="closeMobileMenu()"
+            class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
+            Notice
+          </a>
+          <a routerLink="/routine" (click)="closeMobileMenu()"
+            class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
+            Routine
+          </a>
           <a routerLink="/events" (click)="closeMobileMenu()"
             class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
             Events

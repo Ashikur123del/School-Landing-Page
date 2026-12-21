@@ -9,6 +9,18 @@
     "test": "ng test",
     "serve:ssr:school-project": "node dist/school-project/server/server.mjs"
   },
+  "budgets": [
+  {
+    "type": "initial",
+    "maximumWarning": "500kB",
+    "maximumError": "1MB"
+  },
+  {
+    "type": "anyComponentStyle",
+    "maximumWarning": "4kB",
+    "maximumError": "8kB"
+  }
+],
   "prettier": {
     "printWidth": 100,
     "singleQuote": true,

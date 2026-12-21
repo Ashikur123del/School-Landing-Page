@@ -2,46 +2,43 @@
 
     <!-- Hero Banner -->
     <div
-        class="relative overflow-hidden bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 text-white py-16 md:py-20 px-4">
-        <img [src]="bannerImage" (error)="$any($event.target).style.display = 'none'"
-            alt="এ. কে. স্কুল এন্ড কলেজ ক্লাস ও পরীক্ষার রুটিন"
-            class="absolute inset-0 w-full h-full object-cover object-center opacity-40" />
-        <!-- <div class="absolute inset-0 bg-gradient-to-r from-slate-950/85 via-blue-950/70 to-slate-950/85"></div> -->
+        class="relative overflow-hidden bg-gradient-to-r from-slate-950 via-blue-950 to-slate-900 px-4 py-16 text-white md:py-20">
+        <img [src]="bannerImage" (error)="$any($event.target).style.display = 'none'" alt="ক্লাস ও পরীক্ষার রুটিন"
+            class="absolute inset-0 h-full w-full object-cover object-center opacity-40" />
 
-        <div class="relative z-10 max-w-6xl mx-auto text-center">
+        <div class="relative z-10 mx-auto max-w-6xl text-center">
             <span
-                class="inline-block bg-white/10 border border-white/20 text-blue-100 text-xs md:text-sm font-medium px-4 py-1.5 rounded-full mb-4">
-                EIIN: 108451 • School Code: 1131 • College Code: 1835 • Thana: 19
+                class="mb-4 inline-block rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-xs font-medium text-blue-100 md:text-sm">
+                শিক্ষাবর্ষ: {{ academicYear() }} • ERP Routine Module
             </span>
-            <h1 class="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+            <h1 class="mb-4 text-3xl font-bold tracking-tight md:text-5xl">
                 ক্লাস ও পরীক্ষার রুটিন (Routine)
             </h1>
-            <p class="max-w-2xl mx-auto text-blue-100/90 text-base md:text-lg leading-relaxed">
-                এ. কে. স্কুল এন্ড কলেজের শ্রেণি, শিফট ও বিষয় অনুযায়ী সাপ্তাহিক ক্লাস রুটিন এবং পরীক্ষার সময়সূচি
-                দেখুন।
+            <p class="mx-auto max-w-2xl text-base leading-relaxed text-blue-100/90 md:text-lg">
+                বর্তমানে কোনো লাইভ ডেটা দেখানো হচ্ছে না। ERP API যুক্ত করুন অথবা টেস্টের জন্য ডামি ডেটা লোড করুন।
             </p>
         </div>
     </div>
 
     <!-- Quick Summary Strip -->
-    <div class="max-w-6xl mx-auto px-4 -mt-8 relative z-10">
+    <div class="relative z-10 mx-auto -mt-8 max-w-6xl px-4">
         <div
-            class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white/95 backdrop-blur rounded-2xl shadow-md border border-slate-200/80 p-5 text-center">
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">সাপ্তাহিক দিন</p>
-                <p class="text-xl md:text-2xl font-bold text-blue-900 mt-1">রবি – বৃহস্পতি</p>
+            class="grid grid-cols-2 gap-4 rounded-2xl border border-slate-200/80 bg-white/95 p-5 text-center shadow-md backdrop-blur md:grid-cols-4">
+            <div class="rounded-xl border border-slate-200/70 bg-slate-50 p-3">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">শিক্ষাবর্ষ</p>
+                <p class="mt-1 text-xl font-bold text-blue-900 md:text-2xl">{{ academicYear() }}</p>
             </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="rounded-xl border border-slate-200/70 bg-slate-50 p-3">
                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">শিফট ব্যবস্থা</p>
-                <p class="text-xl md:text-2xl font-bold text-blue-900 mt-1">Morning ও Day</p>
+                <p class="mt-1 text-xl font-bold text-blue-900 md:text-2xl">Morning / Day</p>
             </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="rounded-xl border border-slate-200/70 bg-slate-50 p-3">
                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">পরীক্ষার সূচি</p>
-                <p class="text-xl md:text-2xl font-bold text-blue-900 mt-1">{{ examRoutines.length }} বিষয়</p>
+                <p class="mt-1 text-xl font-bold text-blue-900 md:text-2xl">{{ examRoutines().length }}</p>
             </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="rounded-xl border border-slate-200/70 bg-slate-50 p-3">
                 <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">প্রদর্শিত রেকর্ড</p>
-                <p class="text-xl md:text-2xl font-bold text-blue-900 mt-1">
+                <p class="mt-1 text-xl font-bold text-blue-900 md:text-2xl">
                     {{ activeTab() === 'class' ? filteredWeeklyRoutines().length : filteredExamRoutines().length }}
                 </p>
             </div>
@@ -49,44 +46,51 @@
     </div>
 
     <!-- Tabs, Filters & Routine Content -->
-    <div class="max-w-6xl mx-auto px-4 py-12 space-y-6">
+    <div class="mx-auto max-w-6xl space-y-6 px-4 py-12">
 
-        <!-- Header & Search -->
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <!-- Header & Actions -->
+        <div class="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
             <div>
-                <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1.5 block">
-                    Academic Schedule
+                <span class="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-blue-600">
+                    ERP Academic Schedule
                 </span>
-                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">
+                <h2 class="text-2xl font-bold text-slate-900 md:text-3xl">
                     {{ activeTab() === 'class' ? 'সাপ্তাহিক ক্লাস রুটিন' : 'পরীক্ষার সময়সূচি' }}
                 </h2>
             </div>
-            <div class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto">
+            <div class="flex w-full flex-col gap-2.5 sm:flex-row lg:w-auto">
                 <input type="text" [value]="searchQuery()" (input)="onSearchInput($any($event.target).value)"
-                    placeholder="বিষয়, শিক্ষক, রুম বা তারিখ..."
-                    class="w-full sm:w-72 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm text-slate-800 placeholder:text-slate-400 shadow-2xs focus:outline-none focus:ring-2 focus:ring-blue-600/30 focus:border-blue-600 transition" />
+                    placeholder="বিষয়, কোড, শিক্ষক, রুম..."
+                    class="w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 shadow-2xs transition placeholder:text-slate-400 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/30 sm:w-64" />
 
-                <button type="button" (click)="printRoutine()"
-                    class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition cursor-pointer whitespace-nowrap">
-                    প্রিন্ট রুটিন
+                <button type="button" (click)="loadDummyData()"
+                    class="cursor-pointer whitespace-nowrap rounded-xl bg-blue-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-800">
+                    ডামি ডেটা লোড
                 </button>
+
+                @if (weeklyRoutines().length > 0 || examRoutines().length > 0) {
+                <button type="button" (click)="clearData()"
+                    class="cursor-pointer whitespace-nowrap rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">
+                    ক্লিয়ার
+                </button>
+                }
             </div>
         </div>
 
-        <!-- Mode Tabs + Class/Shift Filters -->
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
-            <div class="inline-flex rounded-xl bg-white p-1 border border-slate-200 shadow-2xs w-fit">
+        <!-- Mode Tabs + Filters -->
+        <div class="flex flex-col justify-between gap-3 md:flex-row md:items-center">
+            <div class="inline-flex w-fit rounded-xl border border-slate-200 bg-white p-1 shadow-2xs">
                 <button type="button" (click)="setTab('class')" [class]="
             activeTab() === 'class'
-              ? 'px-4 py-2 rounded-lg text-sm font-semibold bg-blue-900 text-white transition cursor-pointer'
-              : 'px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer'
+              ? 'cursor-pointer rounded-lg bg-blue-900 px-4 py-2 text-sm font-semibold text-white transition'
+              : 'cursor-pointer rounded-lg px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100'
           ">
                     ক্লাস রুটিন
                 </button>
                 <button type="button" (click)="setTab('exam')" [class]="
             activeTab() === 'exam'
-              ? 'px-4 py-2 rounded-lg text-sm font-semibold bg-blue-900 text-white transition cursor-pointer'
-              : 'px-4 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 transition cursor-pointer'
+              ? 'cursor-pointer rounded-lg bg-blue-900 px-4 py-2 text-sm font-semibold text-white transition'
+              : 'cursor-pointer rounded-lg px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100'
           ">
                     পরীক্ষার রুটিন
                 </button>
@@ -95,84 +99,110 @@
             <div class="flex flex-wrap items-center gap-2">
                 @for (cls of classFilters; track cls.key) {
                 <button type="button" (click)="selectClass(cls.key)" [class]="
-            selectedClass() === cls.key
-              ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-blue-900 text-white transition cursor-pointer'
-              : 'px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-700 border border-slate-200 hover:bg-blue-50 transition cursor-pointer'
-          ">
+              selectedClass() === cls.key
+                ? 'cursor-pointer rounded-lg bg-blue-900 px-3.5 py-1.5 text-xs font-semibold text-white transition'
+                : 'cursor-pointer rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-blue-50'
+            ">
                     {{ cls.label }}
                 </button>
                 }
 
                 @for (sh of shiftFilters; track sh.key) {
                 <button type="button" (click)="selectShift(sh.key)" [class]="
-            selectedShift() === sh.key
-              ? 'px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-white transition cursor-pointer'
-              : 'px-3.5 py-1.5 rounded-lg text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-100 transition cursor-pointer'
-          ">
+              selectedShift() === sh.key
+                ? 'cursor-pointer rounded-lg bg-slate-800 px-3.5 py-1.5 text-xs font-semibold text-white transition'
+                : 'cursor-pointer rounded-lg border border-slate-200 bg-white px-3.5 py-1.5 text-xs font-medium text-slate-600 transition hover:bg-slate-100'
+            ">
                     {{ sh.label }}
                 </button>
                 }
 
                 @if (hasActiveFilter()) {
                 <button type="button" (click)="clearFilters()"
-                    class="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 transition cursor-pointer">
+                    class="cursor-pointer rounded-lg bg-rose-50 px-3.5 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100">
                     রিসেট
                 </button>
                 }
             </div>
         </div>
 
-        <!-- Class Routine View -->
-        @if (activeTab() === 'class') {
-        @if (filteredWeeklyRoutines().length === 0) {
-        <div class="bg-white rounded-2xl p-10 text-center border border-slate-200/80 shadow-xs">
-            <p class="text-base font-semibold text-slate-800 mb-2">কোনো ক্লাস রুটিন পাওয়া যায়নি।</p>
-            <p class="text-sm text-slate-500 mb-4">অন্য শ্রেণি বা শিফট নির্বাচন করে চেষ্টা করুন।</p>
-            <button type="button" (click)="clearFilters()"
-                class="px-5 py-2 rounded-lg bg-blue-900 text-white text-sm font-semibold hover:bg-blue-800 transition cursor-pointer">
-                ফিল্টার রিসেট করুন
+        <!-- Empty State -->
+        @if (activeTab() === 'class' && filteredWeeklyRoutines().length === 0) {
+        <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-xs">
+            <p class="text-base font-semibold text-slate-800">কোনো ক্লাস রুটিন ডেটা নেই</p>
+            <p class="mt-1 text-sm text-slate-500">
+                ERP ড্যাশবোর্ড থেকে ডেটা না আসা পর্যন্ত এটি খালি থাকবে।
+            </p>
+            <button type="button" (click)="loadDummyData()"
+                class="mt-4 cursor-pointer rounded-lg bg-blue-900 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-800">
+                ডামি ডেটা দেখুন
             </button>
         </div>
-        } @else {
+        }
+
+        @if (activeTab() === 'exam' && filteredExamRoutines().length === 0) {
+        <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-xs">
+            <p class="text-base font-semibold text-slate-800">কোনো পরীক্ষার রুটিন ডেটা নেই</p>
+            <p class="mt-1 text-sm text-slate-500">
+                ERP ড্যাশবোর্ড থেকে ডেটা না আসা পর্যন্ত এটি খালি থাকবে।
+            </p>
+            <button type="button" (click)="loadDummyData()"
+                class="mt-4 cursor-pointer rounded-lg bg-blue-900 px-5 py-2 text-sm font-semibold text-white transition hover:bg-blue-800">
+                ডামি ডেটা দেখুন
+            </button>
+        </div>
+        }
+
+        <!-- Class Routine Cards -->
+        @if (activeTab() === 'class' && filteredWeeklyRoutines().length > 0) {
         <div class="space-y-5">
-            @for (row of filteredWeeklyRoutines(); track row.id) {
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
-                <div class="bg-slate-900 text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            @for (row of filteredWeeklyRoutines(); track row.routineId) {
+            <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900 px-5 py-3.5 text-white">
                     <div class="flex flex-wrap items-center gap-2.5">
-                        <span class="px-2.5 py-0.5 rounded-md bg-amber-400 text-slate-950 text-xs font-bold">
-                            {{ row.day }}
+                        <span class="rounded-md bg-amber-400 px-2.5 py-0.5 text-xs font-bold text-slate-950">
+                            {{ row.dayOfWeek }}
                         </span>
-                        <h3 class="text-sm md:text-base font-bold">{{ row.classLabel }}</h3>
-                        <span class="text-xs text-blue-200">• শাখা: {{ row.section }} • {{ row.shift }}</span>
+                        <h3 class="text-sm font-bold md:text-base">{{ row.className }}</h3>
+                        <span class="text-xs text-blue-200">• শাখা: {{ row.sectionName }} • {{ row.shift }}</span>
                     </div>
-                    <button type="button" (click)="openDayModal(row)"
-                        class="text-xs font-semibold text-blue-200 hover:text-white underline cursor-pointer">
-                        বিস্তারিত দেখুন
-                    </button>
+                    <div class="flex items-center gap-4">
+                        <button type="button" (click)="downloadRoutine(row)"
+                            class="cursor-pointer text-xs font-semibold text-amber-300 underline hover:text-amber-200">
+                            ডাউনলোড
+                        </button>
+                        <button type="button" (click)="openDayModal(row)"
+                            class="cursor-pointer text-xs font-semibold text-blue-200 underline hover:text-white">
+                            বিস্তারিত দেখুন
+                        </button>
+                    </div>
                 </div>
 
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse text-sm">
+                    <table class="w-full border-collapse text-left text-sm">
                         <thead>
-                            <tr class="bg-slate-50 text-slate-600 text-xs border-b border-slate-200">
-                                <th class="py-2.5 px-4 font-semibold">পিরিয়ড</th>
-                                <th class="py-2.5 px-4 font-semibold">সময়</th>
-                                <th class="py-2.5 px-4 font-semibold">বিষয়</th>
-                                <th class="py-2.5 px-4 font-semibold">শিক্ষক</th>
-                                <th class="py-2.5 px-4 font-semibold text-right">কক্ষ</th>
+                            <tr class="border-b border-slate-200 bg-slate-50 text-xs text-slate-600">
+                                <th class="px-4 py-2.5 font-semibold">পিরিয়ড</th>
+                                <th class="px-4 py-2.5 font-semibold">সময়</th>
+                                <th class="px-4 py-2.5 font-semibold">কোড</th>
+                                <th class="px-4 py-2.5 font-semibold">বিষয়</th>
+                                <th class="px-4 py-2.5 font-semibold">শিক্ষক</th>
+                                <th class="px-4 py-2.5 text-right font-semibold">কক্ষ</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
-                            @for (p of row.periods; track p.period) {
-                            <tr class="hover:bg-blue-50/50 transition">
-                                <td class="py-3 px-4 font-bold text-blue-900 whitespace-nowrap">{{ p.period }}</td>
-                                <td class="py-3 px-4 font-mono text-xs text-slate-600 whitespace-nowrap">{{ p.time }}
+                            @for (p of row.periods; track p.periodId) {
+                            <tr class="transition hover:bg-blue-50/50">
+                                <td class="whitespace-nowrap px-4 py-3 font-bold text-blue-900">{{ p.periodLabel }}</td>
+                                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-600">{{ p.timeRange
+                                    }}</td>
+                                <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-slate-500">{{
+                                    p.subjectCode }}</td>
+                                <td class="whitespace-nowrap px-4 py-3 font-semibold text-slate-900">{{ p.subjectName }}
                                 </td>
-                                <td class="py-3 px-4 font-semibold text-slate-900 whitespace-nowrap">{{ p.subject }}
-                                </td>
-                                <td class="py-3 px-4 text-slate-700 whitespace-nowrap">{{ p.teacher }}</td>
-                                <td class="py-3 px-4 text-right font-mono text-xs text-slate-600 whitespace-nowrap">{{
-                                    p.room }}</td>
+                                <td class="whitespace-nowrap px-4 py-3 text-slate-700">{{ p.teacherName }}</td>
+                                <td class="whitespace-nowrap px-4 py-3 text-right font-mono text-xs text-slate-600">{{
+                                    p.roomNo }}</td>
                             </tr>
                             }
                         </tbody>
@@ -182,51 +212,45 @@
             }
         </div>
         }
-        }
 
-        <!-- Exam Routine View -->
-        @if (activeTab() === 'exam') {
-        @if (filteredExamRoutines().length === 0) {
-        <div class="bg-white rounded-2xl p-10 text-center border border-slate-200/80 shadow-xs">
-            <p class="text-base font-semibold text-slate-800 mb-2">কোনো পরীক্ষার সময়সূচি পাওয়া যায়নি।</p>
-            <p class="text-sm text-slate-500 mb-4">অন্য শ্রেণি, শিফট বা সার্চ শব্দ দিয়ে চেষ্টা করুন।</p>
-            <button type="button" (click)="clearFilters()"
-                class="px-5 py-2 rounded-lg bg-blue-900 text-white text-sm font-semibold hover:bg-blue-800 transition cursor-pointer">
-                ফিল্টার রিসেট করুন
-            </button>
-        </div>
-        } @else {
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+        <!-- Exam Routine Table -->
+        @if (activeTab() === 'exam' && filteredExamRoutines().length > 0) {
+        <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse text-sm">
+                <table class="w-full border-collapse text-left text-sm">
                     <thead>
-                        <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
-                            <th class="py-3.5 px-4 font-semibold">তারিখ ও দিন</th>
-                            <th class="py-3.5 px-4 font-semibold">সময়</th>
-                            <th class="py-3.5 px-4 font-semibold">শ্রেণি ও শিফট</th>
-                            <th class="py-3.5 px-4 font-semibold">কোড</th>
-                            <th class="py-3.5 px-4 font-semibold">বিষয়</th>
-                            <th class="py-3.5 px-4 font-semibold text-right">পরীক্ষা কেন্দ্র / কক্ষ</th>
+                        <tr class="bg-slate-900 text-xs uppercase tracking-wider text-white">
+                            <th class="px-4 py-3.5 font-semibold">পরীক্ষা ও তারিখ</th>
+                            <th class="px-4 py-3.5 font-semibold">সময়</th>
+                            <th class="px-4 py-3.5 font-semibold">শ্রেণি ও শিফট</th>
+                            <th class="px-4 py-3.5 font-semibold">কোড</th>
+                            <th class="px-4 py-3.5 font-semibold">বিষয়</th>
+                            <th class="px-4 py-3.5 font-semibold">পরিদর্শক</th>
+                            <th class="px-4 py-3.5 text-right font-semibold">ভবন / কক্ষ</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-200/80">
-                        @for (ex of filteredExamRoutines(); track ex.id) {
-                        <tr class="odd:bg-slate-50/70 even:bg-white hover:bg-blue-50/60 transition">
-                            <td class="py-3.5 px-4 whitespace-nowrap">
-                                <span class="font-bold text-blue-900">{{ ex.date }}</span>
-                                <span class="block text-xs text-slate-500">{{ ex.day }}</span>
+                        @for (ex of filteredExamRoutines(); track ex.examScheduleId) {
+                        <tr class="transition odd:bg-slate-50/70 even:bg-white hover:bg-blue-50/60">
+                            <td class="whitespace-nowrap px-4 py-3.5">
+                                <span class="font-bold text-blue-900">{{ ex.examDate }}</span>
+                                <span class="block text-xs text-slate-500">{{ ex.examName }} • {{ ex.dayOfWeek }}</span>
                             </td>
-                            <td class="py-3.5 px-4 font-mono text-xs text-slate-700 whitespace-nowrap">{{ ex.time }}
-                            </td>
-                            <td class="py-3.5 px-4 whitespace-nowrap">
-                                <span class="font-semibold text-slate-900">{{ ex.classLabel }}</span>
+                            <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-slate-700">{{ ex.timeRange
+                                }}</td>
+                            <td class="whitespace-nowrap px-4 py-3.5">
+                                <span class="font-semibold text-slate-900">{{ ex.className }}</span>
                                 <span class="block text-xs text-blue-700">{{ ex.shift }}</span>
                             </td>
-                            <td class="py-3.5 px-4 font-mono text-xs text-slate-600 whitespace-nowrap">{{ ex.subjectCode
+                            <td class="whitespace-nowrap px-4 py-3.5 font-mono text-xs text-slate-600">{{ ex.subjectCode
                                 }}</td>
-                            <td class="py-3.5 px-4 font-semibold text-slate-900 whitespace-nowrap">{{ ex.subjectName }}
+                            <td class="whitespace-nowrap px-4 py-3.5 font-semibold text-slate-900">{{ ex.subjectName }}
                             </td>
-                            <td class="py-3.5 px-4 text-right text-slate-700 whitespace-nowrap">{{ ex.room }}</td>
+                            <td class="whitespace-nowrap px-4 py-3.5 text-slate-700">{{ ex.invigilatorName || '—' }}
+                            </td>
+                            <td class="whitespace-nowrap px-4 py-3.5 text-right text-slate-700">
+                                {{ ex.buildingName }} ({{ ex.roomNo }})
+                            </td>
                         </tr>
                         }
                     </tbody>
@@ -234,74 +258,28 @@
             </div>
         </div>
         }
-        }
 
     </div>
-
-    <!-- Day Routine Modal -->
-    @if (selectedDayRoutine(); as row) {
-    <div (click)="closeDayModal()"
-        class="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div (click)="$event.stopPropagation()"
-            class="bg-white rounded-2xl max-w-xl w-full shadow-xl border border-slate-200 overflow-hidden">
-            <div
-                class="bg-gradient-to-r from-slate-900 to-blue-900 text-white px-6 py-4 flex items-center justify-between">
-                <div>
-                    <p class="text-xs text-blue-200">{{ row.classLabel }} • শাখা: {{ row.section }} • {{ row.shift }}
-                    </p>
-                    <h3 class="text-lg font-bold">{{ row.day }} — পূর্ণাঙ্গ পিরিয়ড তালিকা</h3>
-                </div>
-                <button type="button" (click)="closeDayModal()" aria-label="Close modal"
-                    class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm font-bold cursor-pointer">
-                    ✕
-                </button>
-            </div>
-
-            <div class="p-6 space-y-2.5 text-sm">
-                @for (p of row.periods; track p.period) {
-                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200/70">
-                    <div>
-                        <span class="font-bold text-blue-900">{{ p.period }} পিরিয়ড:</span>
-                        <span class="ml-1.5 font-semibold text-slate-900">{{ p.subject }}</span>
-                        <p class="text-xs text-slate-500 mt-0.5">শিক্ষক: {{ p.teacher }}</p>
-                    </div>
-                    <div class="text-right font-mono text-xs text-slate-700">
-                        <p>{{ p.time }}</p>
-                        <p class="text-blue-800 font-semibold">কক্ষ: {{ p.room }}</p>
-                    </div>
-                </div>
-                }
-            </div>
-
-            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200/70 flex justify-end">
-                <button type="button" (click)="closeDayModal()"
-                    class="px-5 py-2 rounded-lg bg-blue-900 text-white text-sm font-semibold hover:bg-blue-800 transition cursor-pointer">
-                    বন্ধ করুন
-                </button>
-            </div>
-        </div>
-    </div>
-    }
 
     <!-- Bottom CTA Banner -->
-    <div class="max-w-6xl mx-auto px-4 pb-14">
+    <div class="mx-auto max-w-6xl px-4 pb-14">
         <div
-            class="bg-gradient-to-r from-blue-800 via-blue-900 to-slate-900 text-white rounded-2xl p-8 md:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
+            class="flex flex-col items-center justify-between gap-6 rounded-2xl bg-gradient-to-r from-blue-800 via-blue-900 to-slate-900 p-8 text-white shadow-md md:flex-row md:p-10">
             <div>
-                <h2 class="text-2xl md:text-3xl font-bold mb-2">
+                <h2 class="mb-2 text-2xl font-bold md:text-3xl">
                     সর্বশেষ নোটিশ বা পরীক্ষার ফলাফল দেখতে চান?
                 </h2>
-                <p class="text-blue-100 text-sm md:text-base">
+                <p class="text-sm text-blue-100 md:text-base">
                     আমাদের Notice Board ও Exam Result সেকশন ঘুরে দেখুন।
                 </p>
             </div>
-            <div class="flex flex-wrap gap-3 shrink-0">
+            <div class="flex shrink-0 flex-wrap gap-3">
                 <a routerLink="/notice"
-                    class="px-5 py-2.5 bg-amber-400 text-slate-900 font-semibold rounded-lg hover:bg-amber-500 transition">
+                    class="rounded-lg bg-amber-400 px-5 py-2.5 font-semibold text-slate-900 transition hover:bg-amber-500">
                     Notice Board
                 </a>
                 <a routerLink="/result"
-                    class="px-5 py-2.5 bg-white/15 hover:bg-white/25 text-white font-semibold rounded-lg border border-white/25 transition">
+                    class="rounded-lg border border-white/25 bg-white/15 px-5 py-2.5 font-semibold text-white transition hover:bg-white/25">
                     Exam Result
                 </a>
             </div>

@@ -1,39 +1,66 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, OnInit, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 export type RoutineTab = 'class' | 'exam';
 export type ShiftFilter = 'all' | 'Morning' | 'Day';
 export type ClassFilter = 'all' | 'Six-Eight' | 'Nine-Ten' | 'College';
 
-export interface ClassPeriod {
-  period: string;
-  time: string;
-  subject: string;
-  teacher: string;
-  room: string;
+export interface ClassPeriodDto {
+  periodId: string;
+  periodNo: number;
+  periodLabel: string;
+  startTime: string;
+  endTime: string;
+  timeRange: string;
+  subjectId: string;
+  subjectCode: string;
+  subjectName: string;
+  teacherId: string;
+  teacherName: string;
+  roomId: string;
+  roomNo: string;
+  isBreak?: boolean;
 }
 
-export interface WeeklyRoutineRow {
-  id: string;
-  day: string;
+export interface WeeklyRoutineDto {
+  routineId: string;
+  academicYear: string;
+  dayOfWeek: string;
+  dayOrder: number;
+  classId: string;
   classGroup: Exclude<ClassFilter, 'all'>;
-  classLabel: string;
+  className: string;
+  groupName?: string;
   shift: 'Morning' | 'Day';
-  section: string;
-  periods: ClassPeriod[];
+  sectionId: string;
+  sectionName: string;
+  effectiveFrom: string;
+  publishedAt: string;
+  attachmentUrl?: string;
+  periods: ClassPeriodDto[];
 }
 
-export interface ExamRoutineItem {
-  id: string;
-  date: string;
-  day: string;
-  time: string;
+export interface ExamRoutineDto {
+  examScheduleId: string;
+  academicYear: string;
+  examId: string;
+  examName: string;
+  examDate: string;
+  dayOfWeek: string;
+  startTime: string;
+  endTime: string;
+  timeRange: string;
+  classId: string;
   classGroup: Exclude<ClassFilter, 'all'>;
-  classLabel: string;
+  className: string;
+  groupName?: string;
   shift: 'Morning' | 'Day';
   subjectCode: string;
   subjectName: string;
-  room: string;
+  buildingName: string;
+  roomNo: string;
+  invigilatorName?: string;
+  attachmentUrl?: string;
 }
 
 @Component({
@@ -42,14 +69,20 @@ export interface ExamRoutineItem {
   templateUrl: './routine.html',
   styleUrl: './routine.css',
 })
-export class Routine {
-  bannerImage = 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1600&q=80';
+export class Routine implements OnInit {
+  bannerImage =
+    'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1600&q=80';
+
+  academicYear = signal<string>('2026-2027');
+  selectedExamName = signal<string>('all');
+  isLoading = signal<boolean>(false);
+  errorMessage = signal<string | null>(null);
 
   activeTab = signal<RoutineTab>('class');
   selectedClass = signal<ClassFilter>('all');
   selectedShift = signal<ShiftFilter>('all');
   searchQuery = signal<string>('');
-  selectedDayRoutine = signal<WeeklyRoutineRow | null>(null);
+  selectedDayRoutine = signal<WeeklyRoutineDto | null>(null);
 
   classFilters: { key: ClassFilter; label: string }[] = [
     { key: 'all', label: 'সকল শ্রেণি' },
@@ -64,181 +97,77 @@ export class Routine {
     { key: 'Day', label: 'Day' },
   ];
 
-  weeklyRoutines: WeeklyRoutineRow[] = [
-    {
-      id: 'rt-sun',
-      day: 'রবিবার',
-      classGroup: 'Nine-Ten',
-      classLabel: 'দশম শ্রেণি (বিজ্ঞান)',
-      shift: 'Morning',
-      section: 'ক',
-      periods: [
-        { period: '১ম', time: '০৮:০০ – ০৮:৪৫', subject: 'বাংলা ১ম পত্র', teacher: 'মোঃ করিমুল হক', room: '৩০১' },
-        { period: '২য়', time: '০৮:৪৫ – ০৯:৩০', subject: 'ইংরেজি ১ম পত্র', teacher: 'ফারহানা ইয়াসমিন', room: '৩০১' },
-        { period: '৩য়', time: '০৯:৩০ – ১০:১৫', subject: 'সাধারণ গণিত', teacher: 'মোঃ শহিদুল ইসলাম', room: '৩০১' },
-        { period: '৪র্থ', time: '১০:৩০ – ১১:১৫', subject: 'পদার্থবিজ্ঞান', teacher: 'ড. রফিকুল আলম', room: 'ল্যাব-১' },
-      ],
-    },
-    {
-      id: 'rt-mon',
-      day: 'সোমবার',
-      classGroup: 'Nine-Ten',
-      classLabel: 'দশম শ্রেণি (বিজ্ঞান)',
-      shift: 'Morning',
-      section: 'ক',
-      periods: [
-        { period: '১ম', time: '০৮:০০ – ০৮:৪৫', subject: 'রসায়ন', teacher: 'নাসরিন আক্তার', room: 'ল্যাব-২' },
-        { period: '২য়', time: '০৮:৪৫ – ০৯:৩০', subject: 'ইংরেজি ২য় পত্র', teacher: 'ফারহানা ইয়াসমিন', room: '৩০১' },
-        { period: '৩য়', time: '০৯:৩০ – ১০:১৫', subject: 'বাংলা ২য় পত্র', teacher: 'মোঃ করিমুল হক', room: '৩০১' },
-        { period: '৪র্থ', time: '১০:৩০ – ১১:১৫', subject: 'উচ্চতর গণিত', teacher: 'মোঃ শহিদুল ইসলাম', room: '৩০১' },
-      ],
-    },
-    {
-      id: 'rt-tue',
-      day: 'মঙ্গলবার',
-      classGroup: 'Six-Eight',
-      classLabel: 'অষ্টম শ্রেণি',
-      shift: 'Morning',
-      section: 'খ',
-      periods: [
-        { period: '১ম', time: '০৮:০০ – ০৮:৪৫', subject: 'গণিত', teacher: 'তানভীর আহমেদ', room: '২০৪' },
-        { period: '২য়', time: '০৮:৪৫ – ০৯:৩০', subject: 'বাংলা', teacher: 'সাবিনা ইয়াসমিন', room: '২০৪' },
-        { period: '৩য়', time: '০৯:৩০ – ১০:১৫', subject: 'ইংরেজি', teacher: 'মাহমুদুল হাসান', room: '২০৪' },
-        { period: '৪র্থ', time: '১০:৩০ – ১১:১৫', subject: 'বিজ্ঞান', teacher: 'কামরুন নাহার', room: '২০৪' },
-      ],
-    },
-    {
-      id: 'rt-wed',
-      day: 'বুধবার',
-      classGroup: 'College',
-      classLabel: 'একাদশ শ্রেণি (বিজ্ঞান)',
-      shift: 'Day',
-      section: 'ক',
-      periods: [
-        { period: '১ম', time: '১২:৩০ – ০১:১৫', subject: 'পদার্থবিজ্ঞান ১ম', teacher: 'ড. রফিকুল আলম', room: '৪০২' },
-        { period: '২য়', time: '০১:১৫ – ০২:০০', subject: 'উচ্চতর গণিত ১ম', teacher: 'মোঃ শহিদুল ইসলাম', room: '৪০২' },
-        { period: '৩য়', time: '০২:০০ – ০২:৪৫', subject: 'তথ্য ও যোগাযোগ প্রযুক্তি', teacher: 'জাহিদুল ইসলাম', room: 'ICT Lab' },
-        { period: '৪র্থ', time: '০৩:০০ – ০৩:৪৫', subject: 'ইংরেজি', teacher: 'ফারহানা ইয়াসমিন', room: '৪০২' },
-      ],
-    },
-    {
-      id: 'rt-thu',
-      day: 'বৃহস্পতিবার',
-      classGroup: 'College',
-      classLabel: 'দ্বাদশ শ্রেণি (ব্যবসায় শিক্ষা)',
-      shift: 'Day',
-      section: 'গ',
-      periods: [
-        { period: '১ম', time: '১২:৩০ – ০১:১৫', subject: 'হিসাববিজ্ঞান ২য়', teacher: 'আনোয়ার হোসেন', room: '৪০৫' },
-        { period: '২য়', time: '০১:১৫ – ০২:০০', subject: 'ফিন্যান্স ও ব্যাংকিং', teacher: 'শারমিন সুলতানা', room: '৪০৫' },
-        { period: '৩য়', time: '০২:০০ – ০২:৪৫', subject: 'ব্যবসায় সংগঠন', teacher: 'আনোয়ার হোসেন', room: '৪০৫' },
-        { period: '৪র্থ', time: '০৩:০০ – ০৩:৪৫', subject: 'বাংলা', teacher: 'মোঃ করিমুল হক', room: '৪০৫' },
-      ],
-    },
-  ];
+  weeklyRoutines = signal<WeeklyRoutineDto[]>([]);
+  examRoutines = signal<ExamRoutineDto[]>([]);
 
-  examRoutines: ExamRoutineItem[] = [
-    {
-      id: 'ex-1',
-      date: '০৩ জানুয়ারি ২০২৭',
-      day: 'রবিবার',
-      time: '১০:০০ – ০১:০০',
-      classGroup: 'Nine-Ten',
-      classLabel: 'নবম – দশম',
-      shift: 'Morning',
-      subjectCode: '১০১',
-      subjectName: 'বাংলা ১ম পত্র',
-      room: 'ভবন-১ (৩০১–৩০৫)',
-    },
-    {
-      id: 'ex-2',
-      date: '০৫ জানুয়ারি ২০২৭',
-      day: 'মঙ্গলবার',
-      time: '১০:০০ – ০১:০০',
-      classGroup: 'Nine-Ten',
-      classLabel: 'নবম – দশম',
-      shift: 'Morning',
-      subjectCode: '১০৭',
-      subjectName: 'ইংরেজি ১ম পত্র',
-      room: 'ভবন-১ (৩০১–৩০৫)',
-    },
-    {
-      id: 'ex-3',
-      date: '০৪ জানুয়ারি ২০২৭',
-      day: 'সোমবার',
-      time: '১০:০০ – ১২:৩০',
-      classGroup: 'Six-Eight',
-      classLabel: 'ষষ্ঠ – অষ্টম',
-      shift: 'Morning',
-      subjectCode: '১০৯',
-      subjectName: 'গণিত',
-      room: 'ভবন-২ (২০১–২০৬)',
-    },
-    {
-      id: 'ex-4',
-      date: '০৬ জানুয়ারি ২০২৭',
-      day: 'বুধবার',
-      time: '০১:৩০ – ০৪:৩০',
-      classGroup: 'College',
-      classLabel: 'একাদশ – দ্বাদশ',
-      shift: 'Day',
-      subjectCode: '২৭৫',
-      subjectName: 'তথ্য ও যোগাযোগ প্রযুক্তি',
-      room: 'ভবন-৩ (৪০১–৪০৬)',
-    },
-  ];
+  ngOnInit(): void {
+    this.loadDummyData();
+  }
 
+  examNames = computed(() => {
+    const names = new Set(this.examRoutines().map((e) => e.examName));
+    return ['all', ...Array.from(names)];
+  });
 
   hasActiveFilter = computed(() => {
     return (
-      this.selectedClass() !== 'all' || this.selectedShift() !== 'all' || this.searchQuery().trim().length > 0
+      this.selectedClass() !== 'all' ||
+      this.selectedShift() !== 'all' ||
+      this.selectedExamName() !== 'all' ||
+      this.searchQuery().trim().length > 0
     );
   });
-
 
   filteredWeeklyRoutines = computed(() => {
     const cls = this.selectedClass();
     const sh = this.selectedShift();
     const q = this.searchQuery().trim().toLowerCase();
 
-    return this.weeklyRoutines.filter((row) => {
-      if (cls !== 'all' && row.classGroup !== cls) return false;
-      if (sh !== 'all' && row.shift !== sh) return false;
-      if (q) {
-        const matchHeader =
-          row.day.toLowerCase().includes(q) ||
-          row.classLabel.toLowerCase().includes(q) ||
-          row.section.toLowerCase().includes(q);
-        const matchPeriods = row.periods.some(
-          (p) =>
-            p.subject.toLowerCase().includes(q) ||
-            p.teacher.toLowerCase().includes(q) ||
-            p.room.toLowerCase().includes(q)
-        );
-        if (!matchHeader && !matchPeriods) return false;
-      }
-      return true;
-    });
+    return this.weeklyRoutines()
+      .filter((row) => {
+        if (cls !== 'all' && row.classGroup !== cls) return false;
+        if (sh !== 'all' && row.shift !== sh) return false;
+        if (q) {
+          const matchHeader =
+            row.dayOfWeek.toLowerCase().includes(q) ||
+            row.className.toLowerCase().includes(q) ||
+            (row.groupName ?? '').toLowerCase().includes(q) ||
+            row.sectionName.toLowerCase().includes(q);
+          const matchPeriods = row.periods.some(
+            (p) =>
+              p.subjectName.toLowerCase().includes(q) ||
+              p.subjectCode.toLowerCase().includes(q) ||
+              p.teacherName.toLowerCase().includes(q) ||
+              p.roomNo.toLowerCase().includes(q)
+          );
+          if (!matchHeader && !matchPeriods) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => a.dayOrder - b.dayOrder);
   });
-
-
-
 
   filteredExamRoutines = computed(() => {
     const cls = this.selectedClass();
     const sh = this.selectedShift();
+    const examName = this.selectedExamName();
     const q = this.searchQuery().trim().toLowerCase();
 
-    return this.examRoutines.filter((item) => {
+    return this.examRoutines().filter((item) => {
       if (cls !== 'all' && item.classGroup !== cls) return false;
       if (sh !== 'all' && item.shift !== sh) return false;
+      if (examName !== 'all' && item.examName !== examName) return false;
       if (q) {
         const match =
+          item.examName.toLowerCase().includes(q) ||
           item.subjectName.toLowerCase().includes(q) ||
           item.subjectCode.toLowerCase().includes(q) ||
-          item.classLabel.toLowerCase().includes(q) ||
-          item.date.toLowerCase().includes(q) ||
-          item.room.toLowerCase().includes(q);
+          item.className.toLowerCase().includes(q) ||
+          (item.groupName ?? '').toLowerCase().includes(q) ||
+          item.examDate.toLowerCase().includes(q) ||
+          item.buildingName.toLowerCase().includes(q) ||
+          item.roomNo.toLowerCase().includes(q) ||
+          (item.invigilatorName ?? '').toLowerCase().includes(q);
         if (!match) return false;
       }
       return true;
@@ -257,6 +186,10 @@ export class Routine {
     this.selectedShift.set(sh);
   }
 
+  selectExamName(name: string): void {
+    this.selectedExamName.set(name);
+  }
+
   onSearchInput(value: string): void {
     this.searchQuery.set(value);
   }
@@ -264,10 +197,194 @@ export class Routine {
   clearFilters(): void {
     this.selectedClass.set('all');
     this.selectedShift.set('all');
+    this.selectedExamName.set('all');
     this.searchQuery.set('');
   }
 
-  openDayModal(row: WeeklyRoutineRow): void {
+  loadDummyData(): void {
+    this.weeklyRoutines.set([
+      {
+        routineId: 'dummy-rt-6-8',
+        academicYear: this.academicYear(),
+        dayOfWeek: 'রবিবার',
+        dayOrder: 1,
+        classId: 'cls-08',
+        classGroup: 'Six-Eight',
+        className: 'অষ্টম শ্রেণি',
+        shift: 'Morning',
+        sectionId: 'sec-b',
+        sectionName: 'খ',
+        effectiveFrom: '২০২৬-০৭-০১',
+        publishedAt: '২০২৬-১২-১০',
+        periods: [
+          {
+            periodId: 'p-68-1',
+            periodNo: 1,
+            periodLabel: '১ম',
+            startTime: '08:00',
+            endTime: '08:45',
+            timeRange: '০৮:০০ – ০৮:৪৫',
+            subjectId: 'sub-101',
+            subjectCode: '101',
+            subjectName: 'বাংলা',
+            teacherId: 'tch-1',
+            teacherName: 'ডামি শিক্ষক ১',
+            roomId: 'rm-204',
+            roomNo: '২০৪',
+          },
+          {
+            periodId: 'p-68-2',
+            periodNo: 2,
+            periodLabel: '২য়',
+            startTime: '08:45',
+            endTime: '09:30',
+            timeRange: '০৮:৪৫ – ০৯:৩০',
+            subjectId: 'sub-109',
+            subjectCode: '109',
+            subjectName: 'গণিত',
+            teacherId: 'tch-2',
+            teacherName: 'ডামি শিক্ষক ২',
+            roomId: 'rm-204',
+            roomNo: '২০৪',
+          },
+        ],
+      },
+      {
+        routineId: 'dummy-rt-9-10',
+        academicYear: this.academicYear(),
+        dayOfWeek: 'সোমবার',
+        dayOrder: 2,
+        classId: 'cls-10',
+        classGroup: 'Nine-Ten',
+        className: 'দশম শ্রেণি',
+        groupName: 'বিজ্ঞান',
+        shift: 'Morning',
+        sectionId: 'sec-a',
+        sectionName: 'ক',
+        effectiveFrom: '২০২৬-০৭-০১',
+        publishedAt: '২০২৬-১২-১০',
+        periods: [
+          {
+            periodId: 'p-910-1',
+            periodNo: 1,
+            periodLabel: '১ম',
+            startTime: '08:00',
+            endTime: '08:45',
+            timeRange: '০৮:০০ – ০৮:৪৫',
+            subjectId: 'sub-136',
+            subjectCode: '136',
+            subjectName: 'পদার্থবিজ্ঞান',
+            teacherId: 'tch-3',
+            teacherName: 'ডামি শিক্ষক ৩',
+            roomId: 'rm-301',
+            roomNo: '৩০১',
+          },
+        ],
+      },
+      {
+        routineId: 'dummy-rt-college',
+        academicYear: this.academicYear(),
+        dayOfWeek: 'বুধবার',
+        dayOrder: 4,
+        classId: 'cls-11',
+        classGroup: 'College',
+        className: 'একাদশ শ্রেণি',
+        groupName: 'বিজ্ঞান',
+        shift: 'Day',
+        sectionId: 'sec-a',
+        sectionName: 'ক',
+        effectiveFrom: '২০২৬-০৭-০১',
+        publishedAt: '২০২৬-১২-১০',
+        periods: [
+          {
+            periodId: 'p-col-1',
+            periodNo: 1,
+            periodLabel: '১ম',
+            startTime: '12:30',
+            endTime: '13:15',
+            timeRange: '১২:৩০ – ০১:১৫',
+            subjectId: 'sub-275',
+            subjectCode: '275',
+            subjectName: 'তথ্য ও যোগাযোগ প্রযুক্তি',
+            teacherId: 'tch-4',
+            teacherName: 'ডামি শিক্ষক ৪',
+            roomId: 'rm-402',
+            roomNo: 'ICT Lab',
+          },
+        ],
+      },
+    ]);
+
+    this.examRoutines.set([
+      {
+        examScheduleId: 'dummy-ex-6-8',
+        academicYear: this.academicYear(),
+        examId: 'exam-1',
+        examName: 'বার্ষিক পরীক্ষা',
+        examDate: '০৪ জানুয়ারি ২০২৭',
+        dayOfWeek: 'সোমবার',
+        startTime: '10:00',
+        endTime: '12:30',
+        timeRange: '১০:০০ – ১২:৩০',
+        classId: 'cls-6-8',
+        classGroup: 'Six-Eight',
+        className: 'ষষ্ঠ – অষ্টম',
+        shift: 'Morning',
+        subjectCode: '১০৯',
+        subjectName: 'গণিত',
+        buildingName: 'ভবন-২',
+        roomNo: '২০১',
+        invigilatorName: 'ডামি পরিদর্শক ১',
+      },
+      {
+        examScheduleId: 'dummy-ex-9-10',
+        academicYear: this.academicYear(),
+        examId: 'exam-1',
+        examName: 'বার্ষিক পরীক্ষা',
+        examDate: '০৩ জানুয়ারি ২০২৭',
+        dayOfWeek: 'রবিবার',
+        startTime: '10:00',
+        endTime: '13:00',
+        timeRange: '১০:০০ – ০১:০০',
+        classId: 'cls-9-10',
+        classGroup: 'Nine-Ten',
+        className: 'নবম – দশম',
+        shift: 'Morning',
+        subjectCode: '১০১',
+        subjectName: 'বাংলা ১ম পত্র',
+        buildingName: 'ভবন-১',
+        roomNo: '৩০১',
+        invigilatorName: 'ডামি পরিদর্শক ২',
+      },
+      {
+        examScheduleId: 'dummy-ex-college',
+        academicYear: this.academicYear(),
+        examId: 'exam-1',
+        examName: 'বার্ষিক পরীক্ষা',
+        examDate: '০৬ জানুয়ারি ২০২৭',
+        dayOfWeek: 'বুধবার',
+        startTime: '13:30',
+        endTime: '16:30',
+        timeRange: '০১:৩০ – ০৪:৩০',
+        classId: 'cls-11-12',
+        classGroup: 'College',
+        className: 'একাদশ – দ্বাদশ',
+        shift: 'Day',
+        subjectCode: '২৭৫',
+        subjectName: 'তথ্য ও যোগাযোগ প্রযুক্তি',
+        buildingName: 'ভবন-৩',
+        roomNo: '৪০১',
+        invigilatorName: 'ডামি পরিদর্শক ৩',
+      },
+    ]);
+  }
+
+  clearData(): void {
+    this.weeklyRoutines.set([]);
+    this.examRoutines.set([]);
+  }
+
+  openDayModal(row: WeeklyRoutineDto): void {
     this.selectedDayRoutine.set(row);
   }
 
@@ -277,5 +394,29 @@ export class Routine {
 
   printRoutine(): void {
     window.print();
+  }
+
+  downloadRoutine(row: WeeklyRoutineDto): void {
+    const lines = [
+      `শিক্ষাবর্ষ: ${row.academicYear}`,
+      `শ্রেণি: ${row.className}${row.groupName ? ` (${row.groupName})` : ''}`,
+      `শাখা: ${row.sectionName} | শিফট: ${row.shift} | দিন: ${row.dayOfWeek}`,
+      `কার্যকর তারিখ: ${row.effectiveFrom}`,
+      '',
+      ...row.periods.map(
+        (p) =>
+          `${p.periodLabel} পিরিয়ড (${p.timeRange}) - [${p.subjectCode}] ${p.subjectName} | শিক্ষক: ${p.teacherName} | কক্ষ: ${p.roomNo}`
+      ),
+    ];
+
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `routine_${row.classId}_${row.sectionName}_${row.dayOrder}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   }
 }

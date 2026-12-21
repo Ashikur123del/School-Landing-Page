@@ -15,6 +15,7 @@ export interface NoticeItem {
   summary: string;
   details: string[];
   attachmentLabel?: string;
+  attachmentUrl?: string; // ব্যাকএন্ড বা assets থেকে সরাসরি PDF URL থাকলে এখানে দেবেন
 }
 
 @Component({
@@ -57,6 +58,7 @@ export class Notice {
         'মোবাইল ফোন বা স্মার্টওয়াচ সম্পূর্ণ নিষিদ্ধ।',
       ],
       attachmentLabel: 'Exam_Routine_2026.pdf',
+      // attachmentUrl: 'assets/notices/Exam_Routine_2026.pdf',
     },
     {
       id: 'nt-2',
@@ -74,6 +76,7 @@ export class Notice {
         'বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা শাখার নির্ধারিত আসন অনুযায়ী নির্বাচন সম্পন্ন করা হবে।',
       ],
       attachmentLabel: 'Admission_Circular.pdf',
+      // attachmentUrl: 'assets/notices/Admission_Circular.pdf',
     },
     {
       id: 'nt-3',
@@ -105,6 +108,7 @@ export class Notice {
         'অভিভাবকদের সাথে শিক্ষার্থীর সর্বশেষ অ্যাসেসমেন্ট কার্ড আলোচনা করা হবে।',
       ],
       attachmentLabel: 'Guardian_Meeting_Schedule.pdf',
+      // attachmentUrl: 'assets/notices/Guardian_Meeting_Schedule.pdf',
     },
   ];
 
@@ -145,5 +149,59 @@ export class Notice {
 
   closeNoticeModal(): void {
     this.selectedNotice.set(null);
+  }
+
+  /**
+   * প্রতিটি নোটিশ আলাদাভাবে ডাউনলোড করবে।
+   * attachmentUrl থাকলে সরাসরি সেই ফাইলটি ডাউনলোড হবে,
+   * না থাকলে ওই নোটিশের সম্পূর্ণ তথ্যসহ একটি ফাইল জেনারেট করে ডাউনলোড হবে।
+   */
+  downloadNotice(notice: NoticeItem, event?: MouseEvent): void {
+    event?.stopPropagation();
+
+    const safeBaseName = notice.noticeNo.replace(/[^\w\-]+/g, '_');
+
+    if (notice.attachmentUrl) {
+      const link = document.createElement('a');
+      link.href = notice.attachmentUrl;
+      link.download = notice.attachmentLabel || `${safeBaseName}.pdf`;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      return;
+    }
+
+    const lines = [
+      `নোটিশ নং: ${notice.noticeNo}`,
+      `শিরোনাম: ${notice.title}`,
+      `ক্যাটাগরি: ${notice.categoryLabel}`,
+      `তারিখ: ${notice.date}`,
+      `শাখা: ${notice.department}`,
+      '',
+      'সারসংক্ষেপ:',
+      notice.summary,
+      '',
+      'বিস্তারিত নির্দেশনা:',
+      ...notice.details.map((d, i) => `${i + 1}. ${d}`),
+    ];
+
+    const blob = new Blob([lines.join('\n')], {
+      type: 'text/plain;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+
+    const fileName = notice.attachmentLabel
+      ? notice.attachmentLabel.replace(/\.pdf$/i, '.txt')
+      : `${safeBaseName}.txt`;
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = fileName;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   }
 }

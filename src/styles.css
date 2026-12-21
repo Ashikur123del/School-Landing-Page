@@ -2,8 +2,49 @@
 @import "tailwindcss";
 
 
+/* Google Translate top bar, iframes & popups hide */
+.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+iframe.goog-te-banner-frame,
+body > .skiptranslate,
+.skiptranslate > iframe,
+.goog-te-gadget,
+.goog-te-gadget-simple,
+.goog-te-balloon-frame,
+#goog-gt-tt,
+#goog-gt-vt,
+.goog-te-spinner-pos,
+.VIpgJd-ZVi9od-ORHb,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-yAWNEb-VIpgJd-fmcmS-sn54Q {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  height: 0 !important;
+  max-height: 0 !important;
+  min-height: 0 !important;
+  width: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Google Translate body-কে নিচে নামানো বন্ধ করা */
+html,
+html.translated-ltr,
+html.translated-rtl,
+body {
+  top: 0 !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+  position: static !important;
+}
+
 
 * {
   font-family: "Hind Siliguri", sans-serif;
-  font-weight: 600;
+  font-weight: 500;
 }
+
+
+
+

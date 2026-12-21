@@ -14,6 +14,7 @@ import { Career } from './pages/career/career';
 import { Notice } from './pages/notice/notice';
 import { Routine } from './pages/routine/routine';
 import { Events } from './pages/events/events';
+import { News } from './pages/news/news';
 
 
 export const routes: Routes = [
@@ -31,6 +32,7 @@ export const routes: Routes = [
   { path: 'career', component: Career },
   { path: 'notice', component: Notice },
   { path: 'routine', component: Routine },
-  { path: 'events', component: Events }
+  { path: 'events', component: Events },
+  { path: 'news', component: News }
 ];
 
