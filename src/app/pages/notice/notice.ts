@@ -1,5 +1,4 @@
 import { Component, computed, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 
 export type NoticeCategory = 'all' | 'exam' | 'academic' | 'holiday' | 'admission';
 
@@ -20,7 +19,7 @@ export interface NoticeItem {
 
 @Component({
   selector: 'app-notice',
-  imports: [RouterLink],
+  imports: [],
   templateUrl: './notice.html',
   styleUrl: './notice.css',
 })

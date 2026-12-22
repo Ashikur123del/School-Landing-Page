@@ -15,24 +15,93 @@ import { Notice } from './pages/notice/notice';
 import { Routine } from './pages/routine/routine';
 import { Events } from './pages/events/events';
 import { News } from './pages/news/news';
+import { Download } from './pages/download/download';
+import { DashboardNotice } from './pages/dashboard/dashboard-notice/dashboard-notice';
 
+// import {Notice} from './pages/dashboard/notice/notice'
 
 export const routes: Routes = [
-  { path: '', component: Home },
-  { path: 'about', component: About },
-  { path: 'contact', component: Contact },
-  { path: 'mission-vision', component: MissionVision },
-  { path: 'infrastructure', component: Infrastructure },
-  { path: 'curriculum', component: Curriculum },
-  { path: 'photo-gallery', component: PhotoGallery },
-  { path: 'video-gallery', component: VideoGallery },
-  { path: 'teacher', component: Teacher },
-  { path: 'student', component: Studentinfo },
-  { path: 'result', component: ResultInfo },
-  { path: 'career', component: Career },
-  { path: 'notice', component: Notice },
-  { path: 'routine', component: Routine },
-  { path: 'events', component: Events },
-  { path: 'news', component: News }
-];
+  // ১. পাবলিক ওয়েবসাইট (Navbar + Footer সহ)
+  {
+    path: '',
+    loadComponent: () =>
+      import('./layout/public-layout/public-layout').then((m) => m.PublicLayout),
+    children: [
+      { path: '', component: Home },
+      { path: 'about', component: About },
+      { path: 'contact', component: Contact },
+      { path: 'mission-vision', component: MissionVision },
+      { path: 'infrastructure', component: Infrastructure },
+      { path: 'curriculum', component: Curriculum },
+      { path: 'photo-gallery', component: PhotoGallery },
+      { path: 'video-gallery', component: VideoGallery },
+      { path: 'teacher', component: Teacher },
+      { path: 'student', component: Studentinfo },
+      { path: 'result', component: ResultInfo },
+      { path: 'career', component: Career },
+      { path: 'notice', component: Notice },
+      { path: 'routine', component: Routine },
+      { path: 'events', component: Events },
+      { path: 'news', component: News },
+      { path: 'download', component: Download },
+    ],
+  },
 
+  // ২. ড্যাশবোর্ড (Sidebar স্থায়ী থাকবে, শুধু মাঝের <router-outlet /> বদলাবে)
+  {
+    path: 'dashboard',
+    loadComponent: () =>
+      import('./layout/dashboard-layout/dashboard-layout').then((m) => m.DashboardLayout),
+    children: [
+      { path: '', redirectTo: 'overview', pathMatch: 'full' },
+      {
+        path: 'overview',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-home/dashboard-home').then((m) => m.DashboardHome),
+      },
+      { path: 'notice', component: DashboardNotice },
+      {
+        path: 'about',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-about/dashboard-about').then((m) => m.DashboardAbout),
+      },
+      {
+        path: 'mission-vision',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-mission-vision/dashboard-mission-vision').then(
+            (m) => m.DashboardMissionVision
+          ),
+      },
+      {
+        path: 'infrastructure',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-infrastructure/dashboard-infrastructure').then(
+            (m) => m.DashboardInfrastructure
+          ),
+      },
+      {
+        path: 'curriculum',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-curriculum/dashboard-curriculum').then(
+            (m) => m.DashboardCurriculum
+          ),
+      },
+      { path: 'routine', component: Routine },
+      {
+        path: 'events',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-events/dashboard-events').then(
+            (m) => m.DashboardEvents
+          ),
+      },
+      { path: 'news', component: News },
+      { path: 'download', component: Download },
+      { path: 'teacher', component: Teacher },
+      { path: 'student', component: Studentinfo },
+      { path: 'result', component: ResultInfo },
+    ],
+  },
+
+  // অজানা রাউট হলে হোমে রিডাইরেক্ট
+  { path: '**', redirectTo: '' },
+];

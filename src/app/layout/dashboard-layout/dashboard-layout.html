@@ -1,0 +1,57 @@
+<div translate="no" class="notranslate min-h-screen bg-slate-100 text-slate-800 flex">
+    @if (sidebarOpen()) {
+    <div class="fixed inset-0 z-30 bg-slate-950/50 lg:hidden" (click)="closeSidebar()">
+    </div>
+    }
+
+    <aside [class]="
+      sidebarOpen()
+        ? 'fixed inset-y-0 left-0 z-40 w-64 bg-slate-950 text-white flex flex-col transition-transform duration-200 translate-x-0 lg:static lg:translate-x-0 shrink-0'
+        : 'fixed inset-y-0 left-0 z-40 w-64 bg-slate-950 text-white flex flex-col transition-transform duration-200 -translate-x-full lg:static lg:translate-x-0 shrink-0'
+    ">
+        <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800">
+            <a routerLink="/dashboard" (click)="closeSidebar()" class="font-bold text-lg">
+                ড্যাশবোর্ড
+            </a>
+            <button type="button" (click)="closeSidebar()"
+                class="lg:hidden rounded-md p-1.5 text-slate-300 hover:bg-slate-800">
+                ✕
+            </button>
+        </div>
+
+        <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
+            @for (item of menuItems; track item.path) {
+            <a [routerLink]="item.path" routerLinkActive="bg-blue-600 text-white"
+                [routerLinkActiveOptions]="{ exact: !!item.exact }" (click)="closeSidebar()"
+                class="block rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                {{ item.label }}
+            </a>
+            }
+        </nav>
+
+        <div class="p-3 border-t border-slate-800">
+            <a routerLink="/"
+                class="block rounded-lg px-3.5 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                ← মূল ওয়েবসাইটে ফিরুন
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+        <header
+            class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20">
+            <div class="flex items-center gap-3">
+                <button type="button" (click)="toggleSidebar()"
+                    class="lg:hidden rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-medium">
+                    মেনু
+                </button>
+                <span class="font-bold text-slate-900">স্কুল ম্যানেজমেন্ট প্যানেল</span>
+            </div>
+            <span class="text-xs text-slate-500">শিক্ষাবর্ষ ২০২৬–২০২৭</span>
+        </header>
+
+        <main class="flex-1 p-4 sm:p-6 lg:p-8">
+            <router-outlet />
+        </main>
+    </div>
+</div>

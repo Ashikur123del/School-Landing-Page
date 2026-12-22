@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, afterNextRender, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
@@ -40,7 +40,13 @@ export class Contact {
     referenceId: string;
   } | null>(null);
 
-  officeStatus = computed(() => {
+  officeStatus = signal({
+    isOpen: false,
+    label: 'অফিস সময়সূচি: রবি–বৃহস্পতি (৮:৩০ – ২:৩০)',
+    badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
+  });
+
+  private updateOfficeStatus(): void {
     const now = new Date();
     const day = now.getDay(); // 0 = Sun, 4 = Thu, 5 = Fri, 6 = Sat
     const minutesNow = now.getHours() * 60 + now.getMinutes();
@@ -48,19 +54,20 @@ export class Contact {
     const isOpenHours = minutesNow >= 8 * 60 + 30 && minutesNow <= 14 * 60 + 30;
 
     if (isWorkingDay && isOpenHours) {
-      return {
+      this.officeStatus.set({
         isOpen: true,
         label: 'অফিস বর্তমানে খোলা',
         badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      };
+      });
+      return;
     }
 
-    return {
+    this.officeStatus.set({
       isOpen: false,
       label: 'অফিস সময়সূচি: রবি–বৃহস্পতি (৮:৩০ – ২:৩০)',
       badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
-    };
-  });
+    });
+  }
 
   institutionCodes = [
     { label: 'EIIN', value: '108451' },
@@ -140,6 +147,7 @@ export class Contact {
   });
 
   constructor() {
+    afterNextRender(() => this.updateOfficeStatus());
     this.contactForm.controls.message.valueChanges.subscribe((val) => {
       this.messageLength.set(val.length);
     });

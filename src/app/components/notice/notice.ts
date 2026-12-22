@@ -1,8 +1,9 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-notice',
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './notice.html',
   styleUrl: './notice.css',
 })

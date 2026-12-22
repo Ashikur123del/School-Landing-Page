@@ -1,0 +1,170 @@
+<section class="max-w-5xl mx-auto space-y-6">
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900">About Us</h1>
+            <p class="text-sm text-slate-500 mt-1">Public "About Us" পেজের তথ্য এখান থেকে পরিবর্তন করুন।</p>
+        </div>
+        <div class="flex items-center gap-2">
+            <button type="button" (click)="load()" [disabled]="loading() || saving()"
+                class="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 transition">
+                রিলোড
+            </button>
+            <button type="submit" form="about-form" [disabled]="loading() || saving()"
+                class="cursor-pointer rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition">
+                {{ saving() ? 'সংরক্ষণ হচ্ছে...' : 'সংরক্ষণ করুন' }}
+            </button>
+        </div>
+    </div>
+
+    @if (errorMessage()) {
+    <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{{ errorMessage() }}</div>
+    }
+    @if (successMessage()) {
+    <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ successMessage() }}</div>
+    }
+    @if (loading()) {
+    <div class="rounded-xl border border-slate-200 bg-white px-4 py-6 text-center text-sm text-slate-500">লোড হচ্ছে...</div>
+    }
+
+    <form id="about-form" (ngSubmit)="save()" class="space-y-6">
+        <!-- Banner -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
+            <h2 class="text-base font-bold text-slate-900">ব্যানার</h2>
+            <label class="block">
+                <span class="block text-xs font-semibold text-slate-600 mb-1">Banner Image URL</span>
+                <input type="text" name="bannerImage" [(ngModel)]="form.bannerImage"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20" />
+            </label>
+        </div>
+
+        <!-- Stats -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-slate-900">পরিসংখ্যান (Stats)</h2>
+                <button type="button" (click)="addStat()"
+                    class="cursor-pointer rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100">
+                    + নতুন যোগ করুন
+                </button>
+            </div>
+            <div class="space-y-3">
+                @for (stat of form.stats; track $index; let i = $index) {
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end rounded-xl border border-slate-200 p-3">
+                    <label class="md:col-span-3 block">
+                        <span class="block text-xs font-semibold text-slate-600 mb-1">Value</span>
+                        <input type="text" [name]="'stat-value-' + i" [(ngModel)]="stat.value"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
+                    </label>
+                    <label class="md:col-span-4 block">
+                        <span class="block text-xs font-semibold text-slate-600 mb-1">Label</span>
+                        <input type="text" [name]="'stat-label-' + i" [(ngModel)]="stat.label"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
+                    </label>
+                    <label class="md:col-span-3 block">
+                        <span class="block text-xs font-semibold text-slate-600 mb-1">Icon Type</span>
+                        <select [name]="'stat-type-' + i" [(ngModel)]="stat.type"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600">
+                            @for (type of statTypes; track type) {
+                            <option [ngValue]="type">{{ type }}</option>
+                            }
+                        </select>
+                    </label>
+                    <div class="md:col-span-2">
+                        <button type="button" (click)="removeStat(i)" [disabled]="form.stats.length <= 1"
+                            class="w-full cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-40">
+                            মুছুন
+                        </button>
+                    </div>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Principal -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
+            <h2 class="text-base font-bold text-slate-900">প্রধান শিক্ষকের বাণী</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <label class="block">
+                    <span class="block text-xs font-semibold text-slate-600 mb-1">নাম</span>
+                    <input type="text" name="principalName" [(ngModel)]="form.principal.name"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
+                </label>
+                <label class="block">
+                    <span class="block text-xs font-semibold text-slate-600 mb-1">পদবি</span>
+                    <input type="text" name="principalDesignation" [(ngModel)]="form.principal.designation"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
+                </label>
+            </div>
+            <label class="block">
+                <span class="block text-xs font-semibold text-slate-600 mb-1">ছবির URL</span>
+                <input type="text" name="principalImage" [(ngModel)]="form.principal.image"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
+            </label>
+            <label class="block">
+                <span class="block text-xs font-semibold text-slate-600 mb-1">বাণী</span>
+                <textarea name="principalMessage" rows="4" [(ngModel)]="form.principal.message"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600"></textarea>
+            </label>
+        </div>
+
+        <!-- Highlights -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+                <h2 class="text-base font-bold text-slate-900">আমাদের বৈশিষ্ট্য (Highlights)</h2>
+                <button type="button" (click)="addHighlight()"
+                    class="cursor-pointer rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100">
+                    + নতুন যোগ করুন
+                </button>
+            </div>
+            <div class="space-y-2">
+                @for (item of form.highlights; track $index; let i = $index) {
+                <div class="flex items-center gap-2">
+                    <input type="text" [name]="'highlight-' + i" [(ngModel)]="form.highlights[i]"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
+                    <button type="button" (click)="removeHighlight(i)"
+                        class="shrink-0 cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100">
+                        মুছুন
+                    </button>
+                </div>
+                }
+            </div>
+        </div>
+
+        <!-- Mission & Vision -->
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
+            <h2 class="text-base font-bold text-slate-900">লক্ষ্য ও রূপকল্প</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="space-y-3 rounded-xl border border-slate-200 p-4">
+                    <label class="block">
+                        <span class="block text-xs font-semibold text-slate-600 mb-1">Mission Title</span>
+                        <input type="text" name="missionTitle" [(ngModel)]="form.mission.title"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
+                    </label>
+                    <label class="block">
+                        <span class="block text-xs font-semibold text-slate-600 mb-1">Mission Description</span>
+                        <textarea name="missionDescription" rows="4" [(ngModel)]="form.mission.description"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600"></textarea>
+                    </label>
+                </div>
+                <div class="space-y-3 rounded-xl border border-slate-200 p-4">
+                    <label class="block">
+                        <span class="block text-xs font-semibold text-slate-600 mb-1">Vision Title</span>
+                        <input type="text" name="visionTitle" [(ngModel)]="form.vision.title"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
+                    </label>
+                    <label class="block">
+                        <span class="block text-xs font-semibold text-slate-600 mb-1">Vision Description</span>
+                        <textarea name="visionDescription" rows="4" [(ngModel)]="form.vision.description"
+                            class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600"></textarea>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex justify-end">
+            <button type="submit" [disabled]="loading() || saving()"
+                class="cursor-pointer rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition">
+                {{ saving() ? 'সংরক্ষণ হচ্ছে...' : 'সংরক্ষণ করুন' }}
+            </button>
+        </div>
+    </form>
+</section>

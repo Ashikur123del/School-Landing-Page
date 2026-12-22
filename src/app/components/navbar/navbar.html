@@ -78,7 +78,7 @@
                 class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
                 Curriculum
               </a>
-              <a routerLink="/timetable"
+              <a routerLink="/routine"
                 class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
                 Timetable
               </a>
@@ -175,7 +175,7 @@
                 class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
                 News
               </a>
-              <a routerLink="/downloads"
+              <a routerLink="/download"
                 class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-blue-50 hover:text-blue-700">
                 Downloads
               </a>
@@ -279,11 +279,11 @@
           </button>
         </div>
 
-        <a routerLink="/login"
+        <a routerLink="/dashboard"
           class="px-3 py-2 bg-emerald-600 text-white text-sm rounded-lg hover:bg-emerald-500 font-semibold shadow-sm whitespace-nowrap transition">
           Login
         </a>
-        <a routerLink="/download-app"
+        <a routerLink="/download"
           class="px-3 py-2 bg-amber-400 text-slate-950 text-sm rounded-lg hover:bg-amber-300 font-semibold shadow-sm whitespace-nowrap transition">
           Download App
         </a>
@@ -354,7 +354,7 @@
             class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
             Curriculum
           </a>
-          <a routerLink="/timetable" (click)="closeMobileMenu()"
+          <a routerLink="/routine" (click)="closeMobileMenu()"
             class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
             Timetable
           </a>
@@ -442,7 +442,7 @@
             class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
             News
           </a>
-          <a routerLink="/downloads" (click)="closeMobileMenu()"
+          <a routerLink="/download" (click)="closeMobileMenu()"
             class="block px-3 py-2 text-sm text-slate-600 hover:text-blue-700 rounded-md">
             Downloads
           </a>
@@ -461,11 +461,11 @@
 
       <!-- Mobile Action Buttons -->
       <div class="pt-3 mt-2 border-t border-slate-200 grid grid-cols-2 gap-2.5">
-        <a routerLink="/login" (click)="closeMobileMenu()"
+        <a routerLink="/dashboard" (click)="closeMobileMenu()"
           class="text-center px-4 py-2.5 bg-emerald-600 text-white text-sm rounded-lg hover:bg-emerald-700 font-semibold shadow-sm transition">
           Login
         </a>
-        <a routerLink="/download-app" (click)="closeMobileMenu()"
+        <a routerLink="/download" (click)="closeMobileMenu()"
           class="text-center px-4 py-2.5 bg-amber-400 text-slate-900 text-sm rounded-lg hover:bg-amber-500 font-semibold shadow-sm transition">
           Download App
         </a>

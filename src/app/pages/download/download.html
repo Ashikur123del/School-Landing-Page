@@ -1,0 +1,172 @@
+<section class="min-h-screen bg-slate-50 pb-16">
+    <!-- Hero Header -->
+    <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white py-12 sm:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-2xl">
+                <span
+                    class="inline-flex items-center rounded-full bg-amber-400/20 border border-amber-400/30 px-3 py-1 text-xs font-semibold text-amber-300 mb-3">
+                    রিসোর্স ও আর্কাইভ
+                </span>
+                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">
+                    ডাউনলোড সেন্টার
+                </h1>
+                <p class="mt-3 text-sm sm:text-base text-slate-300 leading-relaxed">
+                    এ. কে. স্কুল এন্ড কলেজের সিলেবাস, পরীক্ষার রুটিন, ভর্তি ও বৃত্তির ফরম এবং প্রয়োজনীয় একাডেমিক নথিপত্র
+                    সহজেই ডাউনলোড করুন।
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-6">
+        <!-- Filter & Search Bar -->
+        <div
+            class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2">
+                @for (category of categories; track category) {
+                <button type="button" (click)="selectCategory(category)" [class]="
+              selectedCategory() === category
+                ? 'cursor-pointer rounded-lg bg-blue-900 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white shadow-sm transition'
+                : 'cursor-pointer rounded-lg bg-slate-100 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-slate-700 hover:bg-blue-50 hover:text-blue-700 transition'
+            ">
+                    {{ category }}
+                </button>
+                }
+            </div>
+
+            <div class="relative w-full md:w-72 shrink-0">
+                <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                    fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+                <input type="text" [ngModel]="searchQuery()" (ngModelChange)="onSearchChange($event)"
+                    placeholder="ফাইল বা বিষয় খুঁজুন..."
+                    class="w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 py-2 text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/20 transition" />
+            </div>
+        </div>
+
+        <!-- Downloads List / Grid -->
+        @if (filteredDownloads().length > 0) {
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+            @for (item of filteredDownloads(); track item.id) {
+            <div
+                class="group bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-4">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="rounded-full bg-slate-100 text-slate-700 px-2.5 py-0.5 text-xs font-semibold">
+                                {{ item.category }}
+                            </span>
+                            <span class="rounded-full border px-2.5 py-0.5 text-xs font-bold"
+                                [class]="getFileBadgeClass(item.fileType)">
+                                {{ item.fileType }}
+                            </span>
+                        </div>
+                        <span class="text-xs font-medium text-slate-500">
+                            {{ item.fileSize }}
+                        </span>
+                    </div>
+
+                    <h2
+                        class="text-base sm:text-lg font-bold text-slate-900 group-hover:text-blue-700 transition-colors leading-snug">
+                        {{ item.title }}
+                    </h2>
+                    <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">
+                        {{ item.description }}
+                    </p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                    <div class="text-xs text-slate-500">
+                        <span>শিক্ষাবর্ষ: {{ item.academicYear }}</span>
+                        <span class="mx-1.5">•</span>
+                        <span>আপডেট: {{ item.updatedAt }}</span>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button type="button" (click)="openPreview(item)"
+                            class="cursor-pointer rounded-lg border border-slate-200 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-50 transition">
+                            বিস্তারিত
+                        </button>
+                        <a [href]="item.url" (click)="markDownloaded(item.id)"
+                            class="inline-flex items-center gap-1.5 rounded-lg bg-blue-900 px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white hover:bg-blue-800 transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+                            </svg>
+                            {{ isDownloaded(item.id) ? 'ডাউনলোড হয়েছে' : 'ডাউনলোড' }}
+                        </a>
+                    </div>
+                </div>
+            </div>
+            }
+        </div>
+        } @else {
+        <div class="mt-10 rounded-xl border border-dashed border-slate-300 bg-white p-12 text-center">
+            <p class="text-base font-semibold text-slate-700">কোনো ফাইল পাওয়া যায়নি</p>
+            <p class="mt-1 text-sm text-slate-500">অন্য কোনো ক্যাটাগরি নির্বাচন করুন বা সার্চ শব্দ পরিবর্তন করুন।</p>
+            <button type="button" (click)="selectCategory('সব'); onSearchChange('')"
+                class="mt-4 cursor-pointer rounded-lg bg-blue-900 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 transition">
+                সব ফাইল দেখুন
+            </button>
+        </div>
+        }
+    </div>
+
+    <!-- Detail Modal -->
+    @if (activeItem(); as item) {
+    <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4"
+        (click)="closePreview()">
+        <div class="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl border border-slate-200"
+            (click)="$event.stopPropagation()">
+            <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="rounded-full border px-2.5 py-0.5 text-xs font-bold"
+                    [class]="getFileBadgeClass(item.fileType)">
+                    {{ item.fileType }} • {{ item.fileSize }}
+                </span>
+                <button type="button" (click)="closePreview()" aria-label="Close"
+                    class="cursor-pointer rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <h2 class="text-xl font-bold text-slate-900">{{ item.title }}</h2>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{{ item.description }}</p>
+
+            <dl class="mt-5 grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-4 text-xs sm:text-sm">
+                <div>
+                    <dt class="text-slate-500">ক্যাটাগরি</dt>
+                    <dd class="font-semibold text-slate-800">{{ item.category }}</dd>
+                </div>
+                <div>
+                    <dt class="text-slate-500">শিক্ষাবর্ষ</dt>
+                    <dd class="font-semibold text-slate-800">{{ item.academicYear }}</dd>
+                </div>
+                <div>
+                    <dt class="text-slate-500">সর্বশেষ আপডেট</dt>
+                    <dd class="font-semibold text-slate-800">{{ item.updatedAt }}</dd>
+                </div>
+                <div>
+                    <dt class="text-slate-500">ফাইল ফরম্যাট</dt>
+                    <dd class="font-semibold text-slate-800">{{ item.fileType }}</dd>
+                </div>
+            </dl>
+
+            <div class="mt-6 flex items-center justify-end gap-2.5">
+                <button type="button" (click)="closePreview()"
+                    class="cursor-pointer rounded-lg border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">
+                    বন্ধ করুন
+                </button>
+                <a [href]="item.url" (click)="markDownloaded(item.id)"
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-blue-900 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 transition">
+                    এখনই ডাউনলোড করুন
+                </a>
+            </div>
+        </div>
+    </div>
+    }
+</section>
