@@ -1,6 +1,14 @@
-import { Component, computed, HostListener, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, OnInit, computed, inject, signal } from '@angular/core';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
+import { of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { GalleryService } from '../../services/gallery/gallery.service';
+import {
+  GalleryVideoRecord,
+  videoCategoryBadge,
+  videoCategoryLabel,
+} from '../../services/gallery/gallery.model';
 
 export type VideoCategory = 'all' | 'events' | 'sports-culture' | 'academics-club';
 
@@ -23,8 +31,10 @@ export interface GalleryVideo {
   templateUrl: './video-gallery.html',
   styleUrl: './video-gallery.css',
 })
-export class VideoGallery {
+export class VideoGallery implements OnInit {
   private sanitizer = inject(DomSanitizer);
+  private galleryService = inject(GalleryService);
+  private cdr = inject(ChangeDetectorRef);
 
   bannerImage =
     'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=80';
@@ -40,7 +50,7 @@ export class VideoGallery {
     { key: 'academics-club', label: 'বিজ্ঞান, বিতর্ক ও ক্লাব' },
   ];
 
-  videos: GalleryVideo[] = [
+  videoList = signal<GalleryVideo[]>([
     {
       id: 'vid-victory-day',
       title: 'মহান বিজয় দিবস ও জাতীয় দিবস বিশেষ আয়োজন',
@@ -125,15 +135,27 @@ export class VideoGallery {
       embedUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ',
       badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
     },
-  ];
+  ]);
 
-  featuredVideo = computed(() => this.videos[0] ?? null);
+  ngOnInit(): void {
+    this.galleryService
+      .getVideos()
+      .pipe(catchError(() => of(null)))
+      .subscribe((list) => {
+        if (list && list.length) {
+          this.videoList.set(list.map(toGalleryVideo));
+        }
+        this.cdr.detectChanges();
+      });
+  }
+
+  featuredVideo = computed(() => this.videoList()[0] ?? null);
 
   filteredVideos = computed(() => {
     const category = this.selectedCategory();
     const query = this.searchQuery().trim().toLowerCase();
 
-    return this.videos.filter((video) => {
+    return this.videoList().filter((video) => {
       const matchesCategory = category === 'all' || video.category === category;
       const matchesQuery =
         !query ||
@@ -231,4 +253,26 @@ export class VideoGallery {
     if (idx === null || total === 0) return;
     this.activeIndex.set((idx + 1) % total);
   }
+}
+
+function toGalleryVideo(record: GalleryVideoRecord, index: number): GalleryVideo {
+  const category =
+    record.category === 'events' ||
+    record.category === 'sports-culture' ||
+    record.category === 'academics-club'
+      ? record.category
+      : 'events';
+
+  return {
+    id: String(record.id ?? '') || `video-${index + 1}`,
+    title: record.title ?? '',
+    category,
+    categoryLabel: videoCategoryLabel(category),
+    duration: record.duration ?? '',
+    eventLabel: record.eventLabel ?? '',
+    description: record.description ?? '',
+    thumbnail: record.thumbnail ?? '',
+    embedUrl: record.embedUrl ?? '',
+    badgeClass: videoCategoryBadge(category),
+  };
 }

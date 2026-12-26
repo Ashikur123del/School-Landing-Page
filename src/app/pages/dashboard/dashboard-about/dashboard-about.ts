@@ -93,9 +93,9 @@ export class DashboardAbout implements OnInit {
     const stats =
       Array.isArray(data.stats) && data.stats.length
         ? data.stats.map((stat, i) => ({
-            ...base.stats[i % base.stats.length],
-            ...stat,
-          }))
+          ...base.stats[i % base.stats.length],
+          ...stat,
+        }))
         : base.stats;
 
     return {

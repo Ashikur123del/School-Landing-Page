@@ -1,5 +1,13 @@
-import { Component, computed, HostListener, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { GalleryService } from '../../services/gallery/gallery.service';
+import {
+  GalleryPhotoRecord,
+  photoCategoryBadge,
+  photoCategoryLabel,
+} from '../../services/gallery/gallery.model';
 
 export type GalleryCategory = 'all' | 'national' | 'sports-culture' | 'science-club' | 'ceremony';
 
@@ -19,7 +27,10 @@ export interface GalleryPhoto {
   templateUrl: './photo-gallery.html',
   styleUrl: './photo-gallery.css',
 })
-export class PhotoGallery {
+export class PhotoGallery implements OnInit {
+  private galleryService = inject(GalleryService);
+  private cdr = inject(ChangeDetectorRef);
+
   bannerImage =
     'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1600&q=80';
 
@@ -34,7 +45,7 @@ export class PhotoGallery {
     { key: 'ceremony', label: 'সংবর্ধনা ও পুরস্কার' },
   ];
 
-  photos: GalleryPhoto[] = [
+  photoList = signal<GalleryPhoto[]>([
     {
       id: 'national-1',
       title: 'মহান স্বাধীনতা ও বিজয় দিবস উদযাপন',
@@ -115,14 +126,26 @@ export class PhotoGallery {
         'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=1200&q=80',
       badgeClass: 'bg-rose-50 text-rose-700 border-rose-200',
     },
-  ];
+  ]);
+
+  ngOnInit(): void {
+    this.galleryService
+      .getPhotos()
+      .pipe(catchError(() => of(null)))
+      .subscribe((list) => {
+        if (list && list.length) {
+          this.photoList.set(list.map(toGalleryPhoto));
+        }
+        this.cdr.detectChanges();
+      });
+  }
 
   filteredPhotos = computed(() => {
     const current = this.selectedCategory();
     if (current === 'all') {
-      return this.photos;
+      return this.photoList();
     }
-    return this.photos.filter((photo) => photo.category === current);
+    return this.photoList().filter((photo) => photo.category === current);
   });
 
   activePhoto = computed(() => {
@@ -175,4 +198,24 @@ export class PhotoGallery {
     if (idx === null || total === 0) return;
     this.activeIndex.set((idx + 1) % total);
   }
+}
+
+function toGalleryPhoto(record: GalleryPhotoRecord, index: number): GalleryPhoto {
+  const category =
+    record.category === 'national' ||
+    record.category === 'sports-culture' ||
+    record.category === 'science-club' ||
+    record.category === 'ceremony'
+      ? record.category
+      : 'national';
+
+  return {
+    id: String(record.id ?? '') || `photo-${index + 1}`,
+    title: record.title ?? '',
+    category,
+    categoryLabel: photoCategoryLabel(category),
+    eventDate: record.eventDate ?? '',
+    image: record.image ?? '',
+    badgeClass: photoCategoryBadge(category),
+  };
 }

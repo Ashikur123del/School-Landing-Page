@@ -1,56 +1,62 @@
-<div translate="no" class="notranslate min-h-screen bg-slate-100 text-slate-800 flex">
+<div translate="no" class="notranslate min-h-screen bg-slate-100 text-slate-800 flex w-full">
     @if (sidebarOpen()) {
-    <div class="fixed inset-0 z-30 bg-slate-950/50 lg:hidden" (click)="closeSidebar()">
-    </div>
+    <div class="fixed inset-0 z-30 bg-slate-950/50 lg:hidden" (click)="closeSidebar()"></div>
     }
 
-    <aside [class]="
-      sidebarOpen()
-        ? 'fixed inset-y-0 left-0 z-40 w-64 bg-slate-950 text-white flex flex-col transition-transform duration-200 translate-x-0 lg:static lg:translate-x-0 shrink-0'
-        : 'fixed inset-y-0 left-0 z-40 w-64 bg-slate-950 text-white flex flex-col transition-transform duration-200 -translate-x-full lg:static lg:translate-x-0 shrink-0'
-    ">
+    <aside
+        class="fixed inset-y-0 left-0 z-40 w-64 max-w-[80vw] h-dvh bg-slate-950 text-white flex flex-col shrink-0 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:translate-x-0"
+        [class.translate-x-0]="sidebarOpen()" [class.-translate-x-full]="!sidebarOpen()">
         <div class="h-16 px-5 flex items-center justify-between border-b border-slate-800">
-            <a routerLink="/dashboard" (click)="closeSidebar()" class="font-bold text-lg">
+            <a routerLink="/dashboard" (click)="closeSidebar()" class="flex items-center gap-2.5 font-bold text-lg">
+                <span class="grid h-9 w-9 place-items-center rounded-lg bg-blue-600">
+                    <svg [lucideIcon]="dashboardIcon" class="h-5 w-5"></svg>
+                </span>
                 ড্যাশবোর্ড
             </a>
-            <button type="button" (click)="closeSidebar()"
-                class="lg:hidden rounded-md p-1.5 text-slate-300 hover:bg-slate-800">
-                ✕
+            <button type="button" (click)="closeSidebar()" aria-label="মেনু বন্ধ করুন"
+                class="cursor-pointer lg:hidden rounded-md p-1.5 text-slate-300 hover:bg-slate-800">
+                <svg lucideX class="h-5 w-5"></svg>
             </button>
         </div>
 
         <nav class="flex-1 p-3 space-y-1 overflow-y-auto">
             @for (item of menuItems; track item.path) {
-            <a [routerLink]="item.path" routerLinkActive="bg-blue-600 text-white"
+            <a [routerLink]="item.path" routerLinkActive="!bg-blue-600 !text-white shadow-md"
                 [routerLinkActiveOptions]="{ exact: !!item.exact }" (click)="closeSidebar()"
-                class="block rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
-                {{ item.label }}
+                class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-sm font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">
+                <svg [lucideIcon]="item.icon" class="h-5 w-5 shrink-0"></svg>
+                <span class="truncate">{{ item.label }}</span>
             </a>
             }
         </nav>
 
         <div class="p-3 border-t border-slate-800">
             <a routerLink="/"
-                class="block rounded-lg px-3.5 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
-                ← মূল ওয়েবসাইটে ফিরুন
+                class="flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium text-slate-400 hover:bg-slate-800 hover:text-white transition">
+                <svg lucideArrowLeft class="h-4 w-4"></svg>
+                মূল ওয়েবসাইটে ফিরুন
             </a>
         </div>
     </aside>
 
     <div class="flex-1 flex flex-col min-w-0">
         <header
-            class="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between sticky top-0 z-20">
-            <div class="flex items-center gap-3">
-                <button type="button" (click)="toggleSidebar()"
-                    class="lg:hidden rounded-lg border border-slate-200 px-2.5 py-1.5 text-sm font-medium">
-                    মেনু
+            class="h-16 bg-white border-b border-slate-200 px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-3 sticky top-0 z-20">
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <button type="button" (click)="toggleSidebar()" aria-label="মেনু খুলুন"
+                    class="shrink-0 cursor-pointer lg:hidden rounded-lg border border-slate-200 p-2 text-slate-700 hover:bg-slate-50">
+                    <svg lucideMenu class="h-5 w-5"></svg>
                 </button>
-                <span class="font-bold text-slate-900">স্কুল ম্যানেজমেন্ট প্যানেল</span>
+                <span class="font-bold text-sm sm:text-base text-slate-900 truncate">স্কুল ম্যানেজমেন্ট প্যানেল</span>
             </div>
-            <span class="text-xs text-slate-500">শিক্ষাবর্ষ ২০২৬–২০২৭</span>
+            <span
+                class="shrink-0 whitespace-nowrap rounded-full bg-blue-50 px-2.5 sm:px-3 py-1 text-[11px] sm:text-xs font-semibold text-blue-700">
+                <span class="hidden sm:inline">শিক্ষাবর্ষ ২০২৬–২০২৭</span>
+                <span class="sm:hidden">২০২৬–২৭</span>
+            </span>
         </header>
 
-        <main class="flex-1 p-4 sm:p-6 lg:p-8">
+        <main class="flex-1 min-w-0 p-3 sm:p-6 lg:p-8">
             <router-outlet />
         </main>
     </div>

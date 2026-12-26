@@ -16,9 +16,6 @@ import { Routine } from './pages/routine/routine';
 import { Events } from './pages/events/events';
 import { News } from './pages/news/news';
 import { Download } from './pages/download/download';
-import { DashboardNotice } from './pages/dashboard/dashboard-notice/dashboard-notice';
-
-// import {Notice} from './pages/dashboard/notice/notice'
 
 export const routes: Routes = [
   // ১. পাবলিক ওয়েবসাইট (Navbar + Footer সহ)
@@ -32,7 +29,7 @@ export const routes: Routes = [
       { path: 'contact', component: Contact },
       { path: 'mission-vision', component: MissionVision },
       { path: 'infrastructure', component: Infrastructure },
-      { path: 'curriculum', component: Curriculum },
+      { path: ' ', component: Curriculum },
       { path: 'photo-gallery', component: PhotoGallery },
       { path: 'video-gallery', component: VideoGallery },
       { path: 'teacher', component: Teacher },
@@ -59,46 +56,64 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/dashboard/dashboard-home/dashboard-home').then((m) => m.DashboardHome),
       },
-      { path: 'notice', component: DashboardNotice },
       {
-        path: 'about',
+        path: 'banner',
         loadComponent: () =>
-          import('./pages/dashboard/dashboard-about/dashboard-about').then((m) => m.DashboardAbout),
+          import('./pages/dashboard/dashboard-banner/dashboard-banner').then((m) => m.DashboardBanner),
       },
-      {
-        path: 'mission-vision',
-        loadComponent: () =>
-          import('./pages/dashboard/dashboard-mission-vision/dashboard-mission-vision').then(
-            (m) => m.DashboardMissionVision
-          ),
-      },
-      {
-        path: 'infrastructure',
-        loadComponent: () =>
-          import('./pages/dashboard/dashboard-infrastructure/dashboard-infrastructure').then(
-            (m) => m.DashboardInfrastructure
-          ),
-      },
-      {
-        path: 'curriculum',
-        loadComponent: () =>
-          import('./pages/dashboard/dashboard-curriculum/dashboard-curriculum').then(
-            (m) => m.DashboardCurriculum
-          ),
-      },
-      { path: 'routine', component: Routine },
-      {
-        path: 'events',
-        loadComponent: () =>
-          import('./pages/dashboard/dashboard-events/dashboard-events').then(
-            (m) => m.DashboardEvents
-          ),
-      },
-      { path: 'news', component: News },
-      { path: 'download', component: Download },
-      { path: 'teacher', component: Teacher },
-      { path: 'student', component: Studentinfo },
-      { path: 'result', component: ResultInfo },
+      // {
+      //   path: 'photo-gallery',
+      //   loadComponent: () =>
+      //     import('./pages/dashboard/dashboard-photo-gallery/dashboard-photo-gallery').then(
+      //       (m) => m.DashboardPhotoGallery
+      //     ),
+      // },
+      // {
+      //   path: 'video-gallery',
+      //   loadComponent: () =>
+      //     import('./pages/dashboard/dashboard-video-gallery/dashboard-video-gallery').then(
+      //       (m) => m.DashboardVideoGallery
+      //     ),
+      // },
+      // {
+      //   path: 'about',
+      //   loadComponent: () =>
+      //     import('./pages/dashboard/dashboard-about/dashboard-about').then((m) => m.DashboardAbout),
+      // },
+      // {
+      //   path: 'mission-vision',
+      //   loadComponent: () =>
+      //     import('./pages/dashboard/dashboard-mission-vision/dashboard-mission-vision').then(
+      //       (m) => m.DashboardMissionVision
+      //     ),
+      // },
+      // {
+      //   path: 'infrastructure',
+      //   loadComponent: () =>
+      //     import('./pages/dashboard/dashboard-infrastructure/dashboard-infrastructure').then(
+      //       (m) => m.DashboardInfrastructure
+      //     ),
+      // },
+      // {
+      //   path: 'curriculum',
+      //   loadComponent: () =>
+      //     import('./pages/dashboard/dashboard-curriculum/dashboard-curriculum').then(
+      //       (m) => m.DashboardCurriculum
+      //     ),
+      // },
+      // { path: 'routine', component: Routine },
+      // {
+      //   path: 'events',
+      //   loadComponent: () =>
+      //     import('./pages/dashboard/dashboard-events/dashboard-events').then(
+      //       (m) => m.DashboardEvents
+      //     ),
+      // },
+      // { path: 'news', component: News },
+      // { path: 'download', component: Download },
+      // { path: 'teacher', component: Teacher },
+      // { path: 'student', component: Studentinfo },
+      // { path: 'result', component: ResultInfo },
     ],
   },
 

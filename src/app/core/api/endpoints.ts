@@ -5,4 +5,7 @@ export const API_ENDPOINTS = {
   INFRASTRUCTURE: '/infrastructure',
   CURRICULUM: '/curriculum',
   EVENTS: '/events',
+  BANNERS: '/banners',
+  PHOTO_GALLERY: '/photo-gallery',
+  VIDEO_GALLERY: '/video-gallery',
 };
