@@ -1,204 +1,148 @@
-<section class="max-w-5xl mx-auto space-y-6">
-    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div>
-            <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Mission &amp; Vision</h1>
-            <p class="text-sm text-slate-500 mt-1">Public "Mission &amp; Vision" পেজের তথ্য এখান থেকে পরিবর্তন করুন।</p>
-        </div>
-        <div class="flex items-center gap-2">
-            <button type="button" (click)="load()" [disabled]="loading() || saving()"
-                class="cursor-pointer rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50 transition">
-                রিলোড
+<section class="mx-auto max-w-5xl pb-4">
+    <header class="mb-6">
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900">Mission &amp; Vision</h1>
+        <p class="mt-1 text-sm text-slate-500">পাশের মেনু থেকে একটি অংশ বেছে নিয়ে তথ্য পরিবর্তন করুন।</p>
+    </header>
+
+    <div class="grid items-start gap-6 md:grid-cols-[210px_minmax(0,1fr)]">
+        <nav class="flex gap-1 overflow-x-auto rounded-2xl bg-slate-100 p-1.5 md:sticky md:top-4 md:flex-col">
+            @for (s of sections; track s.id) {
+            <button type="button" (click)="activeSection.set(s.id)"
+                [attr.aria-current]="activeSection() === s.id ? 'page' : null"
+                class="shrink-0 cursor-pointer rounded-xl px-4 py-2.5 text-left text-sm font-semibold transition"
+                [class]="activeSection() === s.id ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-600 hover:bg-white/60'">
+                <span class="mr-2" aria-hidden="true">{{ s.icon }}</span>{{ s.label }}
             </button>
-            <button type="submit" form="mv-form" [disabled]="loading() || saving()"
-                class="cursor-pointer rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition">
-                {{ saving() ? 'সংরক্ষণ হচ্ছে...' : 'সংরক্ষণ করুন' }}
-            </button>
-        </div>
-    </div>
+            }
+        </nav>
 
-    @if (errorMessage()) {
-    <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{{ errorMessage() }}</div>
-    }
-    @if (successMessage()) {
-    <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ successMessage() }}</div>
-    }
-    @if (loading()) {
-    <div class="rounded-xl border border-slate-200 bg-white px-4 py-6 text-center text-sm text-slate-500">লোড হচ্ছে...</div>
-    }
-
-    <form id="mv-form" (ngSubmit)="save()" class="space-y-6">
-        <!-- Banner -->
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
-            <h2 class="text-base font-bold text-slate-900">ব্যানার</h2>
-            <label class="block">
-                <span class="block text-xs font-semibold text-slate-600 mb-1">Banner Image URL</span>
-                <input type="text" name="bannerImage" [(ngModel)]="form.bannerImage"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20" />
-            </label>
-        </div>
-
-        <!-- Mission -->
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
-            <h2 class="text-base font-bold text-slate-900">Mission (লক্ষ্য)</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <label class="block">
-                    <span class="block text-xs font-semibold text-slate-600 mb-1">শিরোনাম</span>
-                    <input type="text" name="missionTitle" [(ngModel)]="form.mission.title"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
-                </label>
-                <label class="block">
-                    <span class="block text-xs font-semibold text-slate-600 mb-1">Subtitle</span>
-                    <input type="text" name="missionSubtitle" [(ngModel)]="form.mission.subtitle"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
-                </label>
-            </div>
-            <label class="block">
-                <span class="block text-xs font-semibold text-slate-600 mb-1">বিবরণ</span>
-                <textarea name="missionDescription" rows="3" [(ngModel)]="form.mission.description"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600"></textarea>
-            </label>
-            <div class="space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-semibold text-slate-600">Points</span>
-                    <button type="button" (click)="addMissionPoint()"
-                        class="cursor-pointer rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100">
-                        + নতুন যোগ করুন
+        <form id="mv-form" (ngSubmit)="save()" class="min-w-0 rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div class="min-h-96 p-5 sm:p-7">
+                <!-- Banner -->
+                <div [hidden]="activeSection() !== 'banner'">
+                    <h2 class="mb-4 text-lg font-bold text-slate-900">ব্যানার ছবি</h2>
+                    <input #file type="file" accept="image/png,image/jpeg,image/webp" class="hidden"
+                        (change)="onFileSelected($event)" />
+                    <button type="button" (click)="file.click()" (dragover)="$event.preventDefault()"
+                        (drop)="onDrop($event)"
+                        class="relative block aspect-[3/1] w-full cursor-pointer overflow-hidden rounded-2xl bg-slate-200">
+                        @if (form.bannerImage) { <img [src]="form.bannerImage" alt="ব্যানার প্রিভিউ"
+                            class="h-full w-full object-cover" /> }
+                        <span
+                            class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/80 p-4 text-left text-sm font-semibold text-white">
+                            {{ processing() ? 'ছবি প্রস্তুত হচ্ছে...' : '📷 ক্লিক করুন বা ছবি টেনে আনুন' }}
+                        </span>
                     </button>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        <input type="text" name="bannerImage" readonly aria-label="Banner Image URL"
+                            [value]="imageText()" (click)="file.click()"
+                            (keydown.enter)="$event.preventDefault(); file.click()" [class]="inputCls"
+                            class="min-w-0 flex-1 cursor-pointer" />
+                        <button type="button" (click)="pasteUrl()"
+                            class="cursor-pointer rounded-lg px-3 text-sm font-semibold text-blue-700 hover:bg-blue-50">লিংক
+                            দিন</button>
+                        @if (form.bannerImage) { <button type="button" (click)="form.bannerImage = ''"
+                            class="cursor-pointer rounded-lg px-3 text-sm font-semibold text-rose-600 hover:bg-rose-50">সরান</button>
+                        }
+                    </div>
                 </div>
-                @for (point of form.mission.points; track $index; let i = $index) {
-                <div class="flex items-center gap-2">
-                    <input type="text" [name]="'mission-point-' + i" [(ngModel)]="form.mission.points[i]"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
-                    <button type="button" (click)="removeMissionPoint(i)"
-                        class="shrink-0 cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100">
-                        মুছুন
-                    </button>
+
+                <!-- Mission & Vision -->
+                @for (p of panels; track p.key) {
+                <div [hidden]="activeSection() !== p.key">
+                    <h2 class="mb-4 text-lg font-bold text-slate-900">{{ p.heading }}</h2>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        <label class="text-sm font-semibold text-slate-700">শিরোনাম<input type="text"
+                                [name]="p.key + 'Title'" [(ngModel)]="form[p.key].title" [class]="inputCls"
+                                class="mt-1 font-normal" /></label>
+                        <label class="text-sm font-semibold text-slate-700">Subtitle<input type="text"
+                                [name]="p.key + 'Subtitle'" [(ngModel)]="form[p.key].subtitle" [class]="inputCls"
+                                class="mt-1 font-normal" /></label>
+                    </div>
+                    <label class="mt-4 block text-sm font-semibold text-slate-700">বিবরণ<textarea rows="4"
+                            [name]="p.key + 'Description'" [(ngModel)]="form[p.key].description" [class]="inputCls"
+                            class="mt-1 font-normal leading-7"></textarea></label>
+
+                    <h3 class="mb-2 mt-6 text-sm font-bold text-slate-700">Points ({{ form[p.key].points.length }})</h3>
+                    <div class="space-y-2">
+                        @for (point of form[p.key].points; track $index; let i = $index) {
+                        <div class="flex items-center gap-2">
+                            <span class="text-emerald-600" aria-hidden="true">✔</span>
+                            <input type="text" [name]="p.key + '-point-' + i" [(ngModel)]="form[p.key].points[i]"
+                                aria-label="Point" [class]="inputCls" />
+                            <button type="button" (click)="removePoint(p.key, i)" aria-label="মুছুন"
+                                class="h-9 w-9 shrink-0 cursor-pointer rounded-full text-slate-400 hover:bg-rose-50 hover:text-rose-600">✕</button>
+                        </div>
+                        }
+                    </div>
+                    <button type="button" (click)="addPoint(p.key)"
+                        class="mt-3 w-full cursor-pointer rounded-xl border-2 border-dashed border-slate-300 py-2.5 text-sm font-semibold text-slate-500 hover:border-blue-500 hover:text-blue-700">+
+                        নতুন point</button>
                 </div>
                 }
-            </div>
-        </div>
 
-        <!-- Vision -->
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
-            <h2 class="text-base font-bold text-slate-900">Vision (রূপকল্প)</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <label class="block">
-                    <span class="block text-xs font-semibold text-slate-600 mb-1">শিরোনাম</span>
-                    <input type="text" name="visionTitle" [(ngModel)]="form.vision.title"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
-                </label>
-                <label class="block">
-                    <span class="block text-xs font-semibold text-slate-600 mb-1">Subtitle</span>
-                    <input type="text" name="visionSubtitle" [(ngModel)]="form.vision.subtitle"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
-                </label>
-            </div>
-            <label class="block">
-                <span class="block text-xs font-semibold text-slate-600 mb-1">বিবরণ</span>
-                <textarea name="visionDescription" rows="3" [(ngModel)]="form.vision.description"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600"></textarea>
-            </label>
-            <div class="space-y-2">
-                <div class="flex items-center justify-between gap-2">
-                    <span class="text-xs font-semibold text-slate-600">Points</span>
-                    <button type="button" (click)="addVisionPoint()"
-                        class="cursor-pointer rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100">
-                        + নতুন যোগ করুন
-                    </button>
-                </div>
-                @for (point of form.vision.points; track $index; let i = $index) {
-                <div class="flex items-center gap-2">
-                    <input type="text" [name]="'vision-point-' + i" [(ngModel)]="form.vision.points[i]"
-                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
-                    <button type="button" (click)="removeVisionPoint(i)"
-                        class="shrink-0 cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100">
-                        মুছুন
-                    </button>
-                </div>
-                }
-            </div>
-        </div>
-
-        <!-- Values -->
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
-            <div class="flex items-center justify-between gap-2">
-                <h2 class="text-base font-bold text-slate-900">মূল্যবোধ (Core Values)</h2>
-                <button type="button" (click)="addValue()"
-                    class="cursor-pointer rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100">
-                    + নতুন যোগ করুন
-                </button>
-            </div>
-            <div class="space-y-3">
-                @for (value of form.values; track $index; let i = $index) {
-                <div class="rounded-xl border border-slate-200 p-3 space-y-3">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-                        <label class="md:col-span-4 block">
-                            <span class="block text-xs font-semibold text-slate-600 mb-1">শিরোনাম</span>
+                <!-- Values -->
+                <div [hidden]="activeSection() !== 'values'">
+                    <h2 class="mb-4 text-lg font-bold text-slate-900">মূল্যবোধ (Core Values)</h2>
+                    <div class="grid gap-4 sm:grid-cols-2">
+                        @for (value of form.values; track $index; let i = $index) {
+                        <div class="rounded-2xl border border-slate-200 p-4">
+                            <div class="mb-3 flex items-center justify-between">
+                                <span
+                                    class="flex h-9 w-9 items-center justify-center rounded-xl bg-slate-100 text-sm font-bold"
+                                    [class]="value.color">{{ i + 1 }}</span>
+                                <button type="button" (click)="removeValue(i)" aria-label="মুছুন"
+                                    class="h-8 w-8 cursor-pointer rounded-full text-slate-400 hover:bg-rose-50 hover:text-rose-600">✕</button>
+                            </div>
                             <input type="text" [name]="'value-title-' + i" [(ngModel)]="value.title"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
-                        </label>
-                        <label class="md:col-span-6 block">
-                            <span class="block text-xs font-semibold text-slate-600 mb-1">বিবরণ</span>
-                            <input type="text" [name]="'value-desc-' + i" [(ngModel)]="value.description"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
-                        </label>
-                        <div class="md:col-span-2">
-                            <button type="button" (click)="removeValue(i)"
-                                class="w-full cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100">
-                                মুছুন
-                            </button>
+                                aria-label="শিরোনাম" placeholder="শিরোনাম" [class]="inputCls" class="font-bold" />
+                            <textarea rows="3" [name]="'value-desc-' + i" [(ngModel)]="value.description"
+                                aria-label="বিবরণ" placeholder="বিবরণ" [class]="inputCls" class="mt-2"></textarea>
                         </div>
+                        }
+                        <button type="button" (click)="addValue()"
+                            class="min-h-44 cursor-pointer rounded-2xl border-2 border-dashed border-slate-300 text-sm font-semibold text-slate-500 hover:border-blue-500 hover:text-blue-700">+
+                            নতুন মূল্যবোধ</button>
                     </div>
                 </div>
-                }
-            </div>
-        </div>
 
-        <!-- Goals -->
-        <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
-            <div class="flex items-center justify-between gap-2">
-                <h2 class="text-base font-bold text-slate-900">উদ্দেশ্য (Goals)</h2>
-                <button type="button" (click)="addGoal()"
-                    class="cursor-pointer rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100">
-                    + নতুন যোগ করুন
-                </button>
-            </div>
-            <div class="space-y-3">
-                @for (goal of form.goals; track $index; let i = $index) {
-                <div class="rounded-xl border border-slate-200 p-3 space-y-3">
-                    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
-                        <label class="md:col-span-2 block">
-                            <span class="block text-xs font-semibold text-slate-600 mb-1">নং</span>
-                            <input type="text" [name]="'goal-no-' + i" [(ngModel)]="goal.no"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
-                        </label>
-                        <label class="md:col-span-4 block">
-                            <span class="block text-xs font-semibold text-slate-600 mb-1">শিরোনাম</span>
-                            <input type="text" [name]="'goal-title-' + i" [(ngModel)]="goal.title"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
-                        </label>
-                        <label class="md:col-span-4 block">
-                            <span class="block text-xs font-semibold text-slate-600 mb-1">বিবরণ</span>
-                            <input type="text" [name]="'goal-desc-' + i" [(ngModel)]="goal.description"
-                                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
-                        </label>
-                        <div class="md:col-span-2">
-                            <button type="button" (click)="removeGoal(i)"
-                                class="w-full cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100">
-                                মুছুন
-                            </button>
+                <!-- Goals -->
+                <div [hidden]="activeSection() !== 'goals'">
+                    <h2 class="mb-4 text-lg font-bold text-slate-900">উদ্দেশ্য (Goals)</h2>
+                    <div class="space-y-3">
+                        @for (goal of form.goals; track $index; let i = $index) {
+                        <div class="flex items-start gap-3 rounded-2xl border border-slate-200 p-4">
+                            <input type="text" [name]="'goal-no-' + i" [(ngModel)]="goal.no" aria-label="নং"
+                                placeholder="নং"
+                                class="h-12 w-12 shrink-0 rounded-full bg-blue-700 text-center font-bold text-white outline-none placeholder:text-blue-200 focus:ring-4 focus:ring-blue-600/30" />
+                            <div class="min-w-0 flex-1 space-y-2">
+                                <input type="text" [name]="'goal-title-' + i" [(ngModel)]="goal.title"
+                                    aria-label="শিরোনাম" placeholder="শিরোনাম" [class]="inputCls" class="font-bold" />
+                                <textarea rows="2" [name]="'goal-desc-' + i" [(ngModel)]="goal.description"
+                                    aria-label="বিবরণ" placeholder="বিবরণ" [class]="inputCls"></textarea>
+                            </div>
+                            <button type="button" (click)="removeGoal(i)" aria-label="মুছুন"
+                                class="h-8 w-8 shrink-0 cursor-pointer rounded-full text-slate-400 hover:bg-rose-50 hover:text-rose-600">✕</button>
                         </div>
+                        }
                     </div>
+                    <button type="button" (click)="addGoal()"
+                        class="mt-3 w-full cursor-pointer rounded-xl border-2 border-dashed border-slate-300 py-3 text-sm font-semibold text-slate-500 hover:border-blue-500 hover:text-blue-700">+
+                        নতুন উদ্দেশ্য</button>
                 </div>
-                }
             </div>
-        </div>
 
-        <div class="flex justify-end">
-            <button type="submit" [disabled]="loading() || saving()"
-                class="cursor-pointer rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition">
-                {{ saving() ? 'সংরক্ষণ হচ্ছে...' : 'সংরক্ষণ করুন' }}
-            </button>
-        </div>
-    </form>
+            <footer
+                class="sticky bottom-0 flex flex-wrap items-center justify-end gap-3 rounded-b-2xl border-t border-slate-200 bg-white/95 px-5 py-3 backdrop-blur">
+                <p aria-live="polite" class="mr-auto text-sm font-medium"
+                    [class]="errorMessage() ? 'text-rose-700' : 'text-emerald-700'">{{ errorMessage() ||
+                    successMessage() }}</p>
+                <button type="button" (click)="load()" [disabled]="processing()"
+                    class="cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50">রিলোড</button>
+                <button type="submit" [disabled]="processing()"
+                    class="cursor-pointer rounded-lg bg-blue-700 px-6 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50">সংরক্ষণ
+                    করুন</button>
+            </footer>
+        </form>
+    </div>
 </section>

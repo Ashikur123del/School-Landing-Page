@@ -75,18 +75,18 @@ export const routes: Routes = [
       //       (m) => m.DashboardVideoGallery
       //     ),
       // },
-      // {
-      //   path: 'about',
-      //   loadComponent: () =>
-      //     import('./pages/dashboard/dashboard-about/dashboard-about').then((m) => m.DashboardAbout),
-      // },
-      // {
-      //   path: 'mission-vision',
-      //   loadComponent: () =>
-      //     import('./pages/dashboard/dashboard-mission-vision/dashboard-mission-vision').then(
-      //       (m) => m.DashboardMissionVision
-      //     ),
-      // },
+      {
+        path: 'about',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-about/dashboard-about').then((m) => m.DashboardAbout),
+      },
+      {
+        path: 'mission-vision',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-mission-vision/dashboard-mission-vision').then(
+            (m) => m.DashboardMissionVision
+          ),
+      },
       // {
       //   path: 'infrastructure',
       //   loadComponent: () =>

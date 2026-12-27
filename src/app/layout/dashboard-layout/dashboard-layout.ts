@@ -42,15 +42,16 @@ export class DashboardLayout {
   readonly dashboardIcon = LucideLayoutDashboard;
 
   menuItems: MenuItem[] = [
-    { label: 'ওভারভিউ', path: '/dashboard/overview', icon: LucideLayoutDashboard },
-    { label: 'ব্যানার', path: '/dashboard/banner', icon: LucideImage },
-    { label: 'ফটো গ্যালারি', path: '/dashboard/photo-gallery', icon: LucideImages },
-    { label: 'ভিডিও গ্যালারি', path: '/dashboard/video-gallery', icon: LucideVideo },
+    { label: 'OverView', path: '/dashboard/overview', icon: LucideLayoutDashboard },
+    { label: 'Banner', path: '/dashboard/banner', icon: LucideImage },
     { label: 'About Us', path: '/dashboard/about', icon: LucideInfo },
     { label: 'Mission & Vision', path: '/dashboard/mission-vision', icon: LucideTarget },
     { label: 'Infrastructure', path: '/dashboard/infrastructure', icon: LucideBuilding2 },
     { label: 'Curriculum', path: '/dashboard/curriculum', icon: LucideBookOpen },
-    { label: 'ইভেন্টস', path: '/dashboard/events', icon: LucideCalendarDays },
+    { label: 'Events', path: '/dashboard/events', icon: LucideCalendarDays },
+    { label: 'Photo Gallery', path: '/dashboard/photo-gallery', icon: LucideImages },
+    { label: 'Video Gallery', path: '/dashboard/video-gallery', icon: LucideVideo },
+
   ];
 
   toggleSidebar(): void {
