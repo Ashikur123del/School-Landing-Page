@@ -2,7 +2,34 @@ import { Component, ChangeDetectorRef, OnInit, inject, signal } from '@angular/c
 import { FormsModule } from '@angular/forms';
 import { MISSION_VISION_DEFAULT, MissionVisionContent } from '../../../services/pages/pages.model';
 
-const STORAGE_KEY = 'mission-vision-dummy-data';
+const STORAGE_KEY = 'mission-vision-dummy-data-en';
+
+const COLORS = MISSION_VISION_DEFAULT.values.map((v) => v.color);
+
+const DUMMY_DATA: MissionVisionContent = {
+  bannerImage: MISSION_VISION_DEFAULT.bannerImage,
+  mission: {
+    title: 'Our Mission',
+    subtitle: 'Quality education for every student',
+    description: 'To provide modern, inclusive education that builds knowledge and character.',
+    points: ['Student-centred teaching', 'Use of digital technology', 'Moral and social values'],
+  },
+  vision: {
+    title: 'Our Vision',
+    subtitle: 'Preparing tomorrow’s leaders',
+    description: 'To build a skilled, honest and compassionate generation.',
+    points: ['Creative thinking', 'Leadership skills', 'Responsible citizenship'],
+  },
+  values: [
+    { title: 'Integrity', description: 'Being honest in words and actions.', color: COLORS[0] },
+    { title: 'Discipline', description: 'Respecting time and rules.', color: COLORS[1 % COLORS.length] },
+    { title: 'Respect', description: 'Treating everyone with dignity.', color: COLORS[2 % COLORS.length] },
+  ],
+  goals: [
+    { no: '01', title: 'Academic Excellence', description: 'Improve results in every class.' },
+    { no: '02', title: 'Skill Development', description: 'Offer practical and co-curricular training.' },
+  ],
+};
 type PanelKey = 'mission' | 'vision';
 
 @Component({
@@ -13,7 +40,7 @@ type PanelKey = 'mission' | 'vision';
 export class DashboardMissionVision implements OnInit {
   private cdr = inject(ChangeDetectorRef);
 
-  form: MissionVisionContent = clone(MISSION_VISION_DEFAULT);
+  form: MissionVisionContent = clone(DUMMY_DATA);
   processing = signal(false);
   errorMessage = signal('');
   successMessage = signal('');
@@ -23,16 +50,16 @@ export class DashboardMissionVision implements OnInit {
     'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20';
 
   readonly sections = [
-    { id: 'banner', icon: '🖼️', label: 'ব্যানার' },
-    { id: 'mission', icon: '🎯', label: 'লক্ষ্য' },
-    { id: 'vision', icon: '🔭', label: 'রূপকল্প' },
-    { id: 'values', icon: '💎', label: 'মূল্যবোধ' },
-    { id: 'goals', icon: '🚩', label: 'উদ্দেশ্য' },
+    { id: 'banner', icon: '🖼️', label: 'Banner' },
+    { id: 'mission', icon: '🎯', label: 'Mission' },
+    { id: 'vision', icon: '🔭', label: 'Vision' },
+    { id: 'values', icon: '💎', label: 'Values' },
+    { id: 'goals', icon: '🚩', label: 'Goals' },
   ];
 
   readonly panels: { key: PanelKey; heading: string }[] = [
-    { key: 'mission', heading: 'Mission (লক্ষ্য)' },
-    { key: 'vision', heading: 'Vision (রূপকল্প)' },
+    { key: 'mission', heading: 'Mission' },
+    { key: 'vision', heading: 'Vision' },
   ];
 
   ngOnInit(): void {
@@ -41,25 +68,25 @@ export class DashboardMissionVision implements OnInit {
 
   load(): void {
     this.clearMessages();
-    // পরে এখানে API থেকে GET করবেন
+    // Later: GET from the API here
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      this.form = saved ? (JSON.parse(saved) as MissionVisionContent) : clone(MISSION_VISION_DEFAULT);
+      this.form = saved ? (JSON.parse(saved) as MissionVisionContent) : clone(DUMMY_DATA);
     } catch {
-      this.form = clone(MISSION_VISION_DEFAULT);
+      this.form = clone(DUMMY_DATA);
     }
   }
 
   save(): void {
     if (this.processing()) return;
     this.clearMessages();
-    // পরে এখানে this.form ডাটাবেসে POST করবেন
+    // Later: POST this.form to the database here
     console.log('Mission & Vision payload:', this.form);
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(this.form));
-      this.successMessage.set('সংরক্ষণ হয়েছে (ডেমো, শুধু এই ব্রাউজারে)।');
+      this.successMessage.set('Saved (demo, in this browser only).');
     } catch {
-      this.errorMessage.set('ব্রাউজারে জায়গা নেই। ছোট ছবি দিন।');
+      this.errorMessage.set('Browser storage is full. Use a smaller image.');
     }
   }
 
@@ -72,8 +99,7 @@ export class DashboardMissionVision implements OnInit {
   }
 
   addValue(): void {
-    const colors = MISSION_VISION_DEFAULT.values.map((v) => v.color);
-    this.form.values.push({ title: '', description: '', color: colors[this.form.values.length % colors.length] });
+    this.form.values.push({ title: '', description: '', color: COLORS[this.form.values.length % COLORS.length] });
   }
 
   removeValue(index: number): void {
@@ -90,12 +116,12 @@ export class DashboardMissionVision implements OnInit {
 
   imageText(): string {
     const value = this.form.bannerImage;
-    if (!value) return 'PC থেকে ছবি বাছাই করতে ক্লিক করুন';
-    return value.startsWith('data:') ? 'PC থেকে বাছাই করা ছবি' : value;
+    if (!value) return 'Click to choose an image from your PC';
+    return value.startsWith('data:') ? 'Image selected from PC' : value;
   }
 
   pasteUrl(): void {
-    const url = window.prompt('ছবির লিংক (URL) দিন')?.trim();
+    const url = window.prompt('Enter the image link (URL)')?.trim();
     if (url) this.form.bannerImage = url;
   }
 
@@ -121,7 +147,7 @@ export class DashboardMissionVision implements OnInit {
     if (this.processing()) return;
     this.clearMessages();
     if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
-      this.errorMessage.set('JPG, PNG বা WEBP ছবি দিন (সর্বোচ্চ ১০ MB)।');
+      this.errorMessage.set('Please choose a JPG, PNG or WEBP image (max 10 MB).');
       return;
     }
 
@@ -137,9 +163,9 @@ export class DashboardMissionVision implements OnInit {
       ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
       bitmap.close();
       this.form.bannerImage = canvas.toDataURL('image/jpeg', 0.75);
-      this.successMessage.set('ছবি যোগ হয়েছে। স্থায়ী করতে “সংরক্ষণ করুন” চাপুন।');
+      this.successMessage.set('Image added. Press “Save” to keep it.');
     } catch {
-      this.errorMessage.set('ছবিটি পড়া যায়নি। অন্য একটি ছবি দিন।');
+      this.errorMessage.set('Could not read the image. Please try another one.');
     } finally {
       this.processing.set(false);
       this.cdr.detectChanges();

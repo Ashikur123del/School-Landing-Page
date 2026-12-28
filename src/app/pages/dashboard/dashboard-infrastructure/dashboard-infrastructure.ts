@@ -1,7 +1,28 @@
 import { Component, ChangeDetectorRef, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { PagesService } from '../../../services/pages/pages.service';
 import { INFRASTRUCTURE_DEFAULT, InfrastructureContent } from '../../../services/pages/pages.model';
+
+const STORAGE_KEY = 'infrastructure-dummy-data-en';
+
+const BASE = INFRASTRUCTURE_DEFAULT;
+const facility = (i: number, title: string, tag: string, description: string) => ({
+  ...BASE.facilities[i % BASE.facilities.length],
+  title,
+  tag,
+  description,
+});
+const stat = (i: number, value: string, label: string) => ({ ...BASE.stats[i % BASE.stats.length], value, label });
+
+const DUMMY_DATA: InfrastructureContent = {
+  bannerImage: BASE.bannerImage,
+  stats: [stat(0, '4', 'Buildings'), stat(1, '32', 'Classrooms'), stat(2, '3', 'Science Labs')],
+  facilities: [
+    facility(0, 'Computer Lab', 'Technology', 'Modern computers with internet access for practical classes.'),
+    facility(1, 'Library', 'Learning', 'A quiet reading room with textbooks, references and magazines.'),
+    facility(2, 'Science Laboratory', 'Practical', 'Separate equipment for physics, chemistry and biology.'),
+  ],
+  safetyPoints: ['CCTV monitoring across the campus', 'Safe drinking water', 'Fire extinguishers in every building'],
+};
 
 @Component({
   selector: 'app-dashboard-infrastructure',
@@ -9,63 +30,54 @@ import { INFRASTRUCTURE_DEFAULT, InfrastructureContent } from '../../../services
   templateUrl: './dashboard-infrastructure.html',
 })
 export class DashboardInfrastructure implements OnInit {
-  private pagesService = inject(PagesService);
   private cdr = inject(ChangeDetectorRef);
 
-  form: InfrastructureContent = clone(INFRASTRUCTURE_DEFAULT);
-  loading = signal(false);
-  saving = signal(false);
+  form: InfrastructureContent = clone(DUMMY_DATA);
+  processing = signal(false);
   errorMessage = signal('');
   successMessage = signal('');
+  activeSection = signal('banner');
+
+  readonly inputCls =
+    'w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20';
+
+  readonly sections = [
+    { id: 'banner', icon: '🖼️', label: 'Banner' },
+    { id: 'stats', icon: '📊', label: 'Statistics' },
+    { id: 'facilities', icon: '🏫', label: 'Facilities' },
+    { id: 'safety', icon: '🛡️', label: 'Safety' },
+  ];
 
   ngOnInit(): void {
     this.load();
   }
 
   load(): void {
-    this.loading.set(true);
-    this.errorMessage.set('');
-    this.successMessage.set('');
-
-    this.pagesService.getInfrastructure().subscribe({
-      next: (data) => {
-        this.form = this.merge(data);
-        this.loading.set(false);
-        this.cdr.detectChanges();
-      },
-      error: () => {
-        this.loading.set(false);
-        this.errorMessage.set('Backend থেকে ডেটা লোড হয়নি। ডিফল্ট ডেটা দেখানো হচ্ছে।');
-        this.cdr.detectChanges();
-      },
-    });
+    this.clearMessages();
+    // Later: GET from the API here
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      this.form = saved ? (JSON.parse(saved) as InfrastructureContent) : clone(DUMMY_DATA);
+    } catch {
+      this.form = clone(DUMMY_DATA);
+    }
   }
 
   save(): void {
-    if (this.saving()) return;
-    this.saving.set(true);
-    this.errorMessage.set('');
-    this.successMessage.set('');
-
-    this.pagesService.updateInfrastructure(this.form).subscribe({
-      next: (data) => {
-        if (data) this.form = this.merge(data);
-        this.saving.set(false);
-        this.successMessage.set('সফলভাবে সংরক্ষণ হয়েছে।');
-        this.cdr.detectChanges();
-      },
-      error: () => {
-        this.saving.set(false);
-        this.errorMessage.set('সংরক্ষণ ব্যর্থ হয়েছে। Backend server চালু আছে কিনা দেখুন।');
-        this.cdr.detectChanges();
-      },
-    });
+    if (this.processing()) return;
+    this.clearMessages();
+    // Later: POST this.form to the database here
+    console.log('Infrastructure payload:', this.form);
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(this.form));
+      this.successMessage.set('Saved (demo, in this browser only).');
+    } catch {
+      this.errorMessage.set('Browser storage is full. Use a smaller image.');
+    }
   }
 
   addStat(): void {
-    const bgClass = 'bg-blue-50/70';
-    const textClass = 'text-blue-700';
-    this.form.stats.push({ value: '', label: '', bgClass, textClass });
+    this.form.stats.push({ value: '', label: '', bgClass: 'bg-blue-50/70', textClass: 'text-blue-700' });
   }
 
   removeStat(index: number): void {
@@ -94,30 +106,67 @@ export class DashboardInfrastructure implements OnInit {
     this.form.safetyPoints.splice(index, 1);
   }
 
-  private merge(data: Partial<InfrastructureContent> | null | undefined): InfrastructureContent {
-    const base = clone(INFRASTRUCTURE_DEFAULT);
-    if (!data) return base;
+  imageText(value: string): string {
+    if (!value) return 'Choose an image from your PC';
+    return value.startsWith('data:') ? 'Image selected from PC' : value;
+  }
 
-    return {
-      bannerImage: data.bannerImage || base.bannerImage,
-      stats:
-        Array.isArray(data.stats) && data.stats.length
-          ? data.stats.map((stat, i) => ({
-              ...base.stats[i % base.stats.length],
-              ...stat,
-            }))
-          : base.stats,
-      facilities:
-        Array.isArray(data.facilities) && data.facilities.length
-          ? data.facilities.map((item, i) => ({
-              ...base.facilities[i % base.facilities.length],
-              ...item,
-            }))
-          : base.facilities,
-      safetyPoints: Array.isArray(data.safetyPoints)
-        ? data.safetyPoints
-        : base.safetyPoints,
-    };
+  // index -1 is the banner, others are facility positions
+  setImage(index: number, value: string): void {
+    if (index < 0) this.form.bannerImage = value;
+    else this.form.facilities[index].image = value;
+  }
+
+  pasteUrl(index: number): void {
+    const url = window.prompt('Enter the image link (URL)')?.trim();
+    if (url) this.setImage(index, url);
+  }
+
+  onFileSelected(event: Event, index: number): void {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (file) void this.useFile(file, index);
+  }
+
+  onDrop(event: DragEvent, index: number): void {
+    event.preventDefault();
+    const file = event.dataTransfer?.files?.[0];
+    if (file) void this.useFile(file, index);
+  }
+
+  private clearMessages(): void {
+    this.errorMessage.set('');
+    this.successMessage.set('');
+  }
+
+  private async useFile(file: File, index: number): Promise<void> {
+    if (this.processing()) return;
+    this.clearMessages();
+    if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type) || file.size > 10 * 1024 * 1024) {
+      this.errorMessage.set('Please choose a JPG, PNG or WEBP image (max 10 MB).');
+      return;
+    }
+
+    this.processing.set(true);
+    try {
+      const bitmap = await createImageBitmap(file);
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.min(bitmap.width, index < 0 ? 1600 : 800);
+      canvas.height = Math.round((bitmap.height * canvas.width) / bitmap.width);
+      const ctx = canvas.getContext('2d')!;
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close();
+      this.setImage(index, canvas.toDataURL('image/jpeg', 0.75));
+      this.successMessage.set('Image added. Press “Save” to keep it.');
+    } catch {
+      this.errorMessage.set('Could not read the image. Please try another one.');
+    } finally {
+      this.processing.set(false);
+      this.cdr.detectChanges();
+    }
   }
 }
 

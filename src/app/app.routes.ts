@@ -29,7 +29,7 @@ export const routes: Routes = [
       { path: 'contact', component: Contact },
       { path: 'mission-vision', component: MissionVision },
       { path: 'infrastructure', component: Infrastructure },
-      { path: ' ', component: Curriculum },
+      { path: 'curriculum', component: Curriculum },
       { path: 'photo-gallery', component: PhotoGallery },
       { path: 'video-gallery', component: VideoGallery },
       { path: 'teacher', component: Teacher },
@@ -87,28 +87,28 @@ export const routes: Routes = [
             (m) => m.DashboardMissionVision
           ),
       },
-      // {
-      //   path: 'infrastructure',
-      //   loadComponent: () =>
-      //     import('./pages/dashboard/dashboard-infrastructure/dashboard-infrastructure').then(
-      //       (m) => m.DashboardInfrastructure
-      //     ),
-      // },
-      // {
-      //   path: 'curriculum',
-      //   loadComponent: () =>
-      //     import('./pages/dashboard/dashboard-curriculum/dashboard-curriculum').then(
-      //       (m) => m.DashboardCurriculum
-      //     ),
-      // },
+      {
+        path: 'infrastructure',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-infrastructure/dashboard-infrastructure').then(
+            (m) => m.DashboardInfrastructure
+          ),
+      },
+      {
+        path: 'curriculum',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-curriculum/dashboard-curriculum').then(
+            (m) => m.DashboardCurriculum
+          ),
+      },
       // { path: 'routine', component: Routine },
-      // {
-      //   path: 'events',
-      //   loadComponent: () =>
-      //     import('./pages/dashboard/dashboard-events/dashboard-events').then(
-      //       (m) => m.DashboardEvents
-      //     ),
-      // },
+      {
+        path: 'events',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-events/dashboard-events').then(
+            (m) => m.DashboardEvents
+          ),
+      },
       // { path: 'news', component: News },
       // { path: 'download', component: Download },
       // { path: 'teacher', component: Teacher },

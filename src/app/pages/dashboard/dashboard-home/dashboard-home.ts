@@ -51,32 +51,32 @@ export class DashboardHome implements OnInit {
 
   cards: OverviewCard[] = [
     {
-      label: 'ব্যানার',
-      description: 'হোম পেজের স্লাইডার ব্যানার আপলোড ও এডিট করুন।',
+      label: 'Banners',
+      description: 'Upload and edit the home page slider banners.',
       path: '/dashboard/banner',
       icon: LucideImage,
       count: this.bannerCount,
       accent: 'bg-blue-50 text-blue-700',
     },
     {
-      label: 'ফটো গ্যালারি',
-      description: 'গ্যালারির ছবি আপলোড ও ম্যানেজ করুন।',
+      label: 'Photo Gallery',
+      description: 'Upload and manage gallery photos.',
       path: '/dashboard/photo-gallery',
       icon: LucideImages,
       count: this.photoCount,
       accent: 'bg-emerald-50 text-emerald-700',
     },
     {
-      label: 'ভিডিও গ্যালারি',
-      description: 'গ্যালারির ভিডিও লিংক ও থাম্বনেইল যোগ করুন।',
+      label: 'Video Gallery',
+      description: 'Add video links and thumbnails to the gallery.',
       path: '/dashboard/video-gallery',
       icon: LucideVideo,
       count: this.videoCount,
       accent: 'bg-rose-50 text-rose-700',
     },
     {
-      label: 'ইভেন্টস',
-      description: 'আসন্ন ও সম্পন্ন ইভেন্টের তথ্য আপলোড করুন।',
+      label: 'Events',
+      description: 'Publish details of upcoming and past events.',
       path: '/dashboard/events',
       icon: LucideCalendarDays,
       count: this.eventCount,
@@ -84,7 +84,7 @@ export class DashboardHome implements OnInit {
     },
     {
       label: 'About Us',
-      description: 'স্কুলের পরিচিতি, পরিসংখ্যান ও প্রধান শিক্ষকের কথা।',
+      description: 'School introduction, statistics and the headmaster’s message.',
       path: '/dashboard/about',
       icon: LucideInfo,
       count: () => null,
@@ -92,7 +92,7 @@ export class DashboardHome implements OnInit {
     },
     {
       label: 'Mission & Vision',
-      description: 'লক্ষ্য, রূপকল্প, মূল্যবোধ ও উদ্দেশ্য সম্পাদনা করুন।',
+      description: 'Edit the mission, vision, core values and goals.',
       path: '/dashboard/mission-vision',
       icon: LucideTarget,
       count: () => null,
@@ -100,7 +100,7 @@ export class DashboardHome implements OnInit {
     },
     {
       label: 'Infrastructure',
-      description: 'ভবন ও সুবিধার তথ্য ও ছবি আপডেট করুন।',
+      description: 'Update building and facility details and photos.',
       path: '/dashboard/infrastructure',
       icon: LucideBuilding2,
       count: () => null,
@@ -108,7 +108,7 @@ export class DashboardHome implements OnInit {
     },
     {
       label: 'Curriculum',
-      description: 'শ্রেণিভিত্তিক পাঠ্যক্রম ও মূল্যায়ন নির্দেশনা।',
+      description: 'Class-wise curriculum and assessment guidelines.',
       path: '/dashboard/curriculum',
       icon: LucideBookOpen,
       count: () => null,

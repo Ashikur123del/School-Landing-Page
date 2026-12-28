@@ -1,39 +1,42 @@
 <section class="max-w-5xl mx-auto space-y-6">
     <div>
-        <h1 class="text-xl sm:text-2xl font-bold text-slate-900">ইভেন্টস</h1>
-        <p class="text-sm text-slate-500 mt-1">নিচের ফিল্ডে ইভেন্টের তথ্য দিয়ে আপলোড করুন। পাবলিক Events পেজে দেখাবে।</p>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Events</h1>
+        <p class="text-sm text-slate-500 mt-1">Fill in the fields below to upload an event. It will appear on the public
+            Events page.</p>
     </div>
 
     @if (errorMessage()) {
     <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{{ errorMessage() }}</div>
     }
     @if (successMessage()) {
-    <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ successMessage() }}</div>
+    <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{
+        successMessage() }}</div>
     }
 
     <!-- Add / Edit Form -->
-    <form id="event-form" (ngSubmit)="save()" class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-5">
+    <form id="event-form" (ngSubmit)="save()"
+        class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-5">
         <div class="flex items-center justify-between gap-2">
             <h2 class="text-base font-bold text-slate-900">
-                {{ editingId() ? 'ইভেন্ট এডিট করুন' : 'নতুন ইভেন্ট আপলোড করুন' }}
+                {{ editingId() ? 'Edit Event' : 'Upload New Event' }}
             </h2>
             @if (editingId()) {
             <button type="button" (click)="cancelEdit()"
                 class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                বাতিল
+                Cancel
             </button>
             }
         </div>
 
         <label class="block">
-            <span class="block text-xs font-semibold text-slate-600 mb-1">ইভেন্টের নাম *</span>
-            <input type="text" name="title" [(ngModel)]="form.title" placeholder="যেমন: বার্ষিক ক্রীড়া প্রতিযোগিতা ২০২৭"
+            <span class="block text-xs font-semibold text-slate-600 mb-1">Event Name *</span>
+            <input type="text" name="title" [(ngModel)]="form.title" placeholder="e.g. Annual Sports Competition 2027"
                 class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20" />
         </label>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <label class="block">
-                <span class="block text-xs font-semibold text-slate-600 mb-1">বিভাগ</span>
+                <span class="block text-xs font-semibold text-slate-600 mb-1">Category</span>
                 <select name="category" [(ngModel)]="form.category"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600">
                     @for (cat of categories; track cat.value) {
@@ -42,7 +45,7 @@
                 </select>
             </label>
             <label class="block">
-                <span class="block text-xs font-semibold text-slate-600 mb-1">অবস্থা</span>
+                <span class="block text-xs font-semibold text-slate-600 mb-1">Status</span>
                 <select name="status" [(ngModel)]="form.status"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600">
                     @for (st of statuses; track st.value) {
@@ -54,49 +57,51 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <label class="block">
-                <span class="block text-xs font-semibold text-slate-600 mb-1">তারিখ</span>
-                <input type="text" name="date" [(ngModel)]="form.date" placeholder="যেমন: ২৮ জানুয়ারি ২০২৭"
+                <span class="block text-xs font-semibold text-slate-600 mb-1">Date</span>
+                <input type="text" name="date" [(ngModel)]="form.date" placeholder="e.g. 28 January 2027"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
             </label>
             <label class="block">
-                <span class="block text-xs font-semibold text-slate-600 mb-1">সময়</span>
-                <input type="text" name="time" [(ngModel)]="form.time" placeholder="যেমন: ০৯:০০ AM – ০৪:০০ PM"
+                <span class="block text-xs font-semibold text-slate-600 mb-1">Time</span>
+                <input type="text" name="time" [(ngModel)]="form.time" placeholder="e.g. 09:00 AM – 04:00 PM"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
             </label>
             <label class="block">
-                <span class="block text-xs font-semibold text-slate-600 mb-1">স্থান</span>
-                <input type="text" name="venue" [(ngModel)]="form.venue" placeholder="যেমন: প্রতিষ্ঠান খেলার মাঠ"
+                <span class="block text-xs font-semibold text-slate-600 mb-1">Venue</span>
+                <input type="text" name="venue" [(ngModel)]="form.venue" placeholder="e.g. School playground"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
             </label>
             <label class="block">
-                <span class="block text-xs font-semibold text-slate-600 mb-1">আয়োজক</span>
-                <input type="text" name="organizer" [(ngModel)]="form.organizer" placeholder="যেমন: ক্রীড়া কমিটি"
+                <span class="block text-xs font-semibold text-slate-600 mb-1">Organizer</span>
+                <input type="text" name="organizer" [(ngModel)]="form.organizer" placeholder="e.g. Sports Committee"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
             </label>
         </div>
 
         <label class="block">
-            <span class="block text-xs font-semibold text-slate-600 mb-1">বিবরণ</span>
-            <textarea name="summary" rows="3" [(ngModel)]="form.summary" placeholder="ইভেন্ট সম্পর্কে সংক্ষিপ্ত বিবরণ লিখুন"
+            <span class="block text-xs font-semibold text-slate-600 mb-1">Description</span>
+            <textarea name="summary" rows="3" [(ngModel)]="form.summary"
+                placeholder="Write a short description of the event"
                 class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600"></textarea>
         </label>
 
         <!-- Highlights -->
         <div class="space-y-2">
             <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-semibold text-slate-600">মূল আকর্ষণ (Highlights)</span>
+                <span class="text-xs font-semibold text-slate-600">Highlights</span>
                 <button type="button" (click)="addHighlight()"
                     class="cursor-pointer rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100">
-                    + নতুন যোগ করুন
+                    + Add New
                 </button>
             </div>
             @for (item of form.highlights; track $index; let i = $index) {
             <div class="flex items-center gap-2">
-                <input type="text" [name]="'highlight-' + i" [(ngModel)]="form.highlights[i]" placeholder="যেমন: বিজয়ীদের মাঝে পুরস্কার বিতরণ"
+                <input type="text" [name]="'highlight-' + i" [(ngModel)]="form.highlights[i]"
+                    placeholder="e.g. Prize giving for the winners"
                     class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
                 <button type="button" (click)="removeHighlight(i)"
                     class="shrink-0 cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100">
-                    মুছুন
+                    Delete
                 </button>
             </div>
             }
@@ -104,19 +109,20 @@
 
         <!-- Image Upload -->
         <div class="space-y-3">
-            <span class="block text-xs font-semibold text-slate-600">ইভেন্টের ছবি (সর্বোচ্চ ২ MB)</span>
+            <span class="block text-xs font-semibold text-slate-600">Event Image (max 2 MB)</span>
             <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
                 <input type="file" accept="image/*" (change)="onFileSelected($event)"
                     class="block w-full text-sm text-slate-600 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-blue-700 hover:file:bg-blue-100" />
                 @if (form.image) {
                 <button type="button" (click)="removeImage()"
                     class="shrink-0 cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100">
-                    ছবি সরান
+                    Remove Image
                 </button>
                 }
             </div>
             @if (form.image) {
-            <img [src]="form.image" alt="Event image preview" class="h-40 w-full max-w-sm object-cover rounded-xl border border-slate-200" />
+            <img [src]="form.image" alt="Event image preview"
+                class="h-40 w-full max-w-sm object-cover rounded-xl border border-slate-200" />
             }
         </div>
 
@@ -124,14 +130,14 @@
         <label class="flex items-center gap-2 text-sm text-slate-700">
             <input type="checkbox" name="registrationOpen" [(ngModel)]="form.registrationOpen"
                 class="h-4 w-4 rounded border-slate-300" />
-            অংশগ্রহণ (রেজিস্ট্রেশন) চালু রাখুন
+            Keep registration open
         </label>
         }
 
         <div class="flex justify-end gap-2">
             <button type="submit" [disabled]="saving()"
                 class="cursor-pointer rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition">
-                {{ saving() ? 'সংরক্ষণ হচ্ছে...' : (editingId() ? 'আপডেট করুন' : 'আপলোড করুন') }}
+                {{ saving() ? 'Saving...' : (editingId() ? 'Update' : 'Upload') }}
             </button>
         </div>
     </form>
@@ -139,47 +145,53 @@
     <!-- Events List -->
     <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
         <div class="flex items-center justify-between gap-2">
-            <h2 class="text-base font-bold text-slate-900">আপলোড করা ইভেন্ট ({{ events().length }})</h2>
+            <h2 class="text-base font-bold text-slate-900">Uploaded Events ({{ events().length }})</h2>
             <button type="button" (click)="load()" [disabled]="loading()"
                 class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">
-                রিলোড
+                Reload
             </button>
         </div>
 
         @if (loading()) {
-        <div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-6 text-center text-sm text-slate-500">লোড হচ্ছে...</div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-6 text-center text-sm text-slate-500">
+            Loading...</div>
         } @else if (events().length === 0) {
-        <p class="text-sm text-slate-500 text-center py-6">এখনো কোনো ইভেন্ট নেই। উপরের ফর্ম দিয়ে যোগ করুন।</p>
+        <p class="text-sm text-slate-500 text-center py-6">No events yet. Add one using the form above.</p>
         } @else {
         <div class="space-y-3">
             @for (item of events(); track item.id) {
             <div class="flex flex-col sm:flex-row gap-4 rounded-xl border border-slate-200 p-3">
                 @if (item.image) {
-                <img [src]="item.image" [alt]="item.title" class="h-24 w-full sm:w-36 shrink-0 object-cover rounded-lg bg-slate-100" />
+                <img [src]="item.image" [alt]="item.title"
+                    class="h-24 w-full sm:w-36 shrink-0 object-cover rounded-lg bg-slate-100" />
                 } @else {
-                <div class="h-24 w-full sm:w-36 shrink-0 rounded-lg bg-slate-100 flex items-center justify-center text-xs text-slate-400">ছবি নেই</div>
+                <div
+                    class="h-24 w-full sm:w-36 shrink-0 rounded-lg bg-slate-100 flex items-center justify-center text-xs text-slate-400">
+                    No image</div>
                 }
                 <div class="flex-1 min-w-0">
                     <div class="flex flex-wrap items-center gap-2 mb-1">
-                        <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">{{ categoryLabel(item) }}</span>
-                        <span [class]="item.status === 'upcoming' ? 'rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800' : 'rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600'">
-                            {{ item.status === 'upcoming' ? 'আসন্ন' : 'সম্পন্ন' }}
+                        <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">{{
+                            categoryLabel(item) }}</span>
+                        <span
+                            [class]="item.status === 'upcoming' ? 'rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800' : 'rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600'">
+                            {{ item.status === 'upcoming' ? 'Upcoming' : 'Completed' }}
                         </span>
                     </div>
                     <h3 class="font-bold text-slate-900 truncate">{{ item.title }}</h3>
                     <p class="text-xs text-slate-500 mt-1">{{ item.date }} @if (item.time) { • {{ item.time }} }</p>
                     @if (item.venue) {
-                    <p class="text-xs text-slate-500">স্থান: {{ item.venue }}</p>
+                    <p class="text-xs text-slate-500">Venue: {{ item.venue }}</p>
                     }
                 </div>
                 <div class="flex sm:flex-col gap-2 shrink-0">
                     <button type="button" (click)="edit(item)"
                         class="cursor-pointer rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100">
-                        এডিট
+                        Edit
                     </button>
                     <button type="button" (click)="remove(item)" [disabled]="deletingId() === item.id"
                         class="cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-50">
-                        {{ deletingId() === item.id ? 'মুছছে...' : 'ডিলিট' }}
+                        {{ deletingId() === item.id ? 'Deleting...' : 'Delete' }}
                     </button>
                 </div>
             </div>

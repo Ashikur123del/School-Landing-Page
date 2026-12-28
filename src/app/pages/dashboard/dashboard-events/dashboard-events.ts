@@ -48,7 +48,7 @@ export class DashboardEvents implements OnInit {
       },
       error: () => {
         this.loading.set(false);
-        this.errorMessage.set('Backend থেকে ইভেন্ট লোড হয়নি। Backend server চালু আছে কিনা দেখুন।');
+        this.errorMessage.set('Could not load events from the backend. Please check that the backend server is running.');
         this.cdr.detectChanges();
       },
     });
@@ -61,12 +61,12 @@ export class DashboardEvents implements OnInit {
 
     this.errorMessage.set('');
     if (!file.type.startsWith('image/')) {
-      this.errorMessage.set('শুধু ছবি (jpg, png, webp) আপলোড করুন।');
+      this.errorMessage.set('Please upload an image (jpg, png, webp) only.');
       if (input) input.value = '';
       return;
     }
     if (file.size > MAX_IMAGE_BYTES) {
-      this.errorMessage.set('ছবির সাইজ ২ MB এর কম হতে হবে।');
+      this.errorMessage.set('The image must be smaller than 2 MB.');
       if (input) input.value = '';
       return;
     }
@@ -77,7 +77,7 @@ export class DashboardEvents implements OnInit {
       this.cdr.detectChanges();
     };
     reader.onerror = () => {
-      this.errorMessage.set('ছবি পড়া যায়নি। আবার চেষ্টা করুন।');
+      this.errorMessage.set('Could not read the image. Please try again.');
       this.cdr.detectChanges();
     };
     reader.readAsDataURL(file);
@@ -100,7 +100,7 @@ export class DashboardEvents implements OnInit {
 
     const title = this.form.title.trim();
     if (!title) {
-      this.errorMessage.set('ইভেন্টের নাম দিন।');
+      this.errorMessage.set('Please enter the event name.');
       this.successMessage.set('');
       return;
     }
@@ -132,14 +132,14 @@ export class DashboardEvents implements OnInit {
     request.subscribe({
       next: () => {
         this.saving.set(false);
-        this.successMessage.set(id ? 'ইভেন্ট আপডেট হয়েছে।' : 'ইভেন্ট যোগ হয়েছে।');
+        this.successMessage.set(id ? 'Event updated.' : 'Event added.');
         this.resetForm();
         this.load();
         this.cdr.detectChanges();
       },
       error: () => {
         this.saving.set(false);
-        this.errorMessage.set('সংরক্ষণ ব্যর্থ হয়েছে। Backend server চালু আছে কিনা দেখুন।');
+        this.errorMessage.set('Could not save. Please check that the backend server is running.');
         this.cdr.detectChanges();
       },
     });
@@ -175,7 +175,7 @@ export class DashboardEvents implements OnInit {
 
   remove(item: EventRecord): void {
     if (this.deletingId()) return;
-    if (typeof window !== 'undefined' && !window.confirm(`"${item.title}" ইভেন্টটি মুছে ফেলবেন?`)) {
+    if (typeof window !== 'undefined' && !window.confirm(`Delete the event "${item.title}"?`)) {
       return;
     }
 
@@ -186,14 +186,14 @@ export class DashboardEvents implements OnInit {
     this.eventsService.deleteEvent(item.id).subscribe({
       next: () => {
         this.deletingId.set(null);
-        this.successMessage.set('ইভেন্ট মুছে ফেলা হয়েছে।');
+        this.successMessage.set('Event deleted.');
         if (this.editingId() === item.id) this.resetForm();
         this.load();
         this.cdr.detectChanges();
       },
       error: () => {
         this.deletingId.set(null);
-        this.errorMessage.set('মুছে ফেলা ব্যর্থ হয়েছে। Backend server চালু আছে কিনা দেখুন।');
+        this.errorMessage.set('Could not delete. Please check that the backend server is running.');
         this.cdr.detectChanges();
       },
     });
