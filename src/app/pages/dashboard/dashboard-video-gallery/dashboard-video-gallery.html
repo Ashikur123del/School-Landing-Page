@@ -1,146 +1,142 @@
 <section class="max-w-5xl mx-auto space-y-6">
     <div>
-        <h1 class="text-xl sm:text-2xl font-bold text-slate-900">ভিডিও গ্যালারি</h1>
-        <p class="text-sm text-slate-500 mt-1">ভিডিও লিংক ও তথ্য দিয়ে আপলোড করুন। পাবলিক Video Gallery পেজে দেখাবে।</p>
+        <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Video Gallery</h1>
+        <p class="text-sm text-slate-500 mt-1">Add video links with their details. They appear on the public Video
+            Gallery page.</p>
     </div>
 
     @if (errorMessage()) {
-    <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{{ errorMessage() }}</div>
+    <div role="alert" class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{{
+        errorMessage() }}</div>
     }
     @if (successMessage()) {
-    <div class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ successMessage() }}</div>
+    <div role="status" class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{
+        successMessage() }}</div>
     }
 
     <!-- Add / Edit Form -->
-    <form id="video-form" (ngSubmit)="save()" class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-5">
+    <form id="video-form" (ngSubmit)="save()"
+        class="scroll-mt-4 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-5">
         <div class="flex items-center justify-between gap-2">
-            <h2 class="text-base font-bold text-slate-900">
-                {{ editingId() ? 'ভিডিও এডিট করুন' : 'নতুন ভিডিও আপলোড করুন' }}
-            </h2>
+            <h2 class="text-base font-bold text-slate-900">{{ editingId() ? 'Edit Video' : 'Upload New Video' }}</h2>
             @if (editingId()) {
             <button type="button" (click)="cancelEdit()"
-                class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
-                বাতিল
-            </button>
+                class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
             }
         </div>
 
-        <label class="block">
-            <span class="block text-xs font-semibold text-slate-600 mb-1">ভিডিওর শিরোনাম *</span>
-            <input type="text" name="title" [(ngModel)]="form.title" placeholder="যেমন: বার্ষিক ক্রীড়া প্রতিযোগিতা"
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20" />
-        </label>
-
-        <label class="block">
-            <span class="block text-xs font-semibold text-slate-600 mb-1">ভিডিও লিংক * (YouTube)</span>
-            <input type="text" name="embedUrl" [(ngModel)]="form.embedUrl" placeholder="https://www.youtube.com/watch?v=..."
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
-            <span class="block text-[11px] text-slate-400 mt-1">YouTube watch, shorts বা youtu.be লিংক দিলেই চলবে।</span>
-        </label>
-
+        <label class="block"><span class="block text-xs font-semibold text-slate-600 mb-1">Video Link *
+                (YouTube)</span><input type="text" name="embedUrl" [(ngModel)]="form.embedUrl"
+                placeholder="https://www.youtube.com/watch?v=..."
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20" /></label>
+        <p class="!mt-1 text-xs text-slate-400">A watch, shorts or youtu.be link works.</p>
+        <label class="block"><span class="block text-xs font-semibold text-slate-600 mb-1">Video Title *</span><input
+                type="text" name="title" [(ngModel)]="form.title" placeholder="e.g. Annual Sports Competition"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20" /></label>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <label class="block">
-                <span class="block text-xs font-semibold text-slate-600 mb-1">ক্যাটাগরি</span>
+            <label class="block"><span class="block text-xs font-semibold text-slate-600 mb-1">Category</span>
                 <select name="category" [(ngModel)]="form.category"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600">
-                    @for (cat of categories; track cat.value) {
-                    <option [ngValue]="cat.value">{{ cat.label }}</option>
-                    }
-                </select>
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20">@for
+                    (cat of categories; track cat.value) { <option [ngValue]="cat.value">{{ cat.label }}</option>
+                    }</select>
             </label>
-            <label class="block">
-                <span class="block text-xs font-semibold text-slate-600 mb-1">সময়কাল</span>
-                <input type="text" name="duration" [(ngModel)]="form.duration" placeholder="যেমন: 05:40"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
-            </label>
-            <label class="block">
-                <span class="block text-xs font-semibold text-slate-600 mb-1">অনুষ্ঠানের নাম</span>
-                <input type="text" name="eventLabel" [(ngModel)]="form.eventLabel" placeholder="যেমন: বার্ষিক ক্রীড়া উৎসব"
-                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
-            </label>
+            <label class="block"><span class="block text-xs font-semibold text-slate-600 mb-1">Duration</span><input
+                    type="text" name="duration" [(ngModel)]="form.duration" placeholder="e.g. 05:40"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20" /></label>
+            <label class="block"><span class="block text-xs font-semibold text-slate-600 mb-1">Event Name</span><input
+                    type="text" name="eventLabel" [(ngModel)]="form.eventLabel" placeholder="e.g. Annual Sports Day"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20" /></label>
         </div>
+        <label class="block"><span class="block text-xs font-semibold text-slate-600 mb-1">Description</span>
+            <textarea name="description" rows="3" [(ngModel)]="form.description"
+                placeholder="Short description of the video"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"></textarea></label>
 
-        <label class="block">
-            <span class="block text-xs font-semibold text-slate-600 mb-1">বিবরণ</span>
-            <textarea name="description" rows="3" [(ngModel)]="form.description" placeholder="ভিডিও সম্পর্কে সংক্ষিপ্ত বিবরণ"
-                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600"></textarea>
-        </label>
-
-        <!-- Thumbnail Upload -->
+        <!-- Image Upload -->
         <div class="space-y-3">
-            <span class="block text-xs font-semibold text-slate-600">থাম্বনেইল ছবি (সর্বোচ্চ ২ MB)</span>
-            <div class="flex flex-col sm:flex-row gap-3 sm:items-center">
-                <input type="file" accept="image/*" (change)="onThumbnailSelected($event)"
-                    class="block w-full text-sm text-slate-600 file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-blue-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-blue-700 hover:file:bg-blue-100" />
-                @if (form.thumbnail) {
-                <button type="button" (click)="removeThumbnail()"
-                    class="shrink-0 cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100">
-                    ছবি সরান
-                </button>
+            <span class="block text-xs font-semibold text-slate-600">Thumbnail (optional, max 2 MB). Without one, the
+                YouTube thumbnail is used.</span>
+            <input #file type="file" accept="image/*" class="hidden" (change)="onFileSelected($event)" />
+            <button type="button" (click)="file.click()" (dragover)="$event.preventDefault(); dragging.set(true)"
+                (dragleave)="dragging.set(false)" (drop)="onDrop($event)"
+                class="relative flex min-h-52 w-full cursor-pointer flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-blue-500 p-5 text-center hover:bg-blue-100 focus-visible:ring-4 focus-visible:ring-blue-600/30"
+                [class]="dragging() ? 'bg-blue-100 ring-4 ring-blue-600/30' : 'bg-blue-50'">
+                @if (thumb(form); as preview) {
+                <img [src]="preview" alt="Thumbnail preview" class="max-h-64 w-full rounded-xl object-contain" />
+                <span class="rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-bold text-white shadow-md">🔄 Change
+                    File</span>
+                } @else {
+                <span class="flex h-16 w-16 items-center justify-center rounded-full bg-white text-3xl shadow"
+                    aria-hidden="true">📤</span>
+                <span class="rounded-lg bg-blue-700 px-6 py-3 text-base font-bold text-white shadow-lg">📁 Choose
+                    File</span>
+                <span class="text-sm font-semibold text-slate-700">or drag and drop a thumbnail here</span>
                 }
-            </div>
+            </button>
             @if (form.thumbnail) {
-            <img [src]="form.thumbnail" alt="Thumbnail preview" class="h-36 w-full max-w-sm object-cover rounded-xl border border-slate-200" />
+            <button type="button" (click)="removeThumbnail()"
+                class="w-full cursor-pointer rounded-lg border border-rose-200 bg-rose-50 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100">Remove
+                Thumbnail</button>
             }
         </div>
 
         <div class="flex justify-end gap-2">
             <button type="submit" [disabled]="saving()"
                 class="cursor-pointer rounded-lg bg-blue-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-50 transition">
-                {{ saving() ? 'সংরক্ষণ হচ্ছে...' : (editingId() ? 'আপডেট করুন' : 'আপলোড করুন') }}
+                {{ saving() ? 'Saving...' : (editingId() ? 'Update' : 'Upload') }}
             </button>
         </div>
     </form>
 
     <!-- Videos List -->
-    <div class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm space-y-4">
-        <div class="flex items-center justify-between gap-2">
-            <h2 class="text-base font-bold text-slate-900">আপলোড করা ভিডিও ({{ videos().length }})</h2>
+    <div class="space-y-4">
+        <div class="flex flex-wrap items-center gap-3">
+            <h2 class="mr-auto text-base font-bold text-slate-900">Uploaded Videos ({{ videos().length }})</h2>
+            <input type="search" [value]="query()" (input)="query.set($any($event.target).value)"
+                placeholder="Search videos..." aria-label="Search videos"
+                class="rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none focus:border-blue-600" />
+            <select [value]="filter()" (change)="filter.set($any($event.target).value)" aria-label="Filter by category"
+                class="rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm">
+                <option value="all">All Categories</option>
+                @for (cat of categories; track cat.value) { <option [value]="cat.value">{{ cat.label }}</option> }
+            </select>
             <button type="button" (click)="load()" [disabled]="loading()"
-                class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">
-                রিলোড
-            </button>
+                class="cursor-pointer rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Reload</button>
         </div>
 
         @if (loading()) {
-        <div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-6 text-center text-sm text-slate-500">লোড হচ্ছে...</div>
-        } @else if (videos().length === 0) {
-        <p class="text-sm text-slate-500 text-center py-6">এখনো কোনো ভিডিও নেই। উপরের ফর্ম দিয়ে যোগ করুন।</p>
+        <p class="animate-pulse py-8 text-center text-sm text-slate-500">Loading...</p>
         } @else {
-        <div class="space-y-3">
-            @for (item of videos(); track item.id) {
-            <div class="flex flex-col sm:flex-row gap-4 rounded-xl border border-slate-200 p-3">
-                @if (item.thumbnail) {
-                <img [src]="item.thumbnail" [alt]="item.title" class="h-24 w-full sm:w-40 shrink-0 object-cover rounded-lg bg-slate-100" />
-                } @else {
-                <div class="h-24 w-full sm:w-40 shrink-0 rounded-lg bg-slate-100 flex items-center justify-center text-xs text-slate-400">থাম্বনেইল নেই</div>
-                }
-                <div class="flex-1 min-w-0">
-                    <div class="flex flex-wrap items-center gap-2 mb-1">
-                        <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700">{{ categoryLabel(item) }}</span>
-                        @if (item.duration) {
-                        <span class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-600">{{ item.duration }}</span>
-                        }
-                    </div>
-                    <h3 class="font-bold text-slate-900 truncate">{{ item.title }}</h3>
-                    @if (item.eventLabel) {
-                    <p class="text-xs text-slate-500 mt-1">{{ item.eventLabel }}</p>
-                    }
-                    @if (item.embedUrl) {
-                    <p class="text-xs text-slate-400 truncate">{{ item.embedUrl }}</p>
-                    }
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            @for (item of filtered(); track item.id) {
+            <article
+                class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:shadow-md">
+                <a [href]="item.embedUrl" target="_blank" rel="noopener" aria-label="Play video"
+                    class="group relative block aspect-video bg-slate-200">
+                    @if (thumb(item); as src) { <img [src]="src" [alt]="item.title"
+                        class="h-full w-full object-cover" /> }
+                    <span
+                        class="absolute inset-0 m-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-600 text-white shadow-lg transition group-hover:scale-110">▶</span>
+                    @if (item.duration) { <span
+                        class="absolute bottom-2 right-2 rounded bg-slate-900/80 px-2 py-0.5 text-xs font-semibold text-white">{{
+                        item.duration }}</span> }
+                </a>
+                <div class="flex-1 p-4">
+                    <p class="text-xs font-semibold text-blue-700">{{ categoryLabel(item) }}</p>
+                    <h3 class="line-clamp-2 font-bold text-slate-900">{{ item.title }}</h3>
+                    @if (item.eventLabel) { <p class="mt-1 text-xs text-slate-500">{{ item.eventLabel }}</p> }
                 </div>
-                <div class="flex sm:flex-col gap-2 shrink-0">
+                <div class="grid grid-cols-2 border-t border-slate-100 text-sm font-semibold">
                     <button type="button" (click)="edit(item)"
-                        class="cursor-pointer rounded-lg border border-blue-200 bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-100">
-                        এডিট
-                    </button>
-                    <button type="button" (click)="remove(item)" [disabled]="deletingId() === item.id"
-                        class="cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-50">
-                        {{ deletingId() === item.id ? 'মুছছে...' : 'ডিলিট' }}
-                    </button>
+                        class="cursor-pointer py-3 text-blue-700 hover:bg-blue-50">Edit</button>
+                    <button type="button" (click)="remove(item)" [disabled]="isDeleting(item)"
+                        class="cursor-pointer border-l border-slate-100 py-3 text-rose-600 hover:bg-rose-50 disabled:opacity-50">{{
+                        isDeleting(item) ? 'Deleting...' : 'Delete' }}</button>
                 </div>
-            </div>
+            </article>
+            } @empty {
+            <p class="col-span-full py-8 text-center text-sm text-slate-500">{{ videos().length ? 'No videos match your
+                search.' : 'No videos yet. Add one using the form above.' }}</p>
             }
         </div>
         }

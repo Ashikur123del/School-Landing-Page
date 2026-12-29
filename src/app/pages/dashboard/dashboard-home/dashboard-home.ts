@@ -5,6 +5,7 @@ import { catchError } from 'rxjs/operators';
 import {
   LucideArrowRight,
   LucideBookOpen,
+  LucideBriefcase,
   LucideBuilding2,
   LucideCalendarDays,
   LucideDynamicIcon,
@@ -12,10 +13,12 @@ import {
   LucideImage,
   LucideImages,
   LucideInfo,
+  LucidePhone,
   LucideTarget,
   LucideVideo,
 } from '@lucide/angular';
 import { BannersService } from '../../../services/banners/banners.service';
+import { CareerService } from '../../../services/career/career.service';
 import { EventsService } from '../../../services/events/events.service';
 import { GalleryService } from '../../../services/gallery/gallery.service';
 
@@ -38,6 +41,7 @@ export class DashboardHome implements OnInit {
   private bannersService = inject(BannersService);
   private galleryService = inject(GalleryService);
   private eventsService = inject(EventsService);
+  private careerService = inject(CareerService);
   private cdr = inject(ChangeDetectorRef);
 
   loading = signal(false);
@@ -46,6 +50,7 @@ export class DashboardHome implements OnInit {
   photoCount = signal<number | null>(null);
   videoCount = signal<number | null>(null);
   eventCount = signal<number | null>(null);
+  careerCount = signal<number | null>(null);
 
   readonly arrowIcon = LucideArrowRight;
 
@@ -81,6 +86,22 @@ export class DashboardHome implements OnInit {
       icon: LucideCalendarDays,
       count: this.eventCount,
       accent: 'bg-amber-50 text-amber-700',
+    },
+    {
+      label: 'Career',
+      description: 'Add and edit job openings shown on the Career page.',
+      path: '/dashboard/career',
+      icon: LucideBriefcase,
+      count: this.careerCount,
+      accent: 'bg-orange-50 text-orange-700',
+    },
+    {
+      label: 'Contact',
+      description: 'Edit phone, email, address and office hours.',
+      path: '/dashboard/contact',
+      icon: LucidePhone,
+      count: () => null,
+      accent: 'bg-cyan-50 text-cyan-700',
     },
     {
       label: 'About Us',
@@ -129,12 +150,14 @@ export class DashboardHome implements OnInit {
       photos: this.galleryService.getPhotos().pipe(catchError(() => of(null))),
       videos: this.galleryService.getVideos().pipe(catchError(() => of(null))),
       events: this.eventsService.getEvents().pipe(catchError(() => of(null))),
+      careers: this.careerService.getJobs().pipe(catchError(() => of(null))),
     }).subscribe((res) => {
       this.bannerCount.set(res.banners ? res.banners.length : null);
       this.photoCount.set(res.photos ? res.photos.length : null);
       this.videoCount.set(res.videos ? res.videos.length : null);
       this.eventCount.set(res.events ? res.events.length : null);
-      this.loadFailed.set(!res.banners && !res.photos && !res.videos && !res.events);
+      this.careerCount.set(res.careers ? res.careers.length : null);
+      this.loadFailed.set(!res.banners && !res.photos && !res.videos && !res.events && !res.careers);
       this.loading.set(false);
       this.cdr.detectChanges();
     });
@@ -145,7 +168,8 @@ export class DashboardHome implements OnInit {
       (this.bannerCount() ?? 0) +
       (this.photoCount() ?? 0) +
       (this.videoCount() ?? 0) +
-      (this.eventCount() ?? 0)
+      (this.eventCount() ?? 0) +
+      (this.careerCount() ?? 0)
     );
   }
 }

@@ -24,7 +24,7 @@
   <div class="max-w-6xl mx-auto px-4 -mt-8 relative z-10">
     <div
       class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-white/95 backdrop-blur rounded-2xl shadow-md border border-slate-200/80 p-5 text-center">
-      @for (item of institutionCodes; track item.label) {
+      @for (item of institutionCodes(); track item.label) {
       <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/70">
         <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">
           {{ item.label }}
@@ -58,7 +58,7 @@
           </span>
         </div>
 
-        @for (card of contactCards; track card.id) {
+        @for (card of contactCards(); track card.id) {
         <div (click)="copyValue(card.id, card.copyableValue)" [class]="
               card.copyableValue
                 ? 'bg-white rounded-2xl p-5 shadow-sm border border-slate-200/80 hover:border-blue-300 hover:shadow-md transition cursor-pointer group'

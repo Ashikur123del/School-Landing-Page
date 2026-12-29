@@ -1,16 +1,17 @@
-import { Component, afterNextRender, inject, signal } from '@angular/core';
+import { Component, ChangeDetectorRef, OnInit, afterNextRender, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { of } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { ContactService } from '../../services/contact/contact.service';
+import {
+  CONTACT_DEFAULT,
+  ContactContent,
+  ContactInfoCard,
+  InstitutionCode,
+} from '../../services/contact/contact.model';
 
-export interface ContactInfoCard {
-  id: string;
-  title: string;
-  primaryValue: string;
-  secondaryValue: string;
-  badgeText: string;
-  badgeClass: string;
-  copyableValue?: string;
-}
+export type { ContactInfoCard };
 
 export interface QuickTemplate {
   label: string;
@@ -24,15 +25,19 @@ export interface QuickTemplate {
   templateUrl: './contact.html',
   styleUrl: './contact.css',
 })
-export class Contact {
+export class Contact implements OnInit {
   private fb = inject(NonNullableFormBuilder);
+  private contactService = inject(ContactService);
+  private cdr = inject(ChangeDetectorRef);
 
-  bannerImage =
-    'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80';
+  bannerImage = CONTACT_DEFAULT.bannerImage;
 
   submitted = signal<boolean>(false);
   copiedFieldId = signal<string | null>(null);
   messageLength = signal<number>(0);
+
+  institutionCodes = signal<InstitutionCode[]>([...CONTACT_DEFAULT.institutionCodes]);
+  contactCards = signal<ContactInfoCard[]>([...CONTACT_DEFAULT.contactCards]);
 
   submittedSummary = signal<{
     fullName: string;
@@ -42,7 +47,7 @@ export class Contact {
 
   officeStatus = signal({
     isOpen: false,
-    label: 'অফিস সময়সূচি: রবি–বৃহস্পতি (৮:৩০ – ২:৩০)',
+    label: 'অফিস সময়সূচি: রবি–বৃহস্পতি (৮:৩০ – ২:৩০)',
     badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
   });
 
@@ -64,59 +69,15 @@ export class Contact {
 
     this.officeStatus.set({
       isOpen: false,
-      label: 'অফিস সময়সূচি: রবি–বৃহস্পতি (৮:৩০ – ২:৩০)',
+      label: 'অফিস সময়সূচি: রবি–বৃহস্পতি (৮:৩০ – ২:৩০)',
       badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
     });
   }
 
-  institutionCodes = [
-    { label: 'EIIN', value: '108451' },
-    { label: 'School Code', value: '1131' },
-    { label: 'College Code', value: '1835' },
-    { label: 'Thana Code', value: '19' },
-  ];
-
-  contactCards: ContactInfoCard[] = [
-    {
-      id: 'address',
-      title: 'ক্যাম্পাস ও প্রশাসনিক ঠিকানা',
-      primaryValue: 'এ. কে. স্কুল এন্ড কলেজ ক্যাম্পাস',
-      secondaryValue: 'থানা কোড: ১৯ • প্রশাসনিক ও একাডেমিক ভবন',
-      badgeText: 'Location',
-      badgeClass: 'bg-blue-50 text-blue-700 border-blue-200',
-    },
-    {
-      id: 'phone',
-      title: 'অফিস ও ভর্তি হেল্পলাইন',
-      primaryValue: '+880 1XXX-XXXXXX',
-      secondaryValue: 'ক্লিক করে নম্বর কপি করুন • ভর্তি ও দাপ্তরিক সহায়তা',
-      badgeText: 'Phone',
-      badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-      copyableValue: '+8801XXXXXXXXX',
-    },
-    {
-      id: 'email',
-      title: 'ইমেইল যোগাযোগ',
-      primaryValue: 'info@akschoolcollege.edu.bd',
-      secondaryValue: 'ক্লিক করে ইমেইল কপি করুন • দাপ্তরিক পত্র ও অনুসন্ধান',
-      badgeText: 'Email',
-      badgeClass: 'bg-amber-50 text-amber-800 border-amber-200',
-      copyableValue: 'info@akschoolcollege.edu.bd',
-    },
-    {
-      id: 'hours',
-      title: 'অফিস ও পাঠদান সময়সূচি',
-      primaryValue: 'রবিবার – বৃহস্পতিবার (সকাল ৮:৩০ – দুপুর ২:৩০)',
-      secondaryValue: 'শুক্রবার ও শনিবার সাপ্তাহিক ছুটির দিন',
-      badgeText: 'Office Hours',
-      badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
-    },
-  ];
-
   topics = [
     { value: 'admission', label: 'ভর্তি সংক্রান্ত তথ্য (Admission)' },
     { value: 'academic', label: 'একাডেমিক ও ফলাফল (Academic)' },
-    { value: 'certificate', label: 'প্রত্যয়নপত্র / ট্রান্সক্রিপ্ট / ছাড়পত্র' },
+    { value: 'certificate', label: 'প্রত্যয়নপত্র / ট্রান্সক্রিপ্ট / ছাড়পত্র' },
     { value: 'general', label: 'সাধারণ জিজ্ঞাসা ও মতামত' },
   ];
 
@@ -124,17 +85,17 @@ export class Contact {
     {
       label: 'ভর্তি তথ্য',
       topic: 'admission',
-      text: 'আসসালামু আলাইকুম। আমি কোন শ্রেণিতে ভর্তির যোগ্যতা, প্রয়োজনীয় কাগজপত্র এবং ভর্তি সময়সূচি সম্পর্কে জানতে চাই।',
+      text: 'আসসালামু আলাইকুম। আমি কোন শ্রেণিতে ভর্তির যোগ্যতা, প্রয়োজনীয় কাগজপত্র এবং ভর্তি সময়সূচি সম্পর্কে জানতে চাই।',
     },
     {
-      label: 'প্রত্যয়নপত্র / সনদ',
+      label: 'প্রত্যয়নপত্র / সনদ',
       topic: 'certificate',
-      text: 'আসসালামু আলাইকুম। আমি আমার প্রয়োজনীয় প্রত্যয়নপত্র বা প্রশংসাপত্র উত্তোলনের নিয়ম ও প্রয়োজনীয় তথ্য জানতে চাই।',
+      text: 'আসসালামু আলাইকুম। আমি আমার প্রয়োজনীয় প্রত্যয়নপত্র বা প্রশংসাপত্র উত্তোলনের নিয়ম ও প্রয়োজনীয় তথ্য জানতে চাই।',
     },
     {
       label: 'একাডেমিক জিজ্ঞাসা',
       topic: 'academic',
-      text: 'আসসালামু আলাইকুম। শ্রেণি কার্যক্রম, পরীক্ষা বা একাডেমিক নোটিশ সংক্রান্ত বিষয়ে বিস্তারিত জানতে চাই।',
+      text: 'আসসালামু আলাইকুম। শ্রেণি কার্যক্রম, পরীক্ষা বা একাডেমিক নোটিশ সংক্রান্ত বিষয়ে বিস্তারিত জানতে চাই।',
     },
   ];
 
@@ -153,13 +114,33 @@ export class Contact {
     });
   }
 
+  ngOnInit(): void {
+    this.contactService
+      .getContact()
+      .pipe(catchError(() => of(null)))
+      .subscribe((data) => {
+        if (data) this.applyContact(data);
+        this.cdr.detectChanges();
+      });
+  }
+
+  private applyContact(data: ContactContent): void {
+    if (data.bannerImage) this.bannerImage = data.bannerImage;
+    if (Array.isArray(data.institutionCodes) && data.institutionCodes.length) {
+      this.institutionCodes.set(data.institutionCodes);
+    }
+    if (Array.isArray(data.contactCards) && data.contactCards.length) {
+      this.contactCards.set(data.contactCards);
+    }
+  }
+
   get f() {
     return this.contactForm.controls;
   }
 
   copyValue(cardId: string, value?: string): void {
     if (!value) return;
-    navigator.clipboard?.writeText(value).catch(() => { });
+    navigator.clipboard?.writeText(value).catch(() => {});
     this.copiedFieldId.set(cardId);
     setTimeout(() => {
       if (this.copiedFieldId() === cardId) {

@@ -3,6 +3,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import {
   LucideArrowLeft,
   LucideBookOpen,
+  LucideBriefcase,
   LucideBuilding2,
   LucideCalendarDays,
   LucideDynamicIcon,
@@ -12,6 +13,7 @@ import {
   LucideInfo,
   LucideLayoutDashboard,
   LucideMenu,
+  LucidePhone,
   LucideTarget,
   LucideVideo,
   LucideX,
@@ -49,6 +51,8 @@ export class DashboardLayout {
     { label: 'Infrastructure', path: '/dashboard/infrastructure', icon: LucideBuilding2 },
     { label: 'Curriculum', path: '/dashboard/curriculum', icon: LucideBookOpen },
     { label: 'Events', path: '/dashboard/events', icon: LucideCalendarDays },
+    { label: 'Career', path: '/dashboard/career', icon: LucideBriefcase },
+    { label: 'Contact', path: '/dashboard/contact', icon: LucidePhone },
     { label: 'Photo Gallery', path: '/dashboard/photo-gallery', icon: LucideImages },
     { label: 'Video Gallery', path: '/dashboard/video-gallery', icon: LucideVideo },
 

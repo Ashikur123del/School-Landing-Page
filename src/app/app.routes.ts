@@ -61,20 +61,20 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/dashboard/dashboard-banner/dashboard-banner').then((m) => m.DashboardBanner),
       },
-      // {
-      //   path: 'photo-gallery',
-      //   loadComponent: () =>
-      //     import('./pages/dashboard/dashboard-photo-gallery/dashboard-photo-gallery').then(
-      //       (m) => m.DashboardPhotoGallery
-      //     ),
-      // },
-      // {
-      //   path: 'video-gallery',
-      //   loadComponent: () =>
-      //     import('./pages/dashboard/dashboard-video-gallery/dashboard-video-gallery').then(
-      //       (m) => m.DashboardVideoGallery
-      //     ),
-      // },
+      {
+        path: 'photo-gallery',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-photo-gallery/dashboard-photo-gallery').then(
+            (m) => m.DashboardPhotoGallery
+          ),
+      },
+      {
+        path: 'video-gallery',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-video-gallery/dashboard-video-gallery').then(
+            (m) => m.DashboardVideoGallery
+          ),
+      },
       {
         path: 'about',
         loadComponent: () =>
@@ -99,6 +99,20 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/dashboard/dashboard-curriculum/dashboard-curriculum').then(
             (m) => m.DashboardCurriculum
+          ),
+      },
+      {
+        path: 'career',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-career/dashboard-career').then(
+            (m) => m.DashboardCareer
+          ),
+      },
+      {
+        path: 'contact',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-contact/dashboard-contact').then(
+            (m) => m.DashboardContact
           ),
       },
       // { path: 'routine', component: Routine },

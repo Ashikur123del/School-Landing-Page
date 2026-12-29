@@ -5,10 +5,16 @@ import {
   GalleryPhotoRecord,
   PHOTO_CATEGORIES,
   emptyPhotoRecord,
-  photoCategoryLabel,
 } from '../../../services/gallery/gallery.model';
 
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
+
+const CATEGORY_LABELS: Record<string, string> = {
+  national: 'National Days',
+  'sports-culture': 'Sports & Culture',
+  'science-club': 'Science & Debate',
+  ceremony: 'Reception & Awards',
+};
 
 @Component({
   selector: 'app-dashboard-photo-gallery',
@@ -24,11 +30,12 @@ export class DashboardPhotoGallery implements OnInit {
   editingId = signal<string | null>(null);
   loading = signal(false);
   saving = signal(false);
+  dragging = signal(false);
   deletingId = signal<string | null>(null);
   errorMessage = signal('');
   successMessage = signal('');
 
-  categories = PHOTO_CATEGORIES;
+  categories = PHOTO_CATEGORIES.map((c) => ({ value: c.value, label: CATEGORY_LABELS[c.value] ?? c.value }));
 
   ngOnInit(): void {
     this.load();
@@ -46,26 +53,34 @@ export class DashboardPhotoGallery implements OnInit {
       },
       error: () => {
         this.loading.set(false);
-        this.errorMessage.set('Backend থেকে ছবি লোড হয়নি। Backend server চালু আছে কিনা দেখুন।');
+        this.errorMessage.set('Could not load photos. Please check that the backend server is running.');
         this.cdr.detectChanges();
       },
     });
   }
 
   onFileSelected(event: Event): void {
-    const input = event.target as HTMLInputElement | null;
-    const file = input?.files?.[0];
-    if (!file) return;
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = ''; // allows choosing the same file again
+    if (file) this.readImage(file);
+  }
 
+  onDrop(event: DragEvent): void {
+    event.preventDefault();
+    this.dragging.set(false);
+    const file = event.dataTransfer?.files?.[0];
+    if (file) this.readImage(file);
+  }
+
+  private readImage(file: File): void {
     this.errorMessage.set('');
     if (!file.type.startsWith('image/')) {
-      this.errorMessage.set('শুধু ছবি (jpg, png, webp) আপলোড করুন।');
-      if (input) input.value = '';
+      this.errorMessage.set('Please upload an image (jpg, png, webp) only.');
       return;
     }
     if (file.size > MAX_IMAGE_BYTES) {
-      this.errorMessage.set('ছবির সাইজ ২ MB এর কম হতে হবে।');
-      if (input) input.value = '';
+      this.errorMessage.set('The image must be smaller than 2 MB.');
       return;
     }
 
@@ -75,7 +90,7 @@ export class DashboardPhotoGallery implements OnInit {
       this.cdr.detectChanges();
     };
     reader.onerror = () => {
-      this.errorMessage.set('ছবি পড়া যায়নি। আবার চেষ্টা করুন।');
+      this.errorMessage.set('Could not read the image. Please try again.');
       this.cdr.detectChanges();
     };
     reader.readAsDataURL(file);
@@ -87,21 +102,21 @@ export class DashboardPhotoGallery implements OnInit {
 
   save(): void {
     if (this.saving()) return;
+    this.successMessage.set('');
 
     const title = this.form.title.trim();
     if (!title) {
-      this.errorMessage.set('ছবির শিরোনাম দিন।');
-      this.successMessage.set('');
+      this.errorMessage.set('Please enter a photo title.');
       return;
     }
     if (!this.form.image) {
-      this.errorMessage.set('ছবি আপলোড করুন।');
-      this.successMessage.set('');
+      this.errorMessage.set('Please upload a photo.');
       return;
     }
 
+    const id = this.editingId();
     const payload: GalleryPhotoRecord = {
-      id: this.editingId() ?? '',
+      id: id ?? '',
       title,
       category: this.form.category,
       eventDate: this.form.eventDate.trim(),
@@ -110,9 +125,7 @@ export class DashboardPhotoGallery implements OnInit {
 
     this.saving.set(true);
     this.errorMessage.set('');
-    this.successMessage.set('');
 
-    const id = this.editingId();
     const request = id
       ? this.galleryService.updatePhoto(id, payload)
       : this.galleryService.createPhoto(payload);
@@ -120,14 +133,18 @@ export class DashboardPhotoGallery implements OnInit {
     request.subscribe({
       next: () => {
         this.saving.set(false);
-        this.successMessage.set(id ? 'ছবি আপডেট হয়েছে।' : 'ছবি যোগ হয়েছে।');
+        this.successMessage.set(id ? 'Photo updated.' : 'Photo added.');
         this.resetForm();
         this.load();
         this.cdr.detectChanges();
       },
-      error: () => {
+      error: (err) => {
         this.saving.set(false);
-        this.errorMessage.set('সংরক্ষণ ব্যর্থ হয়েছে। Backend server চালু আছে কিনা দেখুন।');
+        this.errorMessage.set(
+          err?.status === 413
+            ? 'The image is too large for the server. Increase the backend body limit.'
+            : 'Could not save. Please check that the backend server is running.',
+        );
         this.cdr.detectChanges();
       },
     });
@@ -144,9 +161,7 @@ export class DashboardPhotoGallery implements OnInit {
     };
     this.errorMessage.set('');
     this.successMessage.set('');
-    if (typeof window !== 'undefined') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    document.getElementById('photo-form')?.scrollIntoView({ behavior: 'smooth' });
   }
 
   cancelEdit(): void {
@@ -156,12 +171,7 @@ export class DashboardPhotoGallery implements OnInit {
 
   remove(item: GalleryPhotoRecord): void {
     if (this.deletingId()) return;
-    if (
-      typeof window !== 'undefined' &&
-      !window.confirm(`"${item.title || 'এই ছবি'}" মুছে ফেলবেন?`)
-    ) {
-      return;
-    }
+    if (!window.confirm(`Delete "${item.title || 'this photo'}"?`)) return;
 
     const id = String(item.id ?? '');
     this.deletingId.set(id);
@@ -171,21 +181,25 @@ export class DashboardPhotoGallery implements OnInit {
     this.galleryService.deletePhoto(id).subscribe({
       next: () => {
         this.deletingId.set(null);
-        this.successMessage.set('ছবি মুছে ফেলা হয়েছে।');
+        this.successMessage.set('Photo deleted.');
         if (this.editingId() === id) this.resetForm();
         this.load();
         this.cdr.detectChanges();
       },
       error: () => {
         this.deletingId.set(null);
-        this.errorMessage.set('মুছে ফেলা ব্যর্থ হয়েছে। Backend server চালু আছে কিনা দেখুন।');
+        this.errorMessage.set('Could not delete. Please check that the backend server is running.');
         this.cdr.detectChanges();
       },
     });
   }
 
+  isDeleting(item: GalleryPhotoRecord): boolean {
+    return this.deletingId() === String(item.id ?? '');
+  }
+
   categoryLabel(item: GalleryPhotoRecord): string {
-    return photoCategoryLabel(item.category);
+    return CATEGORY_LABELS[item.category] ?? item.category;
   }
 
   private resetForm(): void {

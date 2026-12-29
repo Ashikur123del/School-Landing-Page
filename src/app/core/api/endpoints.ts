@@ -8,4 +8,6 @@ export const API_ENDPOINTS = {
   BANNERS: '/banners',
   PHOTO_GALLERY: '/photo-gallery',
   VIDEO_GALLERY: '/video-gallery',
+  CAREER: '/career',
+  CONTACT: '/contact',
 };
