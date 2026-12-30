@@ -76,11 +76,6 @@ export class DashboardAbout implements OnInit {
     else this.form.principal.image = value;
   }
 
-  pasteUrl(key: ImageKey): void {
-    const url = window.prompt('Enter the image link (URL)')?.trim();
-    if (url) this.setImage(key, url);
-  }
-
   onFileSelected(event: Event, key: ImageKey): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];

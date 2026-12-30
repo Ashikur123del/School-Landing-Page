@@ -56,6 +56,21 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./pages/dashboard/dashboard-home/dashboard-home').then((m) => m.DashboardHome),
       },
+      { path: 'home-page', redirectTo: 'custom-color', pathMatch: 'full' },
+      {
+        path: 'home-section/:key',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-home-section/dashboard-home-section').then(
+            (m) => m.DashboardHomeSection
+          ),
+      },
+      {
+        path: 'custom-color',
+        loadComponent: () =>
+          import('./pages/dashboard/dashboard-custom-color/dashboard-custom-color').then(
+            (m) => m.DashboardCustomColor
+          ),
+      },
       {
         path: 'banner',
         loadComponent: () =>
@@ -111,10 +126,13 @@ export const routes: Routes = [
       {
         path: 'contact',
         loadComponent: () =>
-          import('./pages/dashboard/dashboard-contact/dashboard-contact').then(
-            (m) => m.DashboardContact
-          ),
+          import('./pages/dashboard/dashboard-contact/dashboard-contact').then((m) => m.DashboardContact),
       },
+      // {
+      //   path: 'footer',
+      //   loadComponent: () =>
+      //     import('./pages/dashboard/dashboard-footer/dashboard-footer').then((m) => m.DashboardFooter),
+      // },
       // { path: 'routine', component: Routine },
       {
         path: 'events',

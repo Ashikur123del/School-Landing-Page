@@ -13,6 +13,8 @@ import {
   LucideImage,
   LucideImages,
   LucideInfo,
+  LucidePalette,
+  LucidePanelBottom,
   LucidePhone,
   LucideTarget,
   LucideVideo,
@@ -55,6 +57,22 @@ export class DashboardHome implements OnInit {
   readonly arrowIcon = LucideArrowRight;
 
   cards: OverviewCard[] = [
+    {
+      label: 'Footer',
+      description: 'Edit the footer text, links, social icons and phone number.',
+      path: '/dashboard/footer',
+      icon: LucidePanelBottom,
+      count: () => null,
+      accent: 'bg-slate-100 text-slate-700',
+    },
+    {
+      label: 'Custom Color',
+      description: 'Set background and text color of each home page section.',
+      path: '/dashboard/custom-color',
+      icon: LucidePalette,
+      count: () => null,
+      accent: 'bg-fuchsia-50 text-fuchsia-700',
+    },
     {
       label: 'Banners',
       description: 'Upload and edit the home page slider banners.',

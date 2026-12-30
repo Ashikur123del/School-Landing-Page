@@ -44,9 +44,6 @@
                             [value]="imageText(form.bannerImage)" (click)="bannerFile.click()"
                             (keydown.enter)="$event.preventDefault(); bannerFile.click()" [class]="inputCls"
                             class="min-w-0 flex-1 cursor-pointer" />
-                        <button type="button" (click)="pasteUrl('banner')"
-                            class="cursor-pointer rounded-lg px-3 text-sm font-semibold text-blue-700 hover:bg-blue-50">Add
-                            link</button>
                         @if (form.bannerImage) { <button type="button" (click)="setImage('banner', '')"
                             class="cursor-pointer rounded-lg px-3 text-sm font-semibold text-rose-600 hover:bg-rose-50">Remove</button>
                         }
@@ -101,9 +98,6 @@
                                 (click)="principalFile.click()"
                                 (keydown.enter)="$event.preventDefault(); principalFile.click()" [class]="inputCls"
                                 class="cursor-pointer" />
-                            <button type="button" (click)="pasteUrl('principal')"
-                                class="mr-4 cursor-pointer text-sm font-semibold text-blue-700 hover:underline">Add
-                                link</button>
                             <button type="button" (click)="setImage('principal', '')"
                                 class="cursor-pointer text-sm font-semibold text-rose-600 hover:underline">Remove
                                 photo</button>

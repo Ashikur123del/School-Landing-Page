@@ -1,0 +1,92 @@
+<section class="max-w-5xl mx-auto space-y-6">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900">Custom Color</h1>
+            <p class="text-sm text-slate-500 mt-1">
+                Set the background color and text color of each home page section.
+            </p>
+        </div>
+        <div class="flex items-center gap-2">
+            <button type="button" (click)="resetToDefault()" [disabled]="saving()"
+                class="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">
+                <svg [lucideIcon]="resetIcon" class="h-4 w-4"></svg>
+                Reset
+            </button>
+            <button type="button" (click)="save()" [disabled]="saving()"
+                class="cursor-pointer rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50">
+                {{ saving() ? 'Saving...' : 'Save Changes' }}
+            </button>
+        </div>
+    </div>
+
+    @if (errorMessage()) {
+    <div role="alert" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        {{ errorMessage() }}
+    </div>
+    }
+
+    @if (successMessage()) {
+    <div role="status" class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        {{ successMessage() }}
+    </div>
+    }
+
+    @for (section of form.sections; track section.key; let i = $index) {
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm space-y-4" [class.opacity-60]="!section.visible">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <span class="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-slate-100 text-xs font-bold text-slate-700">
+                    {{ i + 1 }}
+                </span>
+                <h2 class="font-bold text-slate-900">{{ section.label }}</h2>
+            </div>
+            <label class="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+                <input type="checkbox" [(ngModel)]="section.visible" class="h-4 w-4 accent-blue-700" />
+                Show on home page
+            </label>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1.5">Background color</label>
+                <div class="flex items-center gap-2">
+                    <input type="color" [ngModel]="section.backgroundColor || '#ffffff'"
+                        (ngModelChange)="section.backgroundColor = $event"
+                        class="h-9 w-12 cursor-pointer rounded border border-slate-300 bg-white p-0.5" />
+                    <input type="text" [(ngModel)]="section.backgroundColor" placeholder="Default (empty)"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none" />
+                    @if (section.backgroundColor) {
+                    <button type="button" (click)="clearColor(section, 'backgroundColor')" title="Use default"
+                        class="cursor-pointer rounded-lg border border-slate-300 px-2 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                        ×
+                    </button>
+                    }
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1.5">Text color</label>
+                <div class="flex items-center gap-2">
+                    <input type="color" [ngModel]="section.textColor || '#1e293b'"
+                        (ngModelChange)="section.textColor = $event"
+                        class="h-9 w-12 cursor-pointer rounded border border-slate-300 bg-white p-0.5" />
+                    <input type="text" [(ngModel)]="section.textColor" placeholder="Default (empty)"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm text-slate-800 focus:border-blue-500 focus:outline-none" />
+                    @if (section.textColor) {
+                    <button type="button" (click)="clearColor(section, 'textColor')" title="Use default"
+                        class="cursor-pointer rounded-lg border border-slate-300 px-2 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+                        ×
+                    </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+    }
+
+    <div class="sticky bottom-3 flex justify-end">
+        <button type="button" (click)="save()" [disabled]="saving()"
+            class="cursor-pointer rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50 shadow-md">
+            {{ saving() ? 'Saving...' : 'Save Changes' }}
+        </button>
+    </div>
+</section>

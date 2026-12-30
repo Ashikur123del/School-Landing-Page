@@ -180,11 +180,6 @@ export class DashboardCurriculum implements OnInit {
     this.form.bannerImage = value;
   }
 
-  pasteUrl(index: number): void {
-    const url = window.prompt('Enter the image link (URL)')?.trim();
-    if (url) this.setImage(index, url);
-  }
-
   onFileSelected(event: Event, index: number): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];

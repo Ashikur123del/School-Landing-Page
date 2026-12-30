@@ -38,9 +38,6 @@
                             [value]="imageText()" (click)="file.click()"
                             (keydown.enter)="$event.preventDefault(); file.click()" [class]="inputCls"
                             class="min-w-0 flex-1 cursor-pointer" />
-                        <button type="button" (click)="pasteUrl()"
-                            class="cursor-pointer rounded-lg px-3 text-sm font-semibold text-blue-700 hover:bg-blue-50">Add
-                            link</button>
                         @if (form.bannerImage) { <button type="button" (click)="form.bannerImage = ''"
                             class="cursor-pointer rounded-lg px-3 text-sm font-semibold text-rose-600 hover:bg-rose-50">Remove</button>
                         }

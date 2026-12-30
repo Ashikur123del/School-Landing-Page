@@ -1,5 +1,7 @@
 export const API_ENDPOINTS = {
   HOME: '/home',
+  HOME_PAGE: '/home-page',
+  FOOTER: '/footer',
   ABOUT: '/about',
   MISSION_VISION: '/mission-vision',
   INFRASTRUCTURE: '/infrastructure',

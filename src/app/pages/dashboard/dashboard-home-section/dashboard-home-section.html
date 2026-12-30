@@ -1,0 +1,671 @@
+<section class="max-w-5xl mx-auto space-y-6">
+    <!-- Header -->
+    <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+            <h1 class="text-xl sm:text-2xl font-bold text-slate-900">{{ label() }}</h1>
+            <p class="text-sm text-slate-500 mt-1">Edit the content of this home page section.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+            <button type="button" (click)="moveUp()" [disabled]="saving() || !canMoveUp()" title="Move this section up on the home page"
+                class="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40">
+                <svg [lucideIcon]="upIcon" class="h-4 w-4"></svg>
+                Move Up
+            </button>
+            <button type="button" (click)="moveDown()" [disabled]="saving() || !canMoveDown()" title="Move this section down on the home page"
+                class="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40">
+                <svg [lucideIcon]="downIcon" class="h-4 w-4"></svg>
+                Move Down
+            </button>
+            <button type="button" (click)="resetToDefault()" [disabled]="saving()"
+                class="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">
+                <svg [lucideIcon]="resetIcon" class="h-4 w-4"></svg>
+                Reset
+            </button>
+            <button type="button" (click)="save()" [disabled]="saving()"
+                class="cursor-pointer rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50">
+                {{ saving() ? 'Saving...' : 'Save Changes' }}
+            </button>
+        </div>
+    </div>
+
+    @if (errorMessage()) {
+    <div role="alert" class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        {{ errorMessage() }}
+    </div>
+    }
+
+    @if (successMessage()) {
+    <div role="status" class="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        {{ successMessage() }}
+    </div>
+    }
+
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 shadow-sm space-y-4">
+
+        <!-- Counter / School in Numbers -->
+        @if (key === 'counter') {
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Founded</label>
+                <input type="number" [(ngModel)]="form.content.counter.founded"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Campus</label>
+                <input type="number" [(ngModel)]="form.content.counter.campus"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Teacher &amp; Staff</label>
+                <input type="number" [(ngModel)]="form.content.counter.staff"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Students</label>
+                <input type="number" [(ngModel)]="form.content.counter.students"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+        </div>
+        }
+
+        <!-- Tutorial -->
+        @if (key === 'tutorial') {
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Badge</label>
+                <input type="text" [(ngModel)]="form.content.tutorial.badge"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Small heading</label>
+                <input type="text" [(ngModel)]="form.content.tutorial.subtitle"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Title</label>
+                <input type="text" [(ngModel)]="form.content.tutorial.title"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Description</label>
+                <textarea rows="4" [(ngModel)]="form.content.tutorial.description"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Button text</label>
+                <input type="text" [(ngModel)]="form.content.tutorial.buttonText"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Button link</label>
+                <input type="text" [(ngModel)]="form.content.tutorial.buttonLink"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Image</label>
+                <app-image-upload [(ngModel)]="form.content.tutorial.image" />
+            </div>
+        </div>
+        }
+
+        <!-- Management Speech -->
+        @if (key === 'speach') {
+        <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Heading</label>
+            <input type="text" [(ngModel)]="form.content.speach.heading"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        @for (card of form.content.speach.cards; track $index) {
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Speech {{ $index + 1 }}</p>
+                <button type="button" (click)="removeSpeachCard($index)"
+                    class="cursor-pointer rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50">
+                    Remove
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Photo</label>
+                    <app-image-upload [(ngModel)]="card.image" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Name</label>
+                    <input type="text" [(ngModel)]="card.name"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Role (e.g. সভাপতি)</label>
+                    <input type="text" [(ngModel)]="card.role"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Speech title</label>
+                    <input type="text" [(ngModel)]="card.title"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Speech text</label>
+                    <textarea rows="4" [(ngModel)]="card.text"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></textarea>
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Signature (new line = next line)</label>
+                    <textarea rows="2" [(ngModel)]="card.signature"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></textarea>
+                </div>
+            </div>
+        </div>
+        }
+        <button type="button" (click)="addSpeachCard()"
+            class="cursor-pointer rounded-lg border border-dashed border-slate-400 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            + Add speech
+        </button>
+        }
+
+        <!-- Educational Corner -->
+        @if (key === 'corner') {
+        <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Heading</label>
+            <input type="text" [(ngModel)]="form.content.corner.heading"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        @for (item of form.content.corner.items; track $index) {
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Link {{ $index + 1 }}</p>
+                <button type="button" (click)="removeCornerItem($index)"
+                    class="cursor-pointer rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50">
+                    Remove
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Title</label>
+                    <input type="text" [(ngModel)]="item.title"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Link (e.g. /routine)</label>
+                    <input type="text" [(ngModel)]="item.link"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Icon image</label>
+                    <app-image-upload [(ngModel)]="item.image" [maxWidth]="128" />
+                </div>
+            </div>
+        </div>
+        }
+        <button type="button" (click)="addCornerItem()"
+            class="cursor-pointer rounded-lg border border-dashed border-slate-400 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            + Add link
+        </button>
+        }
+
+        <!-- Our Teacher -->
+        @if (key === 'ourteacher') {
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Heading</label>
+                <input type="text" [(ngModel)]="form.content.ourteacher.heading"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Button text</label>
+                <input type="text" [(ngModel)]="form.content.ourteacher.buttonText"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+        </div>
+        @for (teacher of form.content.ourteacher.teachers; track $index) {
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Teacher {{ $index + 1 }}</p>
+                <button type="button" (click)="removeTeacher($index)"
+                    class="cursor-pointer rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50">
+                    Remove
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Name</label>
+                    <input type="text" [(ngModel)]="teacher.name"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Role</label>
+                    <input type="text" [(ngModel)]="teacher.role"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Photo</label>
+                    <app-image-upload [(ngModel)]="teacher.image" />
+                </div>
+            </div>
+        </div>
+        }
+        <button type="button" (click)="addTeacher()"
+            class="cursor-pointer rounded-lg border border-dashed border-slate-400 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            + Add teacher
+        </button>
+        }
+
+        <!-- Managing Committee -->
+        @if (key === 'management') {
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Heading</label>
+                <input type="text" [(ngModel)]="form.content.management.heading"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Button text</label>
+                <input type="text" [(ngModel)]="form.content.management.buttonText"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+        </div>
+        @for (member of form.content.management.members; track $index) {
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Member {{ $index + 1 }}</p>
+                <button type="button" (click)="removeMember($index)"
+                    class="cursor-pointer rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50">
+                    Remove
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Name</label>
+                    <input type="text" [(ngModel)]="member.name"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Role</label>
+                    <input type="text" [(ngModel)]="member.role"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Contact</label>
+                    <input type="text" [(ngModel)]="member.contact"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Photo</label>
+                    <app-image-upload [(ngModel)]="member.image" />
+                </div>
+            </div>
+        </div>
+        }
+        <button type="button" (click)="addMember()"
+            class="cursor-pointer rounded-lg border border-dashed border-slate-400 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            + Add member
+        </button>
+        }
+
+        <!-- History -->
+        @if (key === 'history') {
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Badge</label>
+                <input type="text" [(ngModel)]="form.content.history.badge"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Title</label>
+                <input type="text" [(ngModel)]="form.content.history.title"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Description</label>
+                <textarea rows="5" [(ngModel)]="form.content.history.description"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Button text</label>
+                <input type="text" [(ngModel)]="form.content.history.buttonText"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Image</label>
+                <app-image-upload [(ngModel)]="form.content.history.image" />
+            </div>
+        </div>
+        }
+
+        <!-- Class wise Students -->
+        @if (key === 'statistics') {
+        <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Heading</label>
+            <input type="text" [(ngModel)]="form.content.statistics.heading"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        <div class="space-y-2">
+            <label class="block text-xs font-semibold text-slate-500">Classes</label>
+            @for (item of form.content.statistics.classes; track $index) {
+            <div class="flex items-center gap-2">
+                <input type="text" [(ngModel)]="item.label" placeholder="Class name"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <input type="number" [(ngModel)]="item.value" placeholder="Students"
+                    class="w-28 rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                <button type="button" (click)="removeClass($index)" title="Remove"
+                    class="cursor-pointer rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs font-semibold text-red-600 hover:bg-red-50">
+                    ×
+                </button>
+            </div>
+            }
+            <button type="button" (click)="addClass()"
+                class="cursor-pointer rounded-lg border border-dashed border-slate-400 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                + Add class
+            </button>
+        </div>
+        }
+
+        <!-- Total Attendance -->
+        @if (key === 'hajira') {
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="col-span-2 sm:col-span-1">
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Heading</label>
+                <input type="text" [(ngModel)]="form.content.hajira.heading"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Total</label>
+                <input type="number" [(ngModel)]="form.content.hajira.total"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Present</label>
+                <input type="number" [(ngModel)]="form.content.hajira.present"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Absent</label>
+                <input type="number" [(ngModel)]="form.content.hajira.absent"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+        </div>
+        }
+
+        <!-- Upcoming Programs -->
+        @if (key === 'program') {
+        <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Heading</label>
+            <input type="text" [(ngModel)]="form.content.program.heading"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        @for (item of form.content.program.items; track $index; let pi = $index) {
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Program {{ $index + 1 }}</p>
+                <button type="button" (click)="removeProgram($index)"
+                    class="cursor-pointer rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50">
+                    Remove
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Title</label>
+                    <input type="text" [(ngModel)]="item.title"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Image</label>
+                    <app-image-upload [(ngModel)]="item.image" />
+                </div>
+            </div>
+            <div class="space-y-2">
+                <label class="block text-xs font-semibold text-slate-500">Points</label>
+                @for (point of item.points; track $index; let pti = $index) {
+                <div class="flex items-center gap-2">
+                    <input type="text" [(ngModel)]="item.points[pti]"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                    <button type="button" (click)="removePoint(pi, pti)" title="Remove"
+                        class="cursor-pointer rounded-lg border border-slate-300 bg-white px-2 py-2 text-xs font-semibold text-red-600 hover:bg-red-50">
+                        ×
+                    </button>
+                </div>
+                }
+                <button type="button" (click)="addPoint(pi)"
+                    class="cursor-pointer rounded-lg border border-dashed border-slate-400 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+                    + Add point
+                </button>
+            </div>
+        </div>
+        }
+        <button type="button" (click)="addProgram()"
+            class="cursor-pointer rounded-lg border border-dashed border-slate-400 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            + Add program
+        </button>
+        }
+
+        <!-- Follow Us -->
+        @if (key === 'follow') {
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Badge heading</label>
+                <input type="text" [(ngModel)]="form.content.follow.heading"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Page name</label>
+                <input type="text" [(ngModel)]="form.content.follow.name"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Followers text</label>
+                <input type="text" [(ngModel)]="form.content.follow.followers"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Title</label>
+                <input type="text" [(ngModel)]="form.content.follow.title"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+        </div>
+        }
+
+        <!-- Events -->
+        @if (key === 'event') {
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Heading</label>
+                <input type="text" [(ngModel)]="form.content.event.heading"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Event name</label>
+                <input type="text" [(ngModel)]="form.content.event.title"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Countdown date &amp; time</label>
+                <input type="datetime-local" [(ngModel)]="form.content.event.date"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Highlight text</label>
+                <input type="text" [(ngModel)]="form.content.event.highlight"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Line 1</label>
+                <input type="text" [(ngModel)]="form.content.event.label1"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Line 2</label>
+                <input type="text" [(ngModel)]="form.content.event.label2"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Link text</label>
+                <input type="text" [(ngModel)]="form.content.event.linkText"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Link URL</label>
+                <input type="text" [(ngModel)]="form.content.event.link"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Image 1</label>
+                <app-image-upload [(ngModel)]="form.content.event.image1" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Image 2</label>
+                <app-image-upload [(ngModel)]="form.content.event.image2" />
+            </div>
+        </div>
+        }
+
+        <!-- Online Class -->
+        @if (key === 'onlineclass') {
+        <div>
+            <label class="block text-xs font-semibold text-slate-500 mb-1">Heading</label>
+            <input type="text" [(ngModel)]="form.content.onlineclass.heading"
+                class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+        </div>
+        @for (item of form.content.onlineclass.classes; track $index) {
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Class {{ $index + 1 }}</p>
+                <button type="button" (click)="removeOnlineClass($index)"
+                    class="cursor-pointer rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50">
+                    Remove
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Class title</label>
+                    <input type="text" [(ngModel)]="item.title"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Thumbnail</label>
+                    <app-image-upload [(ngModel)]="item.image" />
+                </div>
+            </div>
+        </div>
+        }
+        <button type="button" (click)="addOnlineClass()"
+            class="cursor-pointer rounded-lg border border-dashed border-slate-400 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            + Add class
+        </button>
+        }
+
+        <!-- Festival -->
+        @if (key === 'fastival') {
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Heading</label>
+                <input type="text" [(ngModel)]="form.content.fastival.heading"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Video title</label>
+                <input type="text" [(ngModel)]="form.content.fastival.title"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Channel / page name</label>
+                <input type="text" [(ngModel)]="form.content.fastival.channel"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Thumbnail</label>
+                <app-image-upload [(ngModel)]="form.content.fastival.image" />
+            </div>
+            <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Description</label>
+                <textarea rows="2" [(ngModel)]="form.content.fastival.description"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"></textarea>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Link URL</label>
+                <input type="text" [(ngModel)]="form.content.fastival.link"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Likes</label>
+                    <input type="text" [(ngModel)]="form.content.fastival.likes"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Comments</label>
+                    <input type="text" [(ngModel)]="form.content.fastival.comments"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Shares</label>
+                    <input type="text" [(ngModel)]="form.content.fastival.shares"
+                        class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+                </div>
+            </div>
+        </div>
+        }
+
+        <!-- Reviews -->
+        @if (key === 'review') {
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Small heading</label>
+                <input type="text" [(ngModel)]="form.content.review.badge"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Title</label>
+                <input type="text" [(ngModel)]="form.content.review.title"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+            </div>
+        </div>
+        @for (item of form.content.review.reviews; track $index) {
+        <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 space-y-3">
+            <div class="flex items-center justify-between">
+                <p class="text-xs font-bold uppercase tracking-wide text-slate-500">Review {{ $index + 1 }}</p>
+                <button type="button" (click)="removeReview($index)"
+                    class="cursor-pointer rounded-lg border border-slate-300 bg-white px-2 py-1 text-xs font-semibold text-red-600 hover:bg-red-50">
+                    Remove
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Name</label>
+                    <input type="text" [(ngModel)]="item.name"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Role</label>
+                    <input type="text" [(ngModel)]="item.role"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm" />
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Review text</label>
+                    <textarea rows="2" [(ngModel)]="item.text"
+                        class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"></textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-500 mb-1">Photo</label>
+                    <app-image-upload [(ngModel)]="item.image" />
+                </div>
+                <label class="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer sm:mt-6">
+                    <input type="checkbox" [(ngModel)]="item.highlight" class="h-4 w-4 accent-blue-700" />
+                    Highlight card
+                </label>
+            </div>
+        </div>
+        }
+        <button type="button" (click)="addReview()"
+            class="cursor-pointer rounded-lg border border-dashed border-slate-400 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+            + Add review
+        </button>
+        }
+    </div>
+
+    <div class="sticky bottom-3 flex justify-end">
+        <button type="button" (click)="save()" [disabled]="saving()"
+            class="cursor-pointer rounded-lg bg-blue-700 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-800 disabled:opacity-50 shadow-md">
+            {{ saving() ? 'Saving...' : 'Save Changes' }}
+        </button>
+    </div>
+</section>

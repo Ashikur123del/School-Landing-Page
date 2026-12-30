@@ -1,0 +1,25 @@
+<div class="space-y-1">
+    <div class="flex flex-wrap items-center gap-2">
+        @if (value()) {
+        <img [src]="value()" alt="Image preview"
+            class="h-12 w-12 shrink-0 rounded-lg border border-slate-200 bg-slate-100 object-cover" />
+        }
+        <label
+            class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+            [class.opacity-50]="disabled || processing()">
+            <span aria-hidden="true">📷</span>
+            {{ processing() ? 'Processing...' : (value() ? 'Change Image' : 'Upload Image') }}
+            <input type="file" accept="image/png,image/jpeg,image/webp" class="sr-only"
+                [disabled]="disabled || processing()" (change)="onFileSelected($event)" />
+        </label>
+        @if (value()) {
+        <button type="button" (click)="clear()" [disabled]="disabled"
+            class="cursor-pointer rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-semibold text-rose-700 hover:bg-rose-100 disabled:opacity-50">
+            Remove
+        </button>
+        }
+    </div>
+    @if (error()) {
+    <p class="text-xs text-rose-600">{{ error() }}</p>
+    }
+</div>

@@ -120,11 +120,6 @@ export class DashboardMissionVision implements OnInit {
     return value.startsWith('data:') ? 'Image selected from PC' : value;
   }
 
-  pasteUrl(): void {
-    const url = window.prompt('Enter the image link (URL)')?.trim();
-    if (url) this.form.bannerImage = url;
-  }
-
   onFileSelected(event: Event): void {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
