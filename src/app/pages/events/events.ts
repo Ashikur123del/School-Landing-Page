@@ -74,6 +74,7 @@ export class Events implements OnInit {
     { key: 'seminar', label: 'সেমিনার' },
   ];
 
+
   formState = signal<EventRegistrationState>({
     fullName: '',
     classOrRole: '',
@@ -200,8 +201,8 @@ export class Events implements OnInit {
 function toSchoolEvent(record: EventRecord): SchoolEvent {
   const category =
     record.category === 'sports' ||
-    record.category === 'cultural' ||
-    record.category === 'seminar'
+      record.category === 'cultural' ||
+      record.category === 'seminar'
       ? record.category
       : 'academic';
 
