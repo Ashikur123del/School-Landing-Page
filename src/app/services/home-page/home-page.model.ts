@@ -222,8 +222,8 @@ export const HOME_SECTIONS_DEFAULT: HomeSectionSetting[] = [
   { key: 'program', label: 'Upcoming Programs', visible: true, order: 12, backgroundColor: '', textColor: '' },
   // { key: 'follow', label: 'Follow Us', visible: true, order: 13, backgroundColor: '', textColor: '' },
   { key: 'event', label: 'Events', visible: true, order: 14, backgroundColor: '', textColor: '' },
-  // { key: 'onlineclass', label: 'Online Class', visible: true, order: 15, backgroundColor: '', textColor: '' },
-  // { key: 'fastival', label: 'Festival', visible: true, order: 16, backgroundColor: '', textColor: '' },
+  { key: 'onlineclass', label: 'Online Class', visible: true, order: 15, backgroundColor: '', textColor: '' },
+  { key: 'fastival', label: 'Festival', visible: true, order: 16, backgroundColor: '', textColor: '' },
   // { key: 'review', label: 'Reviews', visible: true, order: 17, backgroundColor: '', textColor: '' },
 ];
 
@@ -246,6 +246,7 @@ export const HOME_PAGE_DEFAULT: HomePageData = {
       buttonLink: '#',
       image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=60',
     },
+
     speach: {
       heading: 'A.K. School and College in Management',
       cards: [
@@ -267,6 +268,7 @@ export const HOME_PAGE_DEFAULT: HomePageData = {
         },
       ],
     },
+
     corner: {
       heading: 'A.K. School and College in Educatinal Corner',
       items: [
@@ -320,6 +322,8 @@ export const HOME_PAGE_DEFAULT: HomePageData = {
         },
       ],
     },
+
+
     ourteacher: {
       heading: 'A.K. School and College in Our Teacher',
       teachers: [
@@ -346,6 +350,8 @@ export const HOME_PAGE_DEFAULT: HomePageData = {
       ],
       buttonText: 'Read More',
     },
+
+
     management: {
       heading: 'Maneging committee',
       members: [
@@ -376,6 +382,8 @@ export const HOME_PAGE_DEFAULT: HomePageData = {
       ],
       buttonText: 'Read More',
     },
+
+
     history: {
       badge: 'Academy History',
       title: 'Our School History',
@@ -384,6 +392,7 @@ export const HOME_PAGE_DEFAULT: HomePageData = {
       buttonText: 'Read More',
       image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=60',
     },
+
     statistics: {
       heading: 'Class wise Students',
       classes: [
@@ -395,15 +404,19 @@ export const HOME_PAGE_DEFAULT: HomePageData = {
         { label: 'Ten', value: 97 },
       ],
     },
+
+
     hajira: {
       heading: 'Total Attendence',
       total: 500,
       present: 450,
       absent: 50,
     },
+
     program: {
       heading: 'Upcomming Programs',
       items: [
+
         {
           title: 'জাতীয় শুদ্ধাচার কৌশল',
           image: 'https://images.unsplash.com/photo-1592280771190-3e2e4d571952?auto=format&fit=crop&w=1920&q=40&h=400',
@@ -424,14 +437,17 @@ export const HOME_PAGE_DEFAULT: HomePageData = {
           image: 'https://images.unsplash.com/photo-1592280771190-3e2e4d571952?auto=format&fit=crop&w=1920&q=40&h=400',
           points: ['এপিএ নির্দেশিকা/পরিপত্র/এপিএ টিম', 'চুক্তিসমূহ'],
         },
+
       ],
     },
+
     follow: {
       heading: 'Follow Us',
       name: 'A K School And College',
       followers: '24,251 followers',
       title: 'এ. কে. স্কুল এন্ড কলেজ',
     },
+
     event: {
       heading: 'Events',
       title: 'শেখ রাসেল কুইজ প্রতিযোগিতা',

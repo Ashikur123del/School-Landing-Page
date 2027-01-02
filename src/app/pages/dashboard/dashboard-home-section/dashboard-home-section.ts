@@ -25,7 +25,6 @@ export class DashboardHomeSection implements OnInit {
   key: HomeSectionKey = 'counter';
   label = signal('');
   form: HomePageData = cloneHomePageData(HOME_PAGE_DEFAULT);
-
   readonly resetIcon = LucideRotateCcw;
   readonly upIcon = LucideArrowUp;
   readonly downIcon = LucideArrowDown;
@@ -33,6 +32,7 @@ export class DashboardHomeSection implements OnInit {
   saving = signal(false);
   errorMessage = signal('');
   successMessage = signal('');
+
 
   ngOnInit(): void {
     this.route.paramMap.subscribe((params) => {
